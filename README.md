@@ -20,7 +20,7 @@ python poc2_extract.py sample_conversation.json
 
 결과가 나쁘게 나와도 그대로 보고. "8B 기준선 Recall x/9, 오표시 y건 → 묶음 단위 입력과 규칙 보강으로 개선 예정"은 오히려 계획의 근거가 됨.
 
-## PoC ① LINE 그룹 메시지 수신 → 저장 (시간 여유가 있을 때, 약 40분)
+## PoC ① LINE 그룹 메시지 수신 → 저장 
 
 ```powershell
 pip install fastapi uvicorn
