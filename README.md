@@ -1,6 +1,6 @@
-# CORE PoC — 발표 전 실행 가이드 (Windows · RTX 3080 Ti)
+# CORE PoC — 가이드 (Windows · RTX 3080 Ti 기준)
 
-## PoC ② 합성 대화 → JSON 추출 (먼저 실행, 약 20분)
+## PoC ② 합성 대화 → JSON 추출
 
 ```powershell
 # 1) Ollama 설치: https://ollama.com/download  (설치 후 자동 실행)
@@ -18,7 +18,7 @@ python poc2_extract.py sample_conversation.json
 
 **성공 기준(슬라이드 10과 동일)**: 스키마 오류 0 · Recall 측정됨 · 検討します(112)가 '확정'이 아님
 
-결과가 나쁘게 나와도 그대로 보고하면 됩니다. "8B 기준선 Recall x/9, 오표시 y건 → 묶음 단위 입력과 규칙 보강으로 개선 예정"은 오히려 계획의 근거가 됩니다.
+결과가 나쁘게 나와도 그대로 보고. "8B 기준선 Recall x/9, 오표시 y건 → 묶음 단위 입력과 규칙 보강으로 개선 예정"은 오히려 계획의 근거가 됨.
 
 ## PoC ① LINE 그룹 메시지 수신 → 저장 (시간 여유가 있을 때, 약 40분)
 
@@ -34,4 +34,4 @@ cloudflared tunnel --url http://localhost:8000     # 또는 ngrok http 8000
 3. 그룹방에 메시지 50개 전송 → `http://localhost:8000/stats`에서 stored = 50 확인
 4. 서버를 끈 상태로 몇 개 보낸 뒤 다시 켜서 누락·중복(duplicates_dropped)을 확인
 
-※ PoC는 SQLite로 저장합니다. 본 개발에서 PostgreSQL로 옮깁니다.
+※ PoC는 SQLite로 저장합니다. 본 개발에서 PostgreSQL로 옮김. 
