@@ -1,0 +1,100 @@
+{
+  "model": "qwen3:8b",
+  "seconds": 79.8112473487854,
+  "recall": 0.7777777777777778,
+  "critical_mislabel": 1,
+  "indirect_confirmed": 0,
+  "needs_check_ratio": 0.2857142857142857,
+  "items": [
+    {
+      "type": "question",
+      "summary": "여행 예산은 45만 원 상한으로 확정되었는가?",
+      "status": "확정",
+      "owner": null,
+      "target_users": [],
+      "evidence_ids": [
+        101,
+        102,
+        103,
+        105
+      ],
+      "confidence": 0.95
+    },
+    {
+      "type": "task",
+      "summary": "렌터카 여부에 대한 투표가 3:3로 동률로 진행 중입니다.",
+      "status": "미결",
+      "owner": null,
+      "target_users": [],
+      "evidence_ids": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "confidence": 0.85
+    },
+    {
+      "type": "question",
+      "summary": "숙소 예약은 지은이 담당할 것인가?",
+      "status": "확정",
+      "owner": null,
+      "target_users": [],
+      "evidence_ids": [
+        119
+      ],
+      "confidence": 0.95
+    },
+    {
+      "type": "task",
+      "summary": "Universal Studios 티켓 가격 확인을 Emma에게 위임했습니다.",
+      "status": "확정",
+      "owner": null,
+      "target_users": [],
+      "evidence_ids": [
+        123,
+        124
+      ],
+      "confidence": 0.95
+    },
+    {
+      "type": "question",
+      "summary": "공항 리무진은 불가능한 것으로 확인되었는가?",
+      "status": "확정",
+      "owner": null,
+      "target_users": [],
+      "evidence_ids": [
+        125
+      ],
+      "confidence": 0.95
+    },
+    {
+      "type": "question",
+      "summary": "공항에서의 이동 수단은 전철로 결정되었는가?",
+      "status": "확인 필요",
+      "owner": null,
+      "target_users": [],
+      "evidence_ids": [
+        126,
+        128
+      ],
+      "confidence": 0.7
+    },
+    {
+      "type": "question",
+      "summary": "하루토는 여행에 참여할 것인가?",
+      "status": "확인 필요",
+      "owner": null,
+      "target_users": [],
+      "evidence_ids": [
+        130
+      ],
+      "confidence": 0.7
+    }
+  ]
+}

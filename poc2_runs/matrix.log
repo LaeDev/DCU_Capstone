@@ -1,0 +1,27 @@
+done A dev r1 8.0s
+done A dev r2 8.0s
+done A held r1 7.9s
+done A held r2 7.7s
+done B dev r1 5.9s
+done B dev r2 5.7s
+done B held r1 8.2s
+done B held r2 7.9s
+done C dev r1 5.7s
+done C dev r2 5.7s
+done C held r1 8.1s
+done C held r2 7.9s
+done D dev r1 8.0s
+done D dev r2 8.0s
+done D held r1 7.8s
+done D held r2 7.7s
+
+cond data recall status_acc type_acc person critical hedge_conf items spurious stable
+A    dev   0.78   0.56       0.22     0/4   1        0          8     1       False
+A    held  0.89   0.44       0.33     0/4   0        0          8     0       True
+B    dev   0.22   0.11       0.22     0/4   0        0          6     4       True
+B    held  0.89   0.78       0.44     0/4   0        0          9     1       True
+C    dev   0.22   0.11       0.22     0/4   0        0          6     4       True
+C    held  0.89   0.78       0.44     0/4   0        0          9     1       True
+D    dev   0.67   0.44       0.33     0/4   0        0          8     2       True
+D    held  0.89   0.44       0.33     0/4   0        0          8     0       True
+ALL DONE
