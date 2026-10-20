@@ -48,6 +48,17 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(([m["id"] for m in win], basis), ([1, 2, 3, 4, 5], "recent"))  # 3개 미만이면 최근 대화(최대 40개)로
         self.assertEqual(L.select_window(msgs, "민수", mode="recent")[1], "recent")
 
+    def test_ollama_500_is_retried(self):
+        import requests
+        from unittest import mock
+        import poc2_v2
+        bad = mock.Mock(); bad.raise_for_status.side_effect = requests.exceptions.HTTPError("500 Server Error")
+        good = mock.Mock(); good.raise_for_status.return_value = None
+        good.json.return_value = {"message": {"content": "{}"}}
+        with mock.patch.object(poc2_v2.requests, "post", side_effect=[bad, good]) as post, mock.patch.object(poc2_v2.time, "sleep"):
+            out, _, _ = poc2_v2.call_ollama("m", "s", "u", "http://x", 0)
+        self.assertEqual(out, "{}")  # 실행기 오류(500) 한 번은 다시 시도해서 넘어간다
+        self.assertEqual(post.call_count, 2)
     def test_my_asks_bucket(self):
         from poc2_v2 import Item
         items = [Item(type="task", summary="슬라이드 템플릿 보내기", status="확인 필요", owner="Aya", target_users=["Chris"], evidence_ids=[15, 16])]
