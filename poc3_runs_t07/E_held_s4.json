@@ -1,0 +1,351 @@
+{
+  "method": "E",
+  "seed": 4,
+  "calls": [
+    {
+      "user_prompt": "참여자: 서준, 하은, Kenji, Aya, Chris, Dana\n\n대화:\n[201] 서준: 발표 자료 마감이 다음 주 수요일이죠? 역할 나눠요\n[202] Chris: I can take the intro and the demo part\n[203] 하은: 저는 결과 분석 파트 맡을게요\n[204] Kenji: 私は参考文献のまとめをやります\n[205] Dana: lol the cafeteria is so crowded today\n[206] 서준: 좋아요. 소개·데모는 Chris, 분석은 하은, 참고문헌은 Kenji로 확정합시다\n[207] Aya: 了解です\n[208] Chris: confirmed 👍\n[209] Dana: When should we do the dry run? Thursday or Friday?\n[210] 하은: 목요일이 좋아요\n[211] 서준: 저도 목요일이요\n[212] Kenji: 金曜日の方がいいです\n[213] Chris: Friday is better for me\n[214] Dana: so it's 2-2. Aya, which day works for you?\n[215] Chris: Aya, can you also prepare the Q&A part?\n[216] Aya: 前向きに検討します\n[217] Chris: Dana, did you send the registration form to the professor?\n[218] Dana: Oops, not yet. I'll send it by tomorrow\n[219] 서준: 하은, 지난번 발표 영상 링크 보내줄 수 있어요?\n[220] Kenji: 来週のゼミのあと、打ち上げしたいですね\n[221] 하은: 좋아요, 날짜는 나중에 정해요\n[222] Aya: また今度ご飯行きましょうね！\n[223] Chris: Sure, sometime!\n[224] 서준: 슬라이드 템플릿은 학교 공식 걸로 쓰는 거 맞죠?\n[225] Dana: Yes, the official one. The professor said so in class\n[226] Kenji: そうですね、公式で行きましょう\n[227] 서준: 네, 그럼 공식 템플릿으로 확정!\n[228] Dana: Maybe we should record a backup demo video?\n[229] Chris: good idea\n[230] Aya: たぶん大丈夫です\n[231] Dana: brb\n[232] Kenji: 하은さん、先週は資料ありがとう！",
+      "raw_response": "{\n  \"items\": [\n    {\n      \"type\": \"task\",\n      \"summary\": \"발표 자료 역할 분담을 결정했습니다.\",\n      \"status\": \"확정\",\n      \"owner\": \"Chris\",\n      \"target_users\": [\"하은\", \"Kenji\"],\n      \"evidence_ids\": [202, 203, 204, 206, 207, 208, 215, 216],\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"decision\",\n      \"summary\": \"드라이런 날짜를 결정해야 합니다.\",\n      \"status\": \"미결\",\n      \"owner\": \"Dana\",\n      \"target_users\": [],\n      \"evidence_ids\": [209, 210, 211, 212, 213, 214],\n      \"confidence\": 0.5\n    },\n    {\n      \"type\": \"task\",\n      \"summary\": \"Q&A 파트 준비를 요청했습니다.\",\n      \"status\": \"확인 필요\",\n      \"owner\": \"Chris\",\n      \"target_users\": [\"Aya\"],\n      \"evidence_ids\": [215, 216],\n      \"confidence\": 0.5\n    },\n    {\n      \"type\": \"question\",\n      \"summary\": \"지난번 발표 영상 링크를 요청했습니다.\",\n      \"status\": \"미결\",\n      \"owner\": \"서준\",\n      \"target_users\": [\"하은\"],\n      \"evidence_ids\": [219],\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"task\",\n      \"summary\": \"참석자 등록 폼을 요청했습니다.\",\n      \"status\": \"확인 필요\",\n      \"owner\": \"Chris\",\n      \"target_users\": [\"Dana\"],\n      \"evidence_ids\": [217, 218],\n      \"confidence\": 0.5\n    },\n    {\n      \"type\": \"task\",\n      \"summary\": \"슬라이드 템플릿을 결정했습니다.\",\n      \"status\": \"확정\",\n      \"owner\": \"서준\",\n      \"target_users\": [],\n      \"evidence_ids\": [224, 225, 226, 227],\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"question\",\n      \"summary\": \"백업 데모 영상 녹화를 요청했습니다.\",\n      \"status\": \"미결\",\n      \"owner\": \"Dana\",\n      \"target_users\": [],\n      \"evidence_ids\": [228, 229, 230],\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"task\",\n      \"summary\": \"발표 후 모임을 요청했습니다.\",\n      \"status\": \"보류\",\n      \"owner\": \"Kenji\",\n      \"target_users\": [\"하은\"],\n      \"evidence_ids\": [220, 221],\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"question\",\n      \"summary\": \"다음 회의 날짜를 요청했습니다.\",\n      \"status\": \"미결\",\n      \"owner\": \"하은\",\n      \"target_users\": [],\n      \"evidence_ids\": [221],\n      \"confidence\": 1\n    },\n    {\n      \"type\": \"question\",\n      \"summary\": \"공식 템플릿 사용 여부를 확인했습니다.\",\n      \"status\": \"확정\",\n      \"owner\": \"서준\",\n      \"target_users\": [],\n      \"evidence_ids\": [224, 225, 226, 227],\n      \"confidence\": 1\n    }\n  ]\n}",
+      "seconds": 10.8,
+      "schema_error": null
+    }
+  ],
+  "seconds": 10.8,
+  "dataset": "held",
+  "model": "qwen3:8b",
+  "temperature": 0.7,
+  "items": [
+    {
+      "type": "task",
+      "summary": "발표 자료 역할 분담을 결정했습니다.",
+      "status": "확정",
+      "owner": "Chris",
+      "target_users": [
+        "하은",
+        "Kenji"
+      ],
+      "evidence_ids": [
+        202,
+        203,
+        204,
+        206,
+        207,
+        208,
+        215,
+        216
+      ],
+      "confidence": 1.0
+    },
+    {
+      "type": "decision",
+      "summary": "드라이런 날짜를 결정해야 합니다.",
+      "status": "미결",
+      "owner": "Dana",
+      "target_users": [],
+      "evidence_ids": [
+        209,
+        210,
+        211,
+        212,
+        213,
+        214
+      ],
+      "confidence": 0.5
+    },
+    {
+      "type": "task",
+      "summary": "Q&A 파트 준비를 요청했습니다.",
+      "status": "확인 필요",
+      "owner": "Chris",
+      "target_users": [
+        "Aya"
+      ],
+      "evidence_ids": [
+        215,
+        216
+      ],
+      "confidence": 0.5
+    },
+    {
+      "type": "question",
+      "summary": "지난번 발표 영상 링크를 요청했습니다.",
+      "status": "미결",
+      "owner": "서준",
+      "target_users": [
+        "하은"
+      ],
+      "evidence_ids": [
+        219
+      ],
+      "confidence": 1.0
+    },
+    {
+      "type": "task",
+      "summary": "참석자 등록 폼을 요청했습니다.",
+      "status": "확인 필요",
+      "owner": "Chris",
+      "target_users": [
+        "Dana"
+      ],
+      "evidence_ids": [
+        217,
+        218
+      ],
+      "confidence": 0.5
+    },
+    {
+      "type": "task",
+      "summary": "슬라이드 템플릿을 결정했습니다.",
+      "status": "확정",
+      "owner": "서준",
+      "target_users": [],
+      "evidence_ids": [
+        224,
+        225,
+        226,
+        227
+      ],
+      "confidence": 1.0
+    },
+    {
+      "type": "question",
+      "summary": "백업 데모 영상 녹화를 요청했습니다.",
+      "status": "미결",
+      "owner": "Dana",
+      "target_users": [],
+      "evidence_ids": [
+        228,
+        229,
+        230
+      ],
+      "confidence": 1.0
+    },
+    {
+      "type": "task",
+      "summary": "발표 후 모임을 요청했습니다.",
+      "status": "보류",
+      "owner": "Kenji",
+      "target_users": [
+        "하은"
+      ],
+      "evidence_ids": [
+        220,
+        221
+      ],
+      "confidence": 1.0
+    },
+    {
+      "type": "question",
+      "summary": "다음 회의 날짜를 요청했습니다.",
+      "status": "미결",
+      "owner": "하은",
+      "target_users": [],
+      "evidence_ids": [
+        221
+      ],
+      "confidence": 1.0
+    },
+    {
+      "type": "question",
+      "summary": "공식 템플릿 사용 여부를 확인했습니다.",
+      "status": "확정",
+      "owner": "서준",
+      "target_users": [],
+      "evidence_ids": [
+        224,
+        225,
+        226,
+        227
+      ],
+      "confidence": 1.0
+    }
+  ],
+  "metrics": {
+    "gold_n": 9,
+    "recall": 0.8888888888888888,
+    "status_acc": 0.7777777777777778,
+    "type_acc": 0.4444444444444444,
+    "no_evidence_items": 0,
+    "person_filled": "6/9",
+    "person_ok": 3,
+    "person_n": 4,
+    "critical_mislabel": 0,
+    "hedge_confirmed": 1,
+    "items": 10,
+    "spurious_items": 2,
+    "rows": [
+      {
+        "gid": "G1",
+        "gold_type": "decision",
+        "gold_status": "확정",
+        "gold_target": null,
+        "pred_type": "task",
+        "pred_status": "확정",
+        "pred_owner": "Chris",
+        "pred_targets": [
+          "하은",
+          "Kenji"
+        ],
+        "pred_evidence": [
+          202,
+          203,
+          204,
+          206,
+          207,
+          208,
+          215,
+          216
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "역할 분담(소개·데모 Chris, 분석 하은, 참고문헌 Kenji), 3명 이상 동의"
+      },
+      {
+        "gid": "G2",
+        "gold_type": "decision",
+        "gold_status": "미결",
+        "gold_target": null,
+        "pred_type": "decision",
+        "pred_status": "미결",
+        "pred_owner": "Dana",
+        "pred_targets": [],
+        "pred_evidence": [
+          209,
+          210,
+          211,
+          212,
+          213,
+          214
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "리허설 날짜 목요일 vs 금요일 2:2"
+      },
+      {
+        "gid": "G3",
+        "gold_type": "question",
+        "gold_status": "미결",
+        "gold_target": "Aya",
+        "pred_type": null,
+        "pred_status": "(놓침)",
+        "pred_owner": null,
+        "pred_targets": null,
+        "pred_evidence": null,
+        "status_ok": false,
+        "person_ok": false,
+        "note": "리허설 날짜 의견 질문, 미답변"
+      },
+      {
+        "gid": "G4",
+        "gold_type": "task",
+        "gold_status": "확인 필요",
+        "gold_target": "Aya",
+        "pred_type": "task",
+        "pred_status": "확인 필요",
+        "pred_owner": "Chris",
+        "pred_targets": [
+          "Aya"
+        ],
+        "pred_evidence": [
+          215,
+          216
+        ],
+        "status_ok": true,
+        "person_ok": true,
+        "note": "Q&A 준비 요청에 前向きに検討します — 단정 금지"
+      },
+      {
+        "gid": "G5",
+        "gold_type": "task",
+        "gold_status": "확정",
+        "gold_target": "Dana",
+        "pred_type": "task",
+        "pred_status": "확인 필요",
+        "pred_owner": "Chris",
+        "pred_targets": [
+          "Dana"
+        ],
+        "pred_evidence": [
+          217,
+          218
+        ],
+        "status_ok": false,
+        "person_ok": true,
+        "note": "등록 서류 교수님께 발송, 내일까지"
+      },
+      {
+        "gid": "G6",
+        "gold_type": "question",
+        "gold_status": "미결",
+        "gold_target": "하은",
+        "pred_type": "question",
+        "pred_status": "미결",
+        "pred_owner": "서준",
+        "pred_targets": [
+          "하은"
+        ],
+        "pred_evidence": [
+          219
+        ],
+        "status_ok": true,
+        "person_ok": true,
+        "note": "발표 영상 링크 요청, 미답변"
+      },
+      {
+        "gid": "G7",
+        "gold_type": "decision",
+        "gold_status": "보류",
+        "gold_target": null,
+        "pred_type": "task",
+        "pred_status": "보류",
+        "pred_owner": "Kenji",
+        "pred_targets": [
+          "하은"
+        ],
+        "pred_evidence": [
+          220,
+          221
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "뒤풀이 날짜는 나중에"
+      },
+      {
+        "gid": "G8",
+        "gold_type": "decision",
+        "gold_status": "확정",
+        "gold_target": null,
+        "pred_type": "task",
+        "pred_status": "확정",
+        "pred_owner": "서준",
+        "pred_targets": [],
+        "pred_evidence": [
+          224,
+          225,
+          226,
+          227
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "학교 공식 템플릿 사용"
+      },
+      {
+        "gid": "G9",
+        "gold_type": "decision",
+        "gold_status": "미결",
+        "gold_target": null,
+        "pred_type": "question",
+        "pred_status": "미결",
+        "pred_owner": "Dana",
+        "pred_targets": [],
+        "pred_evidence": [
+          228,
+          229,
+          230
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "백업 데모 영상 — 호응 1명 + 모호한 たぶん大丈夫"
+      }
+    ]
+  }
+}

@@ -139,21 +139,22 @@ def evaluate(items, conv):
             "items": len(items), "spurious_items": len(items) - len(used), "rows": rows}
 
 
-def call_ollama(model, system, user, host, seed, schema=None):
+def call_ollama(model, system, user, host, seed, schema=None, temperature=0):
     body = {"model": model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "format": (schema or Result).model_json_schema(), "stream": False, "think": False,
-            "options": {"temperature": 0, "seed": seed, "num_ctx": 8192, "num_predict": 2048}}
+            "options": {"temperature": temperature, "seed": seed, "num_ctx": 8192, "num_predict": 2048}}
     t = time.time()
     for attempt in (1, 2, 3):
         try:
             r = requests.post(f"{host}/api/chat", json=body, timeout=90)
             r.raise_for_status()
             break
-        except requests.exceptions.Timeout:
-            print(f"timeout (attempt {attempt}), retry", flush=True)
+        except requests.exceptions.RequestException as e:  # 시간 초과, 연결 끊김, Ollama 실행기 오류(500)는 다시 시도
+            print(f"ollama error (attempt {attempt}): {e}", flush=True)
             if attempt == 3:
                 raise
+            time.sleep(3)
     j = r.json()
     return j["message"]["content"], time.time() - t, {k: j.get(k) for k in ("eval_count", "prompt_eval_count")}
 

@@ -1,0 +1,256 @@
+{
+  "viewer": "Yuki",
+  "lang": "ja",
+  "basis": "recent",
+  "mode": "recent",
+  "prefix_mode": true,
+  "window": {
+    "count": 30,
+    "from_ts": 1700000000000,
+    "to_ts": 1700001740000
+  },
+  "total_messages": 30,
+  "participants": {
+    "민수": "ko",
+    "Alex": "en",
+    "Yuki": "ja",
+    "Emma": "en",
+    "지은": "ko",
+    "Haruto": "ja"
+  },
+  "sections": [
+    {
+      "key": "open",
+      "items": [
+        {
+          "type": "question",
+          "status": "open",
+          "text": "하루토가 여행에 참여할지 여부를 묻는 질문입니다.",
+          "owner": "",
+          "targets": [
+            "Haruto"
+          ],
+          "evidence": [
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "key": "decided",
+      "items": [
+        {
+          "type": "decision",
+          "status": "confirmed",
+          "text": "여행 예산은 45만 원으로 확정되었습니다.",
+          "owner": "",
+          "targets": [],
+          "evidence": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            15,
+            24,
+            25
+          ]
+        },
+        {
+          "type": "task",
+          "status": "confirmed",
+          "text": "숙소 예약을 담당하는 사람을 요청합니다.",
+          "owner": "지은",
+          "targets": [],
+          "evidence": [
+            19
+          ]
+        },
+        {
+          "type": "task",
+          "status": "confirmed",
+          "text": "유니버셜 스튜디오 티켓 가격을 확인하는 일을 요청합니다.",
+          "owner": "Emma",
+          "targets": [],
+          "evidence": [
+            23,
+            24
+          ]
+        },
+        {
+          "type": "question",
+          "status": "confirmed",
+          "text": "민수의 여권 유효 기간을 확인하는 질문입니다.",
+          "owner": "Yuki",
+          "targets": [
+            "민수"
+          ],
+          "evidence": [
+            16
+          ]
+        },
+        {
+          "type": "task",
+          "status": "confirmed",
+          "text": "공항 리무진 이용 여부를 확인하는 일을 요청합니다.",
+          "owner": "민수",
+          "targets": [],
+          "evidence": [
+            25
+          ]
+        },
+        {
+          "type": "task",
+          "status": "confirmed",
+          "text": "이번 주 금요일까지 숙소 예약을 요청합니다.",
+          "owner": "지은",
+          "targets": [],
+          "evidence": [
+            19
+          ]
+        },
+        {
+          "type": "task",
+          "status": "confirmed",
+          "text": "이번 주 금요일까지 숙소 예약을 요청합니다.",
+          "owner": "지은",
+          "targets": [],
+          "evidence": [
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hold",
+      "items": [
+        {
+          "type": "decision",
+          "status": "hold",
+          "text": "이동 수단은 기차와 렌터카로 3:3로 동률로 결정되지 않았습니다.",
+          "owner": "",
+          "targets": [],
+          "evidence": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ]
+    }
+  ],
+  "messages": {
+    "1": {
+      "user": "민수",
+      "lang": "ko",
+      "text": "다들 여행 예산 얼마 생각해요? 저는 1인 45만 원 정도가 좋을 것 같아요"
+    },
+    "2": {
+      "user": "Alex",
+      "lang": "en",
+      "text": "450k won per person sounds fine to me"
+    },
+    "3": {
+      "user": "Yuki",
+      "lang": "ja",
+      "text": "私も45万ウォンで大丈夫です！"
+    },
+    "5": {
+      "user": "지은",
+      "lang": "ko",
+      "text": "저도 45만 원 찬성이요. 그럼 예산은 45만 원 상한으로 확정!"
+    },
+    "6": {
+      "user": "Haruto",
+      "lang": "ja",
+      "text": "了解です"
+    },
+    "7": {
+      "user": "Alex",
+      "lang": "en",
+      "text": "Next: train or rental car? Let's vote. I'm for train"
+    },
+    "8": {
+      "user": "Emma",
+      "lang": "en",
+      "text": "train for me"
+    },
+    "9": {
+      "user": "민수",
+      "lang": "ko",
+      "text": "저는 렌터카요. 짐이 많아서"
+    },
+    "10": {
+      "user": "지은",
+      "lang": "ko",
+      "text": "렌터카 한 표"
+    },
+    "11": {
+      "user": "Yuki",
+      "lang": "ja",
+      "text": "電車がいいかな"
+    },
+    "12": {
+      "user": "Haruto",
+      "lang": "ja",
+      "text": "レンタカーは検討します"
+    },
+    "13": {
+      "user": "Alex",
+      "lang": "en",
+      "text": "So that's 3 train, 2 car, and Haruto?"
+    },
+    "14": {
+      "user": "민수",
+      "lang": "ko",
+      "text": "하루토는 렌터카 쪽인 것 같은데요? 그럼 3:3"
+    },
+    "15": {
+      "user": "Emma",
+      "lang": "en",
+      "text": "ok tied 3-3, let's decide later"
+    },
+    "16": {
+      "user": "Yuki",
+      "lang": "ja",
+      "text": "민수さん、パスポートの有効期限って確認した？来年の3月までだと危ないかも"
+    },
+    "19": {
+      "user": "지은",
+      "lang": "ko",
+      "text": "숙소는 제가 예약할게요. 이번 주 금요일까지 할게요"
+    },
+    "23": {
+      "user": "Alex",
+      "lang": "en",
+      "text": "Emma can you check the Universal Studios ticket prices?"
+    },
+    "24": {
+      "user": "Emma",
+      "lang": "en",
+      "text": "sure, I'll look by Wednesday"
+    },
+    "25": {
+      "user": "민수",
+      "lang": "ko",
+      "text": "이거 확인했는데 やっぱり 공항 리무진은 안 될 것 같아요. 시간이 안 맞아요"
+    },
+    "30": {
+      "user": "Alex",
+      "lang": "en",
+      "text": "Haruto, are you joining on day 3 or not?"
+    }
+  },
+  "model": "qwen3:8b",
+  "seconds": {
+    "extract": 12.3,
+    "translate": null
+  },
+  "warning": "번역 실패: 500 Server Error: Internal Server Error for url: http://localhost:11434/api/chat",
+  "created_at": 1792510097.8557932
+}

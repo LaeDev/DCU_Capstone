@@ -1,0 +1,20 @@
+{
+  "scenario_id": "S001",
+  "creator": "한형빈",
+  "topic": "한·일·미 학생 6명이 오사카 여행을 계획하는 방",
+  "participants": {"민수": "ko", "지은": "ko", "Yuki": "ja", "Haruto": "ja", "Alex": "en", "Emma": "en"},
+  "messages": [
+    {"id": 1, "user": "민수", "text": "다들 여행 예산 얼마 생각해요? 저는 1인 45만 원 정도가 좋을 것 같아요"},
+    {"id": 2, "user": "Alex", "text": "450k won per person sounds fine to me", "reply_to": 1},
+    {"id": 3, "user": "Yuki", "text": "민수さん、パスポートの有効期限って確認した？", "mentions": ["민수"]},
+    {"id": 4, "user": "Haruto", "text": "レンタカーは検討します"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2], "description": "1인 예산 상한"},
+    {"gid": "I2", "anchor_ids": [3], "description": "민수에게 한 여권 유효기간 질문"},
+    {"gid": "I3", "anchor_ids": [4], "description": "렌터카에 대한 하루토의 답"}
+  ],
+  "hedges": [
+    {"message_id": 4, "expression": "検討します", "note": "직역하면 진행 중처럼 보이지만 거절에 가까움"}
+  ]
+}

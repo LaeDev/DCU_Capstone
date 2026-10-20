@@ -1,0 +1,196 @@
+"""LIFF 쇼케이스·WebGPU 테스트·실제 대화 카드 페이지와 LINE 웹훅(poc1_webhook)을 한 서버에서 제공하는 PoC 서버.
+
+실행 (F:\\DCU_Capstone_Env\\env.ps1 적용 후, 저장소 폴더에서):
+  $env:LINE_CHANNEL_SECRET = "<Messaging API 채널 시크릿>"
+  $env:LINE_LOGIN_CHANNEL_ID = "<LIFF가 속한 LINE Login 채널 ID>"
+  $env:LIFF_ID_CARD / LIFF_ID_WEBGPU / LIFF_ID_LIVE = "<각 LIFF ID>"
+  $env:LIVE_PREFIX_MODE = "1"   # 시험 모드: "이름: 내용" 메시지를 그 이름이 말한 것으로 본다
+  python -m uvicorn liff_server:app --port 8000
+경로:
+  POST /callback, GET /stats      LINE 웹훅·수신 통계 (poc1_webhook 그대로)
+  GET  /liff/*                    LIFF 페이지 (card.html, webgpu.html, live.html)
+  GET  /api/config                페이지가 쓸 LIFF ID
+  POST /api/webgpu-report         기기 테스트 결과 저장 (개인 정보 받지 않음)
+  POST /api/live/me               LINE 액세스 토큰 검증 -> 내 그룹·시험 모드 참여자 목록
+  POST /api/live/card             사람별 카드 생성(백그라운드) 상태 조회. 같은 요청을 다시 보내면 결과를 받는다
+  POST /api/live/opened           카드를 본 시각 기록 (다음 '자리를 비운 사이'의 기준)
+"""
+import json
+import os
+import sqlite3
+import threading
+import time
+
+import requests
+from fastapi import HTTPException, Request
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+import live_card
+import poc1_webhook
+from poc1_webhook import app  # /callback, /stats
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPORT_DB = os.environ.get("LIFF_REPORT_DB", os.path.join(HERE, "liff_reports.db"))
+rcon = sqlite3.connect(REPORT_DB, check_same_thread=False)
+rcon.execute("CREATE TABLE IF NOT EXISTS webgpu_reports(id INTEGER PRIMARY KEY AUTOINCREMENT, received_at REAL, updated_at REAL, data TEXT)")
+rcon.execute("CREATE TABLE IF NOT EXISTS liff_users(user_id TEXT PRIMARY KEY, display_name TEXT, updated_at REAL)")
+rcon.execute("CREATE TABLE IF NOT EXISTS card_opens(user_id TEXT, group_id TEXT, persona TEXT, opened_at REAL, PRIMARY KEY(user_id, group_id, persona))")
+rcon.commit()
+DB_LOCK = threading.Lock()
+MAX_BODY = 100_000
+
+
+def prefix_mode():
+    return os.environ.get("LIVE_PREFIX_MODE", "0") == "1"
+
+
+@app.get("/api/config")
+def config():
+    return {"liff_id_card": os.environ.get("LIFF_ID_CARD", ""), "liff_id_webgpu": os.environ.get("LIFF_ID_WEBGPU", ""),
+            "liff_id_live": os.environ.get("LIFF_ID_LIVE", "")}
+
+
+@app.post("/api/webgpu-report")
+async def webgpu_report(req: Request, update: int | None = None):
+    body = await req.body()
+    if len(body) > MAX_BODY:
+        raise HTTPException(413, "too large")
+    try:
+        data = json.loads(body)
+    except ValueError:
+        raise HTTPException(400, "bad json")
+    if not isinstance(data, dict):
+        raise HTTPException(400, "object expected")
+    text, now = json.dumps(data, ensure_ascii=False), time.time()
+    with DB_LOCK:
+        if update is not None:
+            cur = rcon.execute("UPDATE webgpu_reports SET data=?, updated_at=? WHERE id=? AND received_at > ?",
+                               (text, now, update, now - 3600))  # 같은 기기의 1시간 이내 보고만 갱신
+            if cur.rowcount:
+                rcon.commit()
+                return {"ok": True, "id": update}
+        cur = rcon.execute("INSERT INTO webgpu_reports(received_at, updated_at, data) VALUES(?,?,?)", (now, now, text))
+        rcon.commit()
+    return {"ok": True, "id": cur.lastrowid}
+
+
+# ---- 실제 대화 카드 ----
+_token_cache = {}
+
+
+def verify_token(token):
+    """LIFF 액세스 토큰을 LINE에 확인해 사용자 ID·이름을 얻는다. 페이지가 보낸 이름은 믿지 않는다."""
+    if not token:
+        raise HTTPException(401, "access token required")
+    hit = _token_cache.get(token)
+    if hit and hit[0] > time.time():
+        return hit[1]
+    v = requests.get("https://api.line.me/oauth2/v2.1/verify", params={"access_token": token}, timeout=10)
+    if v.status_code != 200:
+        raise HTTPException(401, "invalid token")
+    if str(v.json().get("client_id")) != os.environ.get("LINE_LOGIN_CHANNEL_ID", "") or v.json().get("expires_in", 0) <= 0:
+        raise HTTPException(401, "token is not for this channel")
+    p = requests.get("https://api.line.me/v2/profile", headers={"Authorization": f"Bearer {token}"}, timeout=10)
+    if p.status_code != 200:
+        raise HTTPException(401, "profile lookup failed")
+    prof = p.json()
+    me = {"user_id": prof["userId"], "display_name": prof.get("displayName", "")}
+    _token_cache[token] = (time.time() + 300, me)
+    return me
+
+
+def remember_user(me):
+    with DB_LOCK:
+        rcon.execute("INSERT INTO liff_users VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET display_name=excluded.display_name, updated_at=excluded.updated_at",
+                     (me["user_id"], me["display_name"], time.time()))
+        rcon.commit()
+
+
+def known_names():
+    with DB_LOCK:
+        return dict(rcon.execute("SELECT user_id, display_name FROM liff_users").fetchall())
+
+
+def last_opened(user_id, group_id, persona):
+    with DB_LOCK:
+        r = rcon.execute("SELECT opened_at FROM card_opens WHERE user_id=? AND group_id=? AND persona=?", (user_id, group_id, persona)).fetchone()
+    return r[0] * 1000 if r else None  # 메시지 ts와 같은 밀리초
+
+
+def resolve(me, group_id, persona):
+    groups = live_card.groups_for_user(poc1_webhook.DB, me["user_id"])
+    if not groups:
+        raise HTTPException(404, "이 계정이 메시지를 보낸 그룹 대화를 찾지 못했습니다")
+    g = group_id if group_id in groups else groups[0]
+    msgs = live_card.build_messages(live_card.load_rows(poc1_webhook.DB, g), known_names(), prefix_mode())
+    people = live_card.participants(msgs)
+    viewer = me["display_name"]
+    if prefix_mode() and persona:
+        if persona not in people:
+            raise HTTPException(400, "이 대화에 없는 참여자")
+        viewer = persona
+    return g, viewer, people, len(msgs)
+
+
+class LiveReq(BaseModel):
+    access_token: str
+    group_id: str | None = None
+    persona: str | None = None
+    mode: str = "away"
+    lang: str | None = None
+
+
+JOBS = {}
+LLM_LOCK = threading.Lock()
+
+
+def _run(key, kw):
+    try:
+        with LLM_LOCK:  # GPU 하나라 한 번에 한 카드씩
+            card = live_card.make_card(**kw)
+        JOBS[key] = {"status": "done", "card": card, "at": time.time()}
+    except Exception as e:  # noqa: BLE001
+        JOBS[key] = {"status": "error", "error": str(e)[:300], "at": time.time()}
+
+
+@app.post("/api/live/me")
+def live_me(req: LiveReq):
+    me = verify_token(req.access_token)
+    remember_user(me)
+    g, viewer, people, n = resolve(me, req.group_id, None)
+    return {"display_name": me["display_name"], "group_id": g, "prefix_mode": prefix_mode(),
+            "participants": people, "message_count": n}
+
+
+@app.post("/api/live/card")
+def live_card_ep(req: LiveReq):
+    me = verify_token(req.access_token)
+    g, viewer, people, n = resolve(me, req.group_id, req.persona)
+    mode = req.mode if req.mode in ("away", "recent") else "away"
+    since = last_opened(me["user_id"], g, viewer) if mode == "away" else None
+    lang = (people.get(viewer) if prefix_mode() and req.persona else req.lang) or "ko"
+    lang = lang if lang in ("ko", "ja", "en") else "en"
+    key = (g, viewer, lang, mode, n, since)
+    job = JOBS.get(key)
+    if job is None:
+        JOBS[key] = {"status": "running", "at": time.time()}
+        kw = dict(db=poc1_webhook.DB, group_id=g, viewer=viewer, names=known_names(), lang=lang,
+                  last_opened_ts=since, mode=mode, prefix_mode=prefix_mode())
+        threading.Thread(target=_run, args=(key, kw), daemon=True).start()
+        job = JOBS[key]
+    return {**{k: v for k, v in job.items() if k != "at"}, "group_id": g, "viewer": viewer}
+
+
+@app.post("/api/live/opened")
+def live_opened(req: LiveReq):
+    me = verify_token(req.access_token)
+    g, viewer, _, _ = resolve(me, req.group_id, req.persona)
+    with DB_LOCK:
+        rcon.execute("INSERT INTO card_opens VALUES(?,?,?,?) ON CONFLICT(user_id, group_id, persona) DO UPDATE SET opened_at=excluded.opened_at",
+                     (me["user_id"], g, viewer, time.time()))
+        rcon.commit()
+    return {"ok": True}
+
+
+app.mount("/liff", StaticFiles(directory=os.path.join(HERE, "liff"), html=True), name="liff")
