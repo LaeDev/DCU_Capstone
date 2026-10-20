@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CORE 실제 카드</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--sub:#5d6470;--line:#e3e6ea;--accent:#06c755;
+ --ok:#0a7d3b;--ok-bg:#e3f6ea;--open:#8a5a00;--open-bg:#fff2d6;--hold:#4a5160;--hold-bg:#eceef2;--check:#a3261f;--check-bg:#fde5e3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1114;--card:#1a1d22;--ink:#eef0f3;--sub:#a1a8b3;--line:#2b3038;
+ --ok:#6fd99a;--ok-bg:#16301f;--open:#f2c766;--open-bg:#33290f;--hold:#c2c8d1;--hold-bg:#262a31;--check:#ff9a91;--check-bg:#3a1a18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Noto Sans KR","Noto Sans JP",sans-serif;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.room{font-size:13px;color:var(--sub)}
+h1{font-size:20px;margin:2px 0 10px;line-height:1.3}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.row button{flex:1;min-width:80px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer}
+.row button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.row button:disabled{opacity:.5}
+.status{font-size:13px;color:var(--sub);margin:8px 0}
+section{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}
+h2{font-size:14px;margin:0 0 8px;color:var(--sub);font-weight:600}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.confirmed{color:var(--ok);background:var(--ok-bg)}.open{color:var(--open);background:var(--open-bg)}.hold{color:var(--hold);background:var(--hold-bg)}.check{color:var(--check);background:var(--check-bg)}
+.src{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px}
+.ev button{border:0;background:none;color:var(--sub);font:inherit;font-size:12.5px;padding:4px 0;cursor:pointer;text-decoration:underline}
+.ev ol{list-style:none;margin:6px 0 0;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:13px}
+.ev li{padding:3px 0}.u{font-weight:600}
+.note{font-size:12px;color:var(--sub);margin-top:14px}
+.empty{color:var(--sub);font-size:14px}
+</style>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+<div class="room" id="room">LINE 그룹 대화</div>
+<h1 id="title">카드를 준비하고 있어요</h1>
+<div class="row" id="who" hidden></div>
+<div class="row" id="modes" hidden></div>
+<div class="status" id="status"></div>
+<main id="main"></main>
+<p class="note" id="note"></p>
+<script>
+const FLAG = {ko:"🇰🇷", ja:"🇯🇵", en:"🇺🇸"};
+const T = {
+ ko:{title:"자리를 비운 사이", away:"자리를 비운 사이", recent:"최근 대화", making:s=>`LLM이 카드를 만드는 중… (${s}초)`, show:n=>`원문 ${n}개 보기`, hide:"원문 접기", none:"이 범위에는 카드에 올릴 항목이 없어요.",
+     sec:{to_me:"내게 온 질문·요청",my_tasks:"내가 맡은 일",my_asks:"내가 요청한 것 (아직 진행 중)",open:"아직 안 정해진 것",decided:"정해진 것",hold:"보류"}, st:{confirmed:"확정",open:"미결",hold:"보류",check:"확인 필요"},
+     basis:{last_opened:"마지막으로 카드를 연 뒤",last_spoke:"마지막으로 말한 뒤",recent:"최근 대화"}, rule:"규칙", llm:"LLM"},
+ ja:{title:"不在の間に", away:"不在の間", recent:"最近の会話", making:s=>`LLMがカードを作成中… (${s}秒)`, show:n=>`原文${n}件を見る`, hide:"原文を閉じる", none:"この範囲にはカードに載せる項目がありません。",
+     sec:{to_me:"あなたへの質問・依頼",my_tasks:"あなたの担当",my_asks:"あなたの依頼（進行中）",open:"まだ決まっていないこと",decided:"決まったこと",hold:"保留"}, st:{confirmed:"確定",open:"未決",hold:"保留",check:"要確認"},
+     basis:{last_opened:"最後にカードを開いた後",last_spoke:"最後に発言した後",recent:"最近の会話"}, rule:"ルール", llm:"LLM"},
+ en:{title:"While you were away", away:"While away", recent:"Recent chat", making:s=>`The LLM is building your card… (${s}s)`, show:n=>`Show ${n} original messages`, hide:"Hide originals", none:"Nothing to show for this range.",
+     sec:{to_me:"Asked of you",my_tasks:"Your tasks",my_asks:"Your requests (pending)",open:"Still undecided",decided:"Decided",hold:"On hold"}, st:{confirmed:"Decided",open:"Open",hold:"On hold",check:"Needs check"},
+     basis:{last_opened:"since you last opened the card",last_spoke:"since you last spoke",recent:"recent chat"}, rule:"rule", llm:"LLM"}};
+let token, me, persona = null, mode = "away", lineLang = "ko";
+const $ = id => document.getElementById(id);
+function el(tag, attrs={}, ...kids){ const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs)) k==="class"?e.className=v:e.setAttribute(k,v); for(const c of kids) e.append(c); return e; }
+const post = (url, body) => fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({access_token: token, group_id: me?.group_id, persona, mode, lang: lineLang, ...body})});
+function L(){ return T[(me?.prefix_mode && persona ? me.participants[persona] : lineLang)] || T.en; }
+
+function controls(){
+ const t = L();
+ if (me.prefix_mode){ const who=$("who"); who.hidden=false; who.replaceChildren();
+  for (const [name, lang] of Object.entries(me.participants)){ const b=el("button",{type:"button","aria-pressed":String(name===persona)}, `${FLAG[lang]||""} ${name}`); b.onclick=()=>{persona=name; load();}; who.append(b); } }
+ const ms=$("modes"); ms.hidden=false; ms.replaceChildren();
+ for (const m of ["away","recent"]){ const b=el("button",{type:"button","aria-pressed":String(m===mode)}, t[m]); b.onclick=()=>{mode=m; load();}; ms.append(b); }
+}
+
+function render(card){
+ const t = T[card.lang] || T.en;
+ document.documentElement.lang = card.lang;
+ $("title").textContent = `${t.title} · ${FLAG[card.lang]||""} ${card.viewer}`;
+ const main=$("main"); main.replaceChildren();
+ if (!card.sections.length) main.append(el("p",{class:"empty"}, t.none));
+ for (const s of card.sections){
+  const sec = el("section",{}, el("h2",{}, t.sec[s.key]||s.key));
+  for (const it of s.items){
+   const row = el("div",{class:"item"}, el("span",{class:"badge "+it.status}, t.st[it.status]||it.status), it.text, el("span",{class:"src"}, it.source==="rule"?t.rule:t.llm));
+   if (it.evidence.length){ const list=el("ol",{hidden:""}); for (const id of it.evidence){ const m=card.messages[id]; if(m) list.append(el("li",{}, el("span",{class:"u"}, `${FLAG[m.lang]||""} ${m.user}`), " ", m.text)); }
+    const btn=el("button",{type:"button"}, t.show(it.evidence.length)); btn.onclick=()=>{const o=list.hasAttribute("hidden"); o?list.removeAttribute("hidden"):list.setAttribute("hidden",""); btn.textContent=o?t.hide:t.show(it.evidence.length);};
+    row.append(el("div",{class:"ev"}, btn, list)); }
+   sec.append(row);
+  }
+  main.append(sec);
+ }
+ const tr = card.seconds.translate ? ` · 번역 ${card.seconds.translate}초` : "";
+ $("note").textContent = `LLM(${card.model})이 만든 카드입니다. 틀릴 수 있어요. 범위: ${t.basis[card.basis]} · 메시지 ${card.window.count}개 · 추출 ${card.seconds.extract}초${tr}`
+  + (card.prefix_mode ? " · 시험 모드: '이름: 내용' 메시지를 그 이름이 말한 것으로 봅니다." : "") + (card.warning ? ` · ${card.warning}` : "");
+}
+
+async function load(){
+ controls(); $("main").replaceChildren(); $("note").textContent=""; const t=L(); const t0=Date.now();
+ for (;;){
+  const r = await post("/api/live/card", {}); const j = await r.json();
+  if (!r.ok){ $("status").textContent = "오류: " + (j.detail || r.status); return; }
+  if (j.status === "done"){ $("status").textContent = ""; render(j.card); if (mode==="away") post("/api/live/opened", {}); return; }
+  if (j.status === "error"){ $("status").textContent = "카드를 만들지 못했어요: " + j.error; return; }
+  const s = Math.round((Date.now()-t0)/1000); $("status").textContent = t.making(s);
+  if (s > 180){ $("status").textContent += " — 시간이 너무 걸려 멈췄어요. 다시 열어 주세요."; return; }
+  await new Promise(res=>setTimeout(res, 2500));
+ }
+}
+
+async function main(){
+ try{
+  const cfg = await (await fetch("/api/config")).json();
+  if (!cfg.liff_id_live || !window.liff) throw new Error("LIFF 설정이 없습니다");
+  await liff.init({liffId: cfg.liff_id_live});
+  if (!liff.isLoggedIn()){ liff.login(); return; }
+  lineLang = (liff.getLanguage()||"ko").slice(0,2); token = liff.getAccessToken();
+  const r = await post("/api/live/me", {}); const j = await r.json();
+  if (!r.ok){ $("title").textContent = "카드를 열 수 없어요"; $("status").textContent = j.detail || r.status; return; }
+  me = j; $("room").textContent = `LINE 그룹 대화 · 메시지 ${me.message_count}개`;
+  if (me.prefix_mode) persona = Object.keys(me.participants).includes(me.display_name) ? me.display_name : Object.keys(me.participants)[0];
+  await load();
+ }catch(e){ $("title").textContent = "카드를 열 수 없어요"; $("status").textContent = e.message; }
+}
+main();
+</script>
+</body>
+</html>

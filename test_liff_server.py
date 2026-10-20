@@ -9,6 +9,7 @@ os.environ["LIFF_REPORT_DB"] = os.path.join(tempfile.mkdtemp(prefix="lifftest_")
 os.environ.setdefault("LINE_CHANNEL_SECRET", "test")
 os.environ["LIFF_ID_CARD"] = "card-id"
 os.environ["LIFF_ID_WEBGPU"] = "gpu-id"
+os.environ["LIFF_ID_LIVE"] = "live-id"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -19,7 +20,7 @@ c = TestClient(liff_server.app)
 
 class LiffServer(unittest.TestCase):
     def test_config(self):
-        self.assertEqual(c.get("/api/config").json(), {"liff_id_card": "card-id", "liff_id_webgpu": "gpu-id"})
+        self.assertEqual(c.get("/api/config").json(), {"liff_id_card": "card-id", "liff_id_webgpu": "gpu-id", "liff_id_live": "live-id"})
 
     def test_report_insert_update_and_limits(self):
         r1 = c.post("/api/webgpu-report", json={"webgpu": {"available": True}}).json()
