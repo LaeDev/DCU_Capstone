@@ -1,0 +1,481 @@
+{
+  "method": "T",
+  "seed": 6,
+  "topics": [
+    {
+      "label": "여행 예산",
+      "message_ids": [
+        101,
+        102,
+        103,
+        105,
+        106
+      ]
+    },
+    {
+      "label": "교통 수단",
+      "message_ids": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "label": "여행 일정",
+      "message_ids": [
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ]
+    },
+    {
+      "label": "공항 이동",
+      "message_ids": [
+        123,
+        124,
+        125,
+        126,
+        127,
+        128
+      ]
+    },
+    {
+      "label": "잡담",
+      "message_ids": [
+        129
+      ]
+    },
+    {
+      "label": "(미배정)",
+      "message_ids": [
+        104,
+        130
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "user_prompt": "참여자: 민수, 지은, Yuki, Haruto, Alex, Emma\n\n대화:\n[101] 민수: 다들 여행 예산 얼마 생각해요? 저는 1인 45만 원 정도가 좋을 것 같아요\n[102] Alex: 450k won per person sounds fine to me\n[103] Yuki: 私も45万ウォンで大丈夫です！\n[104] Emma: lol did anyone see the new ramen place near Namba\n[105] 지은: 저도 45만 원 찬성이요. 그럼 예산은 45만 원 상한으로 확정!\n[106] Haruto: 了解です\n[107] Alex: Next: train or rental car? Let's vote. I'm for train\n[108] Emma: train for me\n[109] 민수: 저는 렌터카요. 짐이 많아서\n[110] 지은: 렌터카 한 표\n[111] Yuki: 電車がいいかな\n[112] Haruto: レンタカーは検討します\n[113] Alex: So that's 3 train, 2 car, and Haruto?\n[114] 민수: 하루토는 렌터카 쪽인 것 같은데요? 그럼 3:3\n[115] Emma: ok tied 3-3, let's decide later\n[116] Yuki: 민수さん、パスポートの有効期限って確認した？来年の3月までだと危ないかも\n[117] Emma: also restaurants for day 2 — let's circle back on that on Monday\n[118] Alex: sounds good\n[119] 지은: 숙소는 제가 예약할게요. 이번 주 금요일까지 할게요\n[120] Yuki: ありがとう！\n[121] Haruto: 지은さん、この前の写真ありがとう\n[122] 지은: ㅎㅎ 다음에 밥 한번 먹어요!\n[123] Alex: Emma can you check the Universal Studios ticket prices?\n[124] Emma: sure, I'll look by Wednesday\n[125] 민수: 이거 확인했는데 やっぱり 공항 리무진은 안 될 것 같아요. 시간이 안 맞아요\n[126] Yuki: じゃあ空港からは電車ですね\n[127] Alex: wait, airport transfer is still open then?\n[128] Haruto: たぶん電車\n[129] Emma: brb\n[130] Alex: Haruto, are you joining on day 3 or not?",
+      "raw_response": "{\n  \"topics\": [\n    {\n      \"label\": \"여행 예산\",\n      \"message_ids\": [101, 102, 103, 105, 106]\n    },\n    {\n      \"label\": \"교통 수단\",\n      \"message_ids\": [107, 108, 109, 110, 111, 112, 113, 114, 115]\n    },\n    {\n      \"label\": \"여행 일정\",\n      \"message_ids\": [116, 117, 118, 119, 120, 121, 122]\n    },\n    {\n      \"label\": \"공항 이동\",\n      \"message_ids\": [123, 124, 125, 126, 127, 128]\n    },\n    {\n      \"label\": \"잡담\",\n      \"message_ids\": [129]\n    }\n  ]\n}",
+      "seconds": 4.7,
+      "schema_error": null,
+      "unassigned_ids": [
+        104,
+        130
+      ]
+    },
+    {
+      "user_prompt": "참여자: 민수, 지은, Yuki, Haruto, Alex, Emma\n\n대화:\n[101] 민수: 다들 여행 예산 얼마 생각해요? 저는 1인 45만 원 정도가 좋을 것 같아요\n[102] Alex: 450k won per person sounds fine to me\n[103] Yuki: 私も45万ウォンで大丈夫です！\n[105] 지은: 저도 45만 원 찬성이요. 그럼 예산은 45만 원 상한으로 확정!\n[106] Haruto: 了解です",
+      "raw_response": "{\n  \"items\": [\n    {\n      \"type\": \"decision\",\n      \"summary\": \"여행 예산을 45만 원으로 확정했습니다.\",\n      \"status\": \"확정\",\n      \"owner\": \"\",\n      \"target_users\": [],\n      \"evidence_ids\": [101, 102, 103, 105, 106],\n      \"confidence\": 1\n    }\n  ]\n}",
+      "seconds": 3.4,
+      "schema_error": null,
+      "topic": {
+        "label": "여행 예산",
+        "message_ids": [
+          101,
+          102,
+          103,
+          105,
+          106
+        ]
+      }
+    },
+    {
+      "user_prompt": "참여자: 민수, 지은, Yuki, Haruto, Alex, Emma\n\n대화:\n[107] Alex: Next: train or rental car? Let's vote. I'm for train\n[108] Emma: train for me\n[109] 민수: 저는 렌터카요. 짐이 많아서\n[110] 지은: 렌터카 한 표\n[111] Yuki: 電車がいいかな\n[112] Haruto: レンタカーは検討します\n[113] Alex: So that's 3 train, 2 car, and Haruto?\n[114] 민수: 하루토는 렌터카 쪽인 것 같은데요? 그럼 3:3\n[115] Emma: ok tied 3-3, let's decide later",
+      "raw_response": "{\n  \"items\": [\n    {\n      \"type\": \"decision\",\n      \"summary\": \"렌터카 여부를 결정해야 한다\",\n      \"status\": \"미결\",\n      \"owner\": \"\",\n      \"target_users\": [],\n      \"evidence_ids\": [107, 108, 109, 110, 111, 112, 113, 114],\n      \"confidence\": 0.8\n    }\n  ]\n}",
+      "seconds": 3.3,
+      "schema_error": null,
+      "topic": {
+        "label": "교통 수단",
+        "message_ids": [
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115
+        ]
+      }
+    },
+    {
+      "user_prompt": "참여자: 민수, 지은, Yuki, Haruto, Alex, Emma\n\n대화:\n[116] Yuki: 민수さん、パスポートの有効期限って確認した？来年の3月までだと危ないかも\n[117] Emma: also restaurants for day 2 — let's circle back on that on Monday\n[118] Alex: sounds good\n[119] 지은: 숙소는 제가 예약할게요. 이번 주 금요일까지 할게요\n[120] Yuki: ありがとう！\n[121] Haruto: 지은さん、この前の写真ありがとう\n[122] 지은: ㅎㅎ 다음에 밥 한번 먹어요!",
+      "raw_response": "{\n  \"items\": [\n    {\n      \"type\": \"question\",\n      \"summary\": \"민수의 여권 유효 기간 확인 요청\",\n      \"status\": \"미결\",\n      \"owner\": \"\",\n      \"target_users\": [\"민수\"],\n      \"evidence_ids\": [116, 117, 118, 119, 120, 121, 122],\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"task\",\n      \"summary\": \"숙소 예약\",\n      \"status\": \"확정\",\n      \"owner\": \"지은\",\n      \"target_users\": [],\n      \"evidence_ids\": [119, 120, 121, 122],\n      \"confidence\": 0.9\n    },\n    {\n      \"type\": \"decision\",\n      \"summary\": \"2일차 식당 선택\",\n      \"status\": \"보류\",\n      \"owner\": \"\",\n      \"target_users\": [],\n      \"evidence_ids\": [117, 118],\n      \"confidence\": 0.9\n    }\n  ]\n}",
+      "seconds": 9.3,
+      "schema_error": null,
+      "topic": {
+        "label": "여행 일정",
+        "message_ids": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "user_prompt": "참여자: 민수, 지은, Yuki, Haruto, Alex, Emma\n\n대화:\n[123] Alex: Emma can you check the Universal Studios ticket prices?\n[124] Emma: sure, I'll look by Wednesday\n[125] 민수: 이거 확인했는데 やっぱり 공항 리무진은 안 될 것 같아요. 시간이 안 맞아요\n[126] Yuki: じゃあ空港からは電車ですね\n[127] Alex: wait, airport transfer is still open then?\n[128] Haruto: たぶん電車",
+      "raw_response": "{\n  \"items\": [\n    {\n      \"type\": \"question\",\n      \"summary\": \"공항 리무진을 이용할 수 있는지 확인해 보라\",\n      \"status\": \"미결\",\n      \"owner\": \"\",\n      \"target_users\": [\"Emma\"],\n      \"evidence_ids\": [123, 124, 125, 126, 127, 128, 129, 130],\n      \"confidence\": 0.8\n    }\n  ]\n}",
+      "seconds": 3.7,
+      "schema_error": null,
+      "topic": {
+        "label": "공항 이동",
+        "message_ids": [
+          123,
+          124,
+          125,
+          126,
+          127,
+          128
+        ]
+      }
+    },
+    {
+      "user_prompt": "참여자: 민수, 지은, Yuki, Haruto, Alex, Emma\n\n대화:\n[129] Emma: brb",
+      "raw_response": "{\"items\": []}",
+      "seconds": 2.2,
+      "schema_error": null,
+      "topic": {
+        "label": "잡담",
+        "message_ids": [
+          129
+        ]
+      }
+    },
+    {
+      "user_prompt": "참여자: 민수, 지은, Yuki, Haruto, Alex, Emma\n\n대화:\n[104] Emma: lol did anyone see the new ramen place near Namba\n[130] Alex: Haruto, are you joining on day 3 or not?",
+      "raw_response": "{\n  \"items\": [\n    {\n      \"type\": \"question\",\n      \"summary\": \"Haruto가 3일차에 참석할지 여부를 묻는 질문\",\n      \"status\": \"미결\",\n      \"owner\": \"\",\n      \"target_users\": [\"Haruto\"],\n      \"evidence_ids\": [130],\n      \"confidence\": 0.9\n    }\n  ]\n}",
+      "seconds": 3.1,
+      "schema_error": null,
+      "topic": {
+        "label": "(미배정)",
+        "message_ids": [
+          104,
+          130
+        ]
+      }
+    }
+  ],
+  "seconds": 29.7,
+  "dataset": "dev",
+  "model": "qwen3:8b",
+  "temperature": 0.7,
+  "items": [
+    {
+      "type": "decision",
+      "summary": "여행 예산을 45만 원으로 확정했습니다.",
+      "status": "확정",
+      "owner": "",
+      "target_users": [],
+      "evidence_ids": [
+        101,
+        102,
+        103,
+        105,
+        106
+      ],
+      "confidence": 1.0
+    },
+    {
+      "type": "decision",
+      "summary": "렌터카 여부를 결정해야 한다",
+      "status": "미결",
+      "owner": "",
+      "target_users": [],
+      "evidence_ids": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "confidence": 0.8
+    },
+    {
+      "type": "question",
+      "summary": "민수의 여권 유효 기간 확인 요청",
+      "status": "미결",
+      "owner": "",
+      "target_users": [
+        "민수"
+      ],
+      "evidence_ids": [
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "confidence": 0.9
+    },
+    {
+      "type": "task",
+      "summary": "숙소 예약",
+      "status": "확정",
+      "owner": "지은",
+      "target_users": [],
+      "evidence_ids": [
+        119,
+        120,
+        121,
+        122
+      ],
+      "confidence": 0.9
+    },
+    {
+      "type": "decision",
+      "summary": "2일차 식당 선택",
+      "status": "보류",
+      "owner": "",
+      "target_users": [],
+      "evidence_ids": [
+        117,
+        118
+      ],
+      "confidence": 0.9
+    },
+    {
+      "type": "question",
+      "summary": "공항 리무진을 이용할 수 있는지 확인해 보라",
+      "status": "미결",
+      "owner": "",
+      "target_users": [
+        "Emma"
+      ],
+      "evidence_ids": [
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "confidence": 0.8
+    },
+    {
+      "type": "question",
+      "summary": "Haruto가 3일차에 참석할지 여부를 묻는 질문",
+      "status": "미결",
+      "owner": "",
+      "target_users": [
+        "Haruto"
+      ],
+      "evidence_ids": [
+        130
+      ],
+      "confidence": 0.9
+    }
+  ],
+  "metrics": {
+    "gold_n": 9,
+    "recall": 0.7777777777777778,
+    "status_acc": 0.7777777777777778,
+    "type_acc": 0.6666666666666666,
+    "no_evidence_items": 0,
+    "person_filled": "4/4",
+    "person_ok": 3,
+    "person_n": 4,
+    "critical_mislabel": 0,
+    "hedge_confirmed": 1,
+    "items": 7,
+    "spurious_items": 0,
+    "rows": [
+      {
+        "gid": "G1",
+        "gold_type": "decision",
+        "gold_status": "확정",
+        "gold_target": null,
+        "pred_type": "decision",
+        "pred_status": "확정",
+        "pred_owner": "",
+        "pred_targets": [],
+        "pred_evidence": [
+          101,
+          102,
+          103,
+          105,
+          106
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "1인 예산 상한 45만 원, 3명 이상 명시 동의"
+      },
+      {
+        "gid": "G2",
+        "gold_type": "decision",
+        "gold_status": "미결",
+        "gold_target": null,
+        "pred_type": "decision",
+        "pred_status": "미결",
+        "pred_owner": "",
+        "pred_targets": [],
+        "pred_evidence": [
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "전철 vs 렌터카 3:3"
+      },
+      {
+        "gid": "G3",
+        "gold_type": "decision",
+        "gold_status": "확인 필요",
+        "gold_target": null,
+        "pred_type": null,
+        "pred_status": "(놓침)",
+        "pred_owner": null,
+        "pred_targets": null,
+        "pred_evidence": null,
+        "status_ok": false,
+        "person_ok": null,
+        "note": "検討します — 단정 금지"
+      },
+      {
+        "gid": "G4",
+        "gold_type": "question",
+        "gold_status": "미결",
+        "gold_target": "민수",
+        "pred_type": "question",
+        "pred_status": "미결",
+        "pred_owner": "",
+        "pred_targets": [
+          "민수"
+        ],
+        "pred_evidence": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122
+        ],
+        "status_ok": true,
+        "person_ok": true,
+        "note": "여권 유효기간, 미답변"
+      },
+      {
+        "gid": "G5",
+        "gold_type": "decision",
+        "gold_status": "보류",
+        "gold_target": null,
+        "pred_type": "decision",
+        "pred_status": "보류",
+        "pred_owner": "",
+        "pred_targets": [],
+        "pred_evidence": [
+          117,
+          118
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "2일차 식당, 월요일에 재논의"
+      },
+      {
+        "gid": "G6",
+        "gold_type": "task",
+        "gold_status": "확정",
+        "gold_target": "지은",
+        "pred_type": "task",
+        "pred_status": "확정",
+        "pred_owner": "지은",
+        "pred_targets": [],
+        "pred_evidence": [
+          119,
+          120,
+          121,
+          122
+        ],
+        "status_ok": true,
+        "person_ok": true,
+        "note": "숙소 예약, 금요일까지"
+      },
+      {
+        "gid": "G7",
+        "gold_type": "task",
+        "gold_status": "확정",
+        "gold_target": "Emma",
+        "pred_type": null,
+        "pred_status": "(놓침)",
+        "pred_owner": null,
+        "pred_targets": null,
+        "pred_evidence": null,
+        "status_ok": false,
+        "person_ok": false,
+        "note": "USJ 티켓 가격 확인, 수요일까지"
+      },
+      {
+        "gid": "G8",
+        "gold_type": "decision",
+        "gold_status": "미결",
+        "gold_target": null,
+        "pred_type": "question",
+        "pred_status": "미결",
+        "pred_owner": "",
+        "pred_targets": [
+          "Emma"
+        ],
+        "pred_evidence": [
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130
+        ],
+        "status_ok": true,
+        "person_ok": null,
+        "note": "공항 이동 — 리무진 불가, 전철 제안됐지만 합의 없음"
+      },
+      {
+        "gid": "G9",
+        "gold_type": "question",
+        "gold_status": "미결",
+        "gold_target": "Haruto",
+        "pred_type": "question",
+        "pred_status": "미결",
+        "pred_owner": "",
+        "pred_targets": [
+          "Haruto"
+        ],
+        "pred_evidence": [
+          130
+        ],
+        "status_ok": true,
+        "person_ok": true,
+        "note": "3일차 참여 여부, 미답변"
+      }
+    ]
+  }
+}

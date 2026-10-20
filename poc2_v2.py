@@ -139,11 +139,11 @@ def evaluate(items, conv):
             "items": len(items), "spurious_items": len(items) - len(used), "rows": rows}
 
 
-def call_ollama(model, system, user, host, seed, schema=None):
+def call_ollama(model, system, user, host, seed, schema=None, temperature=0):
     body = {"model": model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "format": (schema or Result).model_json_schema(), "stream": False, "think": False,
-            "options": {"temperature": 0, "seed": seed, "num_ctx": 8192, "num_predict": 2048}}
+            "options": {"temperature": temperature, "seed": seed, "num_ctx": 8192, "num_predict": 2048}}
     t = time.time()
     for attempt in (1, 2, 3):
         try:

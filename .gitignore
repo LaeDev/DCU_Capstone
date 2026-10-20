@@ -50,3 +50,7 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+# PoC 실행 중 생기는 로컬 데이터
+*.db
+eval_data/disagreements.csv
+

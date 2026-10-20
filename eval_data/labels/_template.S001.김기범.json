@@ -1,0 +1,10 @@
+{
+  "scenario_id": "S001",
+  "annotator": "김기범",
+  "labels": {
+    "I1": {"type": "decision", "status": "확정", "target": "(없음)"},
+    "I2": {"type": "question", "status": "미결", "target": "민수"},
+    "I3": {"type": "decision", "status": "확인 필요", "target": "(없음)"}
+  },
+  "missing_items_note": "작성자가 빠뜨린 항목이 보이면 여기에 메시지 id와 함께 적는다"
+}
