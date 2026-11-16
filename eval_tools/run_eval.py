@@ -11,15 +11,25 @@
   --files a b    gold 형식 파일을 직접 지정 (예: sample_conversation.json heldout_conversation.json)
   --final        평가용 30개(test_ids). 최종 평가(14·15주)에 한 번만. 확인 문구를 입력해야 열린다.
 
+다수결(--vote): seed를 앞에서부터 3개씩 묶어 묶음마다 poc2_v3.vote()로 합친다
+  (근거 id 자카드 0.3 이상이면 같은 항목, 2표 이상만 남김, 상태 동률은 확인 필요>미결>보류>확정).
+  미답 질문 규칙은 다수결 뒤에 한 번 적용한다. 묶음 안 seed 하나라도 실패하면 그 묶음 전체를 실패로 기록한다.
+조건 비교(--compare): temperature마다 seed별 LLM 호출을 한 번만 하고, 같은 출력으로
+  단일/다수결 × 규칙 켬/끔을 모두 채점한다(짝지은 비교). 결과는 조건별 하위 폴더 + compare.md.
+
 실행 예 (저장소 폴더에서)
   python eval_tools/run_eval.py --files sample_conversation.json heldout_conversation.json
   python eval_tools/run_eval.py --seeds 1,2,3 --temperature 0.7
   python eval_tools/run_eval.py --no-rule
+  python eval_tools/run_eval.py --seeds 1,2,3,4,5,6 --temperature 0.7 --vote
+  python eval_tools/run_eval.py --seeds 1,2,3 --compare --temperatures 0,0.7
 
 출력: eval_runs/<날짜시각>/  시나리오·seed별 JSON(원문 응답, 항목, 규칙 기록, 정답 대조 행), summary.json, summary.md
 """
 import argparse
+import copy
 import glob
+import hashlib
 import json
 import os
 import statistics
@@ -36,6 +46,7 @@ from common import STATUSES, load, paths, save  # noqa: E402
 import live_card as L  # noqa: E402
 from poc2_extract import Item  # noqa: E402
 from poc2_v2 import evaluate  # noqa: E402
+from poc2_v3 import vote  # noqa: E402
 
 METRICS = ["recall", "status_acc", "type_acc", "person_acc", "critical_mislabel", "hedge_confirmed", "spurious_items", "seconds"]
 FINAL_PHRASE = "최종 평가"
@@ -84,19 +95,56 @@ def rule_items(msgs, parts):
     return [by_mid[k] for k in sorted(by_mid)]
 
 
-def run_pipeline(conv, seed=0, temperature=0, use_rule=True):
-    msgs = [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in conv["messages"]]
-    parts = conv["participants"]
-    raw = []
-    t = time.time()
-    items, _, rules_log = L.extract(msgs, parts, seed=seed, temperature=temperature, raw_out=raw)
-    rules = rule_items(msgs, parts) if use_rule else []
+def messages(conv):
+    return [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in conv["messages"]]
+
+
+def llm_stage(conv, seed, temperature, cache=None):
+    """live_card.extract() 한 번. cache(dict)를 주면 같은 (대화, seed, temperature)는 다시 부르지 않는다."""
+    msgs = messages(conv)
+    key = (hashlib.sha1(json.dumps([msgs, conv["participants"]], ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+           seed, temperature)
+    if cache is None or key not in cache:
+        raw, t = [], time.time()
+        items, _, rules_log = L.extract(msgs, conv["participants"], seed=seed, temperature=temperature, raw_out=raw)
+        st = {"raw": raw[0] if raw else None, "items": items, "rules_log": rules_log, "seconds": round(time.time() - t, 1)}
+        if cache is None:
+            return st
+        cache[key] = st
+    return copy.deepcopy(cache[key])  # 조건마다 항목을 따로 쓰도록 복사
+
+
+def finish(items, conv, use_rule):
+    """미답 질문 규칙: 같은 근거의 LLM 항목을 규칙 항목으로 대체한다."""
+    rules = rule_items(messages(conv), conv["participants"]) if use_rule else []
     ruled = {e for r in rules for e in r.evidence_ids}
     dropped = [it for it in items if it.evidence_ids and set(it.evidence_ids) <= ruled]
-    final = [it for it in items if it not in dropped] + rules
-    return {"raw_response": raw[0] if raw else None, "llm_items": [it.model_dump() for it in items],
-            "rule_items": [it.model_dump() for it in rules], "dropped_by_rule": [it.model_dump() for it in dropped],
-            "rules_log": rules_log, "final_items": final, "seconds": round(time.time() - t, 1)}
+    return {"llm_items": [it.model_dump() for it in items], "rule_items": [it.model_dump() for it in rules],
+            "dropped_by_rule": [it.model_dump() for it in dropped],
+            "final_items": [it for it in items if it not in dropped] + rules}
+
+
+def run_pipeline(conv, seed=0, temperature=0, use_rule=True, cache=None):
+    st = llm_stage(conv, seed, temperature, cache)
+    res = finish(st["items"], conv, use_rule)
+    res.update(raw_response=st["raw"], rules_log=st["rules_log"], seconds=st["seconds"])
+    return res
+
+
+def run_vote(conv, seeds, temperature=0, use_rule=True, cache=None):
+    """seed마다 추출(R1~R3 포함) -> 다수결 -> 미답 질문 규칙. 시간은 seed들의 합(실제 비용)."""
+    sts = [llm_stage(conv, s, temperature, cache) for s in seeds]
+    res = finish(vote([st["items"] for st in sts], 2), conv, use_rule)
+    res.update(raw_response=[st["raw"] for st in sts], rules_log=[st["rules_log"] for st in sts],
+               per_seed_llm_items={str(s): [it.model_dump() for it in st["items"]] for s, st in zip(seeds, sts)},
+               seconds=round(sum(st["seconds"] for st in sts), 1))
+    return res
+
+
+def vote_groups(seeds):
+    if len(seeds) < 3 or len(seeds) % 3:
+        raise SystemExit("다수결은 seed를 3개씩 묶습니다. --seeds 를 3의 배수 개(예: 1,2,3 또는 1,2,3,4,5,6)로 주세요.")
+    return [seeds[i:i + 3] for i in range(0, len(seeds), 3)]
 
 
 # ---------- 집계 ----------
@@ -158,8 +206,11 @@ def fmt(v):
 def to_md(summary, meta):
     L_ = [f"# 평가 결과 {meta['started']}", "",
           f"- 입력: {meta['source']} · 시나리오 {summary['n_scenarios']}개 · 정답 항목 {summary['gold_items']}개",
-          f"- 모델 {meta['model']} · temperature {meta['temperature']} · seed {meta['seeds']} · 미답 질문 규칙 {'켬' if meta['use_rule'] else '끔'}",
-          "- 값은 seed마다 시나리오 평균을 낸 뒤 seed 간 평균 ± 표준편차. 치명적 오표시·흐리는 표현→확정·불필요 항목은 시나리오당 개수.", "",
+          f"- 모델 {meta['model']} · temperature {meta['temperature']} · seed {meta['seeds']} · 미답 질문 규칙 {'켬' if meta['use_rule'] else '끔'}"
+          + (" · 다수결(seed 3개 묶음, 2표 이상)" if meta.get("vote") else ""),
+          ("- 값은 다수결 묶음마다 시나리오 평균을 낸 뒤 묶음 간 평균 ± 표준편차. seconds는 묶음의 seed 3개 합." if meta.get("vote")
+           else "- 값은 seed마다 시나리오 평균을 낸 뒤 seed 간 평균 ± 표준편차.")
+          + " 치명적 오표시·흐리는 표현→확정·불필요 항목은 시나리오당 개수.", "",
           "## 전체", "", "| 지표 | 평균 | 표준편차 |", "|---|---|---|"]
     for k in METRICS:
         o = summary["overall"][k]
@@ -178,16 +229,23 @@ def to_md(summary, meta):
 
 
 # ---------- 실행 ----------
-def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=run_pipeline):
+def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=None, vote=False, cache=None):
+    """vote=True 면 seed를 3개씩 묶어 묶음마다 다수결 한 번. 기록의 seed 자리에는 '1-2-3' 같은 묶음 이름이 들어간다."""
     os.makedirs(out_dir, exist_ok=True)
+    if vote:
+        units = [("-".join(map(str, g)), {"seeds": g}) for g in vote_groups(seeds)]
+        pipeline = pipeline or run_vote
+    else:
+        units = [(s, {"seed": s}) for s in seeds]
+        pipeline = pipeline or run_pipeline
     records = []
     for f in files:
         conv = load(f)
         sid = conv.get("scenario_id") or os.path.splitext(os.path.basename(f))[0]
-        for seed in seeds:
-            print(f"{sid} seed {seed} ...", end=" ", flush=True)
+        for seed, kw in units:
+            print(f"{sid} {'다수결 ' if vote else ''}seed {seed} ...", end=" ", flush=True)
             try:
-                res = pipeline(conv, seed=seed, temperature=temperature, use_rule=use_rule)
+                res = pipeline(conv, temperature=temperature, use_rule=use_rule, cache=cache, **kw)
             except Exception as e:  # 한 시나리오 실패로 전체를 멈추지 않는다
                 print(f"실패: {e}", flush=True)
                 save({"scenario": sid, "seed": seed, "error": str(e)}, os.path.join(out_dir, f"{sid}_s{seed}.json"))
@@ -197,19 +255,58 @@ def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=run_pipel
                    "rows": m["rows"], "seconds": res["seconds"]}
             records.append(rec)
             dump = {k: v for k, v in res.items() if k != "final_items"}
-            dump.update({"scenario": sid, "file": f, "seed": seed, "temperature": temperature, "use_rule": use_rule,
+            dump.update({"scenario": sid, "file": f, "seed": seed, "temperature": temperature, "use_rule": use_rule, "vote": vote,
                          "final_items": [it.model_dump() for it in res["final_items"]], "metrics": m})
             save(dump, os.path.join(out_dir, f"{sid}_s{seed}.json"))
             print(f"상태 {m['status_acc']:.2f} · recall {m['recall']:.2f} · 치명 {m['critical_mislabel']} · {res['seconds']}초", flush=True)
     if not records:
         raise SystemExit("성공한 실행이 없습니다.")
     meta = {"started": os.path.basename(out_dir), "source": source, "files": files, "model": L.MODEL,
-            "temperature": temperature, "seeds": seeds, "use_rule": use_rule}
+            "temperature": temperature, "seeds": seeds, "use_rule": use_rule, "vote": vote}
     summary = summarize(records)
     save({"meta": meta, "summary": summary}, os.path.join(out_dir, "summary.json"))
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(to_md(summary, meta))
     return summary, meta
+
+
+COMPARE_METRICS = ["status_acc", "critical_mislabel", "hedge_confirmed", "recall", "type_acc", "person_acc", "spurious_items", "seconds"]
+
+
+def compare(files, seeds, temperatures, out_dir, source):
+    """temperature마다 seed별 LLM 호출은 한 번. 같은 출력으로 단일/다수결 × 규칙 켬/끔을 채점한다."""
+    with_vote = len(seeds) >= 3 and len(seeds) % 3 == 0
+    cache, rows = {}, []
+    for t in temperatures:
+        for v in ([False, True] if with_vote else [False]):
+            for rule in (True, False):
+                name = f"t{t}_{'vote' if v else 'single'}_{'rule' if rule else 'norule'}"
+                print(f"\n== {name} ==", flush=True)
+                s, _ = run(files, seeds, t, rule, os.path.join(out_dir, name), source, vote=v, cache=cache)
+                rows.append({"condition": name, "temperature": t, "vote": v, "use_rule": rule, "overall": s["overall"]})
+    meta = {"started": os.path.basename(out_dir), "source": source, "files": files, "model": L.MODEL,
+            "seeds": seeds, "temperatures": temperatures, "llm_calls": len(cache)}
+    save({"meta": meta, "rows": rows}, os.path.join(out_dir, "compare.json"))
+    L_ = [f"# 조건 비교 {meta['started']}", "",
+          f"- 입력: {source} · 파일 {len(files)}개 · 모델 {L.MODEL} · seed {seeds} · LLM 호출 {len(cache)}번",
+          "- 같은 temperature 안의 조건은 모두 같은 LLM 출력을 쓴다(규칙·다수결 효과만 비교되는 짝지은 비교).",
+          "- 단일: seed 간 평균 ± 표준편차. 다수결: seed 3개 묶음 간 평균 ± 표준편차, seconds는 묶음의 seed 합."]
+    if 0 in temperatures:
+        L_.append("- temperature 0에서는 seed를 바꿔도 답이 거의 같아 다수결 효과가 작다.")
+    if not with_vote:
+        L_.append("- seed 수가 3의 배수가 아니라 다수결 조건은 뺐다.")
+    L_ += ["",
+          "| 조건 | temperature | 방식 | 미답 규칙 | " + " | ".join(COMPARE_METRICS) + " |", "|---" * (len(COMPARE_METRICS) + 4) + "|"]
+    for r in rows:
+        cells = []
+        for k in COMPARE_METRICS:
+            o = r["overall"][k]
+            cells.append(fmt(o["mean"]) + ("" if o["sd"] in (None, 0.0) else f" ± {fmt(o['sd'])}"))
+        L_.append(f"| {r['condition']} | {r['temperature']} | {'다수결' if r['vote'] else '단일'} | {'켬' if r['use_rule'] else '끔'} | "
+                  + " | ".join(cells) + " |")
+    with open(os.path.join(out_dir, "compare.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(L_) + "\n")
+    return rows, meta
 
 
 def main(argv=None):
@@ -219,6 +316,9 @@ def main(argv=None):
     ap.add_argument("--seeds", default="0", help="쉼표로 구분 (기본 0 = 카드와 같은 설정)")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--no-rule", action="store_true", help="미답 질문 규칙 끄기")
+    ap.add_argument("--vote", action="store_true", help="seed 3개씩 묶어 다수결 (seed 수는 3의 배수)")
+    ap.add_argument("--compare", action="store_true", help="단일/다수결 × 규칙 켬/끔 × temperature 비교표")
+    ap.add_argument("--temperatures", default="0,0.7", help="--compare 에서 쓸 temperature 목록")
     ap.add_argument("--out", default=None, help="출력 폴더 (기본 eval_runs/<날짜시각>)")
     ap.add_argument("--root", default=None, help="eval_data 위치 (테스트용)")
     a = ap.parse_args(argv)
@@ -227,7 +327,14 @@ def main(argv=None):
         raise SystemExit("평가할 정답 파일이 없습니다. --files 로 지정하거나 eval_data/gold/ 를 채우세요.")
     seeds = [int(x) for x in a.seeds.split(",") if x.strip()]
     out = a.out or os.path.join(REPO, "eval_runs", datetime.now().strftime("%Y%m%d_%H%M%S"))
-    summary, _ = run(files, seeds, a.temperature, not a.no_rule, out, source)
+    if a.compare:
+        compare(files, seeds, [float(x) for x in a.temperatures.split(",") if x.strip()], out, source)
+        print(open(os.path.join(out, "compare.md"), encoding="utf-8").read())
+        print(f"저장: {out}")
+        return
+    if a.vote and a.temperature == 0:
+        print("경고: temperature 0에서는 seed를 바꿔도 답이 거의 같아 다수결 효과가 작습니다 (예: --temperature 0.7).", flush=True)
+    summary, _ = run(files, seeds, a.temperature, not a.no_rule, out, source, vote=a.vote)
     print(open(os.path.join(out, "summary.md"), encoding="utf-8").read())
     print(f"저장: {out}")
 

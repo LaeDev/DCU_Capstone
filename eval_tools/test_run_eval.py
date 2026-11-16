@@ -40,6 +40,14 @@ def fake_llm(items):
     return call
 
 
+def seeded_llm(by_seed, calls=None):
+    def call(model, system, user, host, seed, schema=None, temperature=0):
+        if calls is not None:
+            calls.append((seed, temperature))
+        return json.dumps({"items": by_seed[seed]}, ensure_ascii=False), 0.1, {}
+    return call
+
+
 LLM_ITEMS = [
     {"type": "decision", "summary": "예산", "status": "확정", "owner": None, "target_users": [], "evidence_ids": [1, 2, 3], "confidence": 0.9},
     {"type": "task", "summary": "호텔 예약", "status": "미결", "owner": "Yuki", "target_users": [], "evidence_ids": [4], "confidence": 0.8},
@@ -104,6 +112,44 @@ class T(unittest.TestCase):
         self.assertEqual((src, [os.path.basename(f) for f in files]), ("dev", ["S900.json"]))
         with self.assertRaises(SystemExit):  # 확인 문구가 틀리면 취소
             R.select_files(final=True, root=root, confirm=lambda _: "yes")
+
+    def test_vote_majority_and_conservative_tie(self):
+        def item(ev, status, summary="x"):
+            return {"type": "decision", "summary": summary, "status": status, "owner": None, "target_users": [],
+                    "evidence_ids": ev, "confidence": 0.5}
+        by_seed = {  # 렌터카: 2:1로 '확인 필요' / 예산: 세 seed가 모두 달라 동률 -> 가장 보수적인 '미결' / [7]은 1표뿐이라 버림
+            1: [item([1, 2, 3], "확정"), item([5, 8], "확인 필요")],
+            2: [item([1, 2, 3], "보류"), item([5, 8], "확인 필요")],
+            3: [item([1, 2, 3], "미결"), item([5, 8], "확정"), item([7], "확정")],
+        }
+        R.L.call_ollama = seeded_llm(by_seed)
+        res = R.run_vote(CONV, seeds=[1, 2, 3], use_rule=False)
+        got = {tuple(it.evidence_ids): it.status for it in res["final_items"]}
+        self.assertEqual(got, {(1, 2, 3): "미결", (5, 8): "확인 필요"})
+        self.assertEqual(sorted(res["per_seed_llm_items"]), ["1", "2", "3"])
+        with self.assertRaises(SystemExit):  # 3의 배수가 아니면 거부
+            R.run([self._gold_file()], [1, 2], 0.7, True, os.path.join(self.tmp, "v"), "files", vote=True)
+
+    def test_vote_run_outputs(self):
+        out = os.path.join(self.tmp, "vote")
+        summary, meta = R.run([self._gold_file()], [1, 2, 3, 4, 5, 6], 0.7, True, out, "files", vote=True)
+        self.assertEqual(summary["seeds"], ["1-2-3", "4-5-6"])
+        self.assertTrue(meta["vote"])
+        for f in ("S900_s1-2-3.json", "S900_s4-5-6.json", "summary.md"):
+            self.assertTrue(os.path.exists(os.path.join(out, f)), f)
+
+    def test_compare_calls_llm_once_per_seed(self):
+        calls = []
+        R.L.call_ollama = seeded_llm({s: LLM_ITEMS for s in (1, 2, 3)}, calls)
+        out = os.path.join(self.tmp, "cmp")
+        rows, meta = R.compare([self._gold_file()], [1, 2, 3], [0.0, 0.7], out, "files")
+        self.assertEqual(len(calls), 6)  # seed 3개 × temperature 2개, 조건 8개는 같은 출력을 나눠 씀
+        self.assertEqual(len(rows), 8)
+        by = {r["condition"]: r["overall"] for r in rows}
+        # 같은 LLM 출력에서 규칙만 바뀜: 규칙 켬이면 호텔 예약이 question 으로 바뀌어 type 정확도가 오른다
+        self.assertGreater(by["t0.7_single_rule"]["type_acc"]["mean"], by["t0.7_single_norule"]["type_acc"]["mean"])
+        self.assertTrue(os.path.exists(os.path.join(out, "compare.md")))
+        self.assertTrue(os.path.exists(os.path.join(out, "t0.0_vote_rule", "summary.md")))
 
     def _gold_file(self):
         f = os.path.join(self.tmp, "S900.json")
