@@ -54,3 +54,6 @@ $RECYCLE.BIN/
 *.db
 eval_data/disagreements.csv
 
+
+# 평가 하네스 실행 기록
+eval_runs/

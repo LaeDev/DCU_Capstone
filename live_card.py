@@ -98,10 +98,13 @@ def select_window(msgs, viewer, last_opened_ts=None, mode="away"):
     return msgs[-RECENT:], "recent"
 
 
-def extract(win, parts):
+def extract(win, parts, seed=0, temperature=0, raw_out=None):
+    """raw_out: 리스트를 주면 모델 원문 응답을 담아 준다(평가 기록용). seed·temperature 기본값은 카드와 같다(0, 0)."""
     conv = {"participants": parts, "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
     t = time.time()
-    raw, _, _ = call_ollama(MODEL, SYSTEM_V3, build_prompt(conv), HOST, 0, Result3)
+    raw, _, _ = call_ollama(MODEL, SYSTEM_V3, build_prompt(conv), HOST, seed, Result3, temperature)
+    if raw_out is not None:
+        raw_out.append(raw)
     items = [Item(**it.model_dump()) for it in Result3.model_validate_json(raw).items]
     ids = {m["id"] for m in win}
     for it in items:  # 대화에 없는 메시지 id를 근거로 대면 버린다
