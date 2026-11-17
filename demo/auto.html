@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE 자동 진행</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.step[aria-current=step]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto}
+.ctl .btn,.ctl label,.step{white-space:nowrap}
+.ctl select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--ink)}
+.time{font-variant-numeric:tabular-nums;min-width:56px;text-align:right;color:var(--sub);font-size:14px}
+.prog{height:4px;background:var(--bar2)}
+.prog i{display:block;height:100%;width:0;background:var(--bar);transition:width .25s linear}
+.talk{padding:10px 20px;background:var(--ok-bg);color:var(--ink);border-bottom:1px solid var(--line);font-size:16px}
+.talk b{color:var(--accent-ink);margin-right:8px}
+.talk ul{margin:4px 0 0;padding-left:20px}
+.stage{flex:1;min-height:0;position:relative}
+iframe{border:0;width:100%;height:100%;display:block;background:var(--bg)}
+.slide{position:absolute;inset:0;overflow:auto;padding:28px 20px}
+.slide .panel{max-width:860px;margin:0 auto}
+.slide h1{font-size:30px}
+.slide ol{font-size:19px;line-height:1.8;padding-left:24px}
+.slide .who{display:inline-block;min-width:56px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="steps" id="steps" role="tablist" aria-label="시연 단계"></div>
+ <div class="ctl">
+  <button class="btn" id="prev" title="이전 (←)">◀ 이전</button>
+  <button class="btn primary" id="play" title="재생/일시정지 (Space)">▶ 자동 진행 시작</button>
+  <button class="btn" id="next" title="다음 (→)">다음 ▶</button>
+  <label class="muted">단계당 <select id="secs" aria-label="단계당 시간"><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option></select>초</label>
+  <span class="time" id="time" aria-live="off"></span>
+ </div>
+</div>
+<div class="prog"><i id="prog"></i></div>
+<div class="talk" id="talk"></div>
+<div class="stage">
+ <section class="slide" id="phone" hidden>
+  <div class="panel">
+   <h1>휴대폰 LIFF 카드</h1>
+   <p class="lead">그룹방 화면을 먼저 보여 주고, 휴대폰에서 사람 버튼을 차례로 누른다. 범위는 <b>'최근 대화'</b>.</p>
+   <ol>
+    <li><span class="who">Chris</span> 영어 카드 — 세미나실·슬라이드 템플릿 요청이 '내가 요청한 것'에</li>
+    <li><span class="who">서준</span> 한국어 카드 — Chris의 세미나실 요청이 '내게 온 질문'에 (규칙으로 잡음)</li>
+    <li><span class="who">Aya</span> 일본어 카드 — 「前向きに検討します」가 '要確認'</li>
+   </ol>
+   <p class="muted">카드 한 장에 10~20초. 기다리는 동안 다음 단계 화면으로 설명해도 된다. 휴대폰이 안 되면 다음 단계(사람별 카드)로 대신한다.</p>
+  </div>
+ </section>
+ <iframe id="frame" title="시연 화면" hidden></iframe>
+</div>
+<script src="common.js"></script>
+<script>
+const STEPS = [
+  {label: "휴대폰 카드", slide: "phone", secs: 90,
+   talk: ["세 언어가 섞인 대화 — 자리를 비웠다 돌아오면 뭐가 정해졌는지 알기 어렵다", "같은 대화를 사람마다 자기 언어·자기 일 중심으로 정리"]},
+  {label: "사람별 카드", page: "cards.html",
+   talk: ["같은 대화가 사람마다 다른 칸·언어로 나온다", "내게 온 질문 / 내가 맡은 일 / 정해진 것 / 아직 안 정해진 것"]},
+  {label: "흐리는 표현", page: "hedge.html",
+   talk: ["Aya의 「前向きに検討します」는 모두에게 '확인 필요' — 확정이 아니다", "이런 오표시(치명적 오표시)를 막는 것이 최우선 지표. 아직 0은 아니다(대화당 0.5건)"]},
+  {label: "평가 결과", page: "eval.html",
+   talk: ["temperature 0 기준: 상태 정확도 0.61 → 0.67, 담당자·대상 0.50 → 0.75, 흐리는 표현→확정 0건", "대화 2개(정답 18개)로 잰 값. 평가 시나리오 120개로 다시 잴 예정"]},
+];
+const $ = id => document.getElementById(id);
+let cur = 0, playing = false, left = 0, timer = null;
+const dur = i => STEPS[i].secs ? Math.max(STEPS[i].secs, +$("secs").value) : +$("secs").value;
+
+function show(i) {
+  cur = (i + STEPS.length) % STEPS.length;
+  const s = STEPS[cur];
+  [...$("steps").children].forEach((b, k) => b.setAttribute("aria-current", k === cur ? "step" : "false"));
+  $("phone").hidden = s.slide !== "phone";
+  $("frame").hidden = !s.page;
+  if (s.page) { const src = s.page + "?embed=1"; if (!$("frame").src.endsWith(src)) $("frame").src = src; }
+  $("talk").replaceChildren(el("b", {}, `${cur + 1}/${STEPS.length} ${s.label}`), el("ul", {}, ...s.talk.map(t => el("li", {}, t))));
+  left = dur(cur);
+  tick(false);
+}
+function tick(dec = true) {
+  if (dec && playing) {
+    left -= 1;
+    if (left <= 0) {
+      if (cur === STEPS.length - 1) { setPlay(false); left = 0; } else return show(cur + 1);
+    }
+  }
+  $("time").textContent = playing ? `${left}초` : "멈춤";
+  $("prog").style.width = `${100 * (1 - left / dur(cur))}%`;
+}
+function setPlay(on) {
+  playing = on;
+  $("play").textContent = on ? "⏸ 일시정지" : "▶ 재생";
+  clearInterval(timer);
+  if (on) timer = setInterval(tick, 1000);
+  tick(false);
+}
+STEPS.forEach((s, i) => $("steps").append(el("button", {class: "step", role: "tab", onclick: () => show(i)}, `${i + 1}. ${s.label}`)));
+$("prev").onclick = () => show(cur - 1);
+$("next").onclick = () => show(cur + 1);
+$("play").onclick = () => setPlay(!playing);
+$("secs").onchange = () => { left = dur(cur); tick(false); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight") show(cur + 1);
+  else if (e.key === "ArrowLeft") show(cur - 1);
+  else if (e.key === " ") { e.preventDefault(); setPlay(!playing); }
+});
+nav("auto.html");
+show(0);
+</script>
+</body>
+</html>

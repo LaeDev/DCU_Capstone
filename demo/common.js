@@ -43,7 +43,8 @@ function ago(ms) {
 }
 
 function nav(active) {
-  const pages = [["index.html", "진행자 콘솔"], ["cards.html", "사람별 카드"], ["hedge.html", "흐리는 표현"], ["eval.html", "평가 결과"]];
+  if (new URLSearchParams(location.search).has("embed")) return;  // inside auto.html: its own bar replaces the menu
+  const pages = [["index.html", "진행자 콘솔"], ["auto.html", "자동 진행"], ["cards.html", "사람별 카드"], ["hedge.html", "흐리는 표현"], ["eval.html", "평가 결과"]];
   const n = el("nav", {}, el("b", {}, "CORE ", el("span", {}, "demo")));
   for (const [href, label] of pages) n.append(el("a", href === active ? {href, "aria-current": "page"} : {href}, label));
   document.body.prepend(n);
