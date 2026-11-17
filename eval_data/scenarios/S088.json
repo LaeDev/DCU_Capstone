@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S088",
+  "creator": "정서현",
+  "topic": "한·일·미·중 K팝 팬들이 생일 카페 이벤트와 컵홀더를 준비하는 방",
+  "participants": {"예린": "ko", "소희": "ko", "七海": "ja", "Chloe": "en", "黄婷": "zh"},
+  "messages": [
+    {"id": 1, "user": "예린", "text": "생카 대관 날짜 1월 14일 생일 당일로 할까요?"},
+    {"id": 2, "user": "Chloe", "text": "yes on the actual birthday!! 🎂", "reply_to": 1},
+    {"id": 3, "user": "黄婷", "text": "14号可以！我已经请好假了"},
+    {"id": 4, "user": "소희", "text": "저도 좋아요"},
+    {"id": 5, "user": "예린", "text": "1/14로 카페에 연락할게요~"},
+    {"id": 6, "user": "예린", "text": "@七海 컵홀더 디자인 해줄 수 있어요? 七海 그림 진짜 잘 그려서", "mentions": ["七海"]},
+    {"id": 7, "user": "七海", "text": "えー嬉しい！でも年末忙しくて…できたらやるね🙏", "reply_to": 6},
+    {"id": 8, "user": "Chloe", "text": "@소희 can you ship goods to fans in the US too? a lot of them asked me", "mentions": ["소희"]},
+    {"id": 9, "user": "소희", "text": "음 생각해 볼게요ㅠ 해외 배송비가 좀 비싸서", "reply_to": 8},
+    {"id": 10, "user": "黄婷", "text": "杯套和小卡套装定价多少？我觉得8000韩元刚好"},
+    {"id": 11, "user": "Chloe", "text": "I'd say 10,000 — the print cost went up", "reply_to": 10},
+    {"id": 12, "user": "소희", "text": "둘 다 일리가 있네요…"},
+    {"id": 13, "user": "黄婷", "text": "嗯 我还是觉得8000"},
+    {"id": 14, "user": "예린", "text": "입금 계좌랑 명단 관리는 누가 해요?"},
+    {"id": 15, "user": "소희", "text": "그건 제가 할게요! 엑셀로 정리할게요", "reply_to": 14},
+    {"id": 16, "user": "예린", "text": "감사해요 소희 💕"},
+    {"id": 17, "user": "黄婷", "text": "七海，日本粉丝大概有几个人会来？我要算杯套数量", "mentions": ["七海"]},
+    {"id": 18, "user": "Chloe", "text": "and the photocard bonus — random or fixed?"},
+    {"id": 19, "user": "예린", "text": "특전은 다음 주에 다시 얘기해요, 인쇄소 견적부터 받고요", "reply_to": 18},
+    {"id": 20, "user": "黄婷", "text": "好，这个下周再定"},
+    {"id": 21, "user": "Chloe", "text": "okk next week"},
+    {"id": 22, "user": "七海", "text": "ねえ、カフェのメニューに推しの名前のドリンクあるかな？대박じゃない？笑"},
+    {"id": 23, "user": "예린", "text": "ㅋㅋㅋ 물어볼게요"},
+    {"id": 24, "user": "黄婷", "text": "活动结束以后一起去吃烤肉吧！"},
+    {"id": 25, "user": "소희", "text": "콜 ㅋㅋ"},
+    {"id": 26, "user": "Chloe", "text": "count me in lol"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "생일 카페 대관 날짜"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "예린이 나나미에게 부탁한 컵홀더 디자인"},
+    {"gid": "I3", "anchor_ids": [8, 9], "description": "클로이가 소희에게 물은 미국 팬 대상 해외 배송"},
+    {"gid": "I4", "anchor_ids": [10, 11, 12, 13], "description": "컵홀더·포토카드 세트 가격"},
+    {"gid": "I5", "anchor_ids": [14, 15, 16], "description": "입금 계좌와 명단 관리"},
+    {"gid": "I6", "anchor_ids": [17], "description": "황팅이 나나미에게 물은 일본 팬 참석 인원"},
+    {"gid": "I7", "anchor_ids": [18, 19, 20, 21], "description": "포토카드 특전 방식"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "できたらやるね", "note": "흐리는 표현"},
+    {"message_id": 9, "expression": "생각해 볼게요", "note": "배송비 부담을 언급하며 답을 미룸, 거절 가능성"}
+  ]
+}

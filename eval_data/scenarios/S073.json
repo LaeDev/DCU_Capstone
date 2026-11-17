@@ -1,0 +1,50 @@
+{
+  "scenario_id": "S073",
+  "creator": "김기범",
+  "topic": "서울 셰어하우스 한·중·영·일 4명이 공과금 정산과 장보기·난방 온도를 의논하는 방",
+  "participants": {"현우": "ko", "美玲": "zh", "Lucas": "en", "翔太": "ja"},
+  "messages": [
+    {"id": 1, "user": "현우", "text": "이번 달 전기세 9만 2천 원 나왔어요 ⚡ 이제 Splitwise로 정산하는 거 어때요? 매번 계산하기 귀찮아서"},
+    {"id": 2, "user": "Lucas", "text": "yes!! I used it with my old roommates, super easy", "reply_to": 1},
+    {"id": 3, "user": "美玲", "text": "好啊，我下载了"},
+    {"id": 4, "user": "翔太", "text": "いいですね、入れました👍"},
+    {"id": 5, "user": "현우", "text": "그럼 오늘부터 Splitwise로! 그룹 만들어서 초대 보냈어요"},
+    {"id": 6, "user": "Lucas", "text": "joined ✅"},
+    {"id": 7, "user": "현우", "text": "@美玲 그리고 지난달 인터넷비 15,000원 보내셨어요? 기록이 안 보여서요", "mentions": ["美玲"]},
+    {"id": 8, "user": "美玲", "text": "啊 我回头看看", "reply_to": 7},
+    {"id": 9, "user": "현우", "text": "Lucas, 토요일에 코스트코 갈 건데 운전해 줄 수 있어요? 휴지랑 쌀 대량으로 사려고", "mentions": ["Lucas"]},
+    {"id": 10, "user": "Lucas", "text": "maybe, depends if my cousin lends me the car this weekend", "reply_to": 9},
+    {"id": 11, "user": "翔太", "text": "暖房の温度なんですけど、夜は20度にしませんか？電気代やばいので😅"},
+    {"id": 12, "user": "美玲", "text": "20度太冷了吧😭 我觉得24度", "reply_to": 11},
+    {"id": 13, "user": "Lucas", "text": "20 is fine for me, I'm from Canada lol"},
+    {"id": 14, "user": "현우", "text": "저는 22도 정도... 중간으로"},
+    {"id": 15, "user": "翔太", "text": "うーん、意見バラバラですね"},
+    {"id": 16, "user": "美玲", "text": "反正我房间很冷 🥶"},
+    {"id": 17, "user": "현우", "text": "翔太さん、내일 퇴근길에 トイレットペーパー 좀 사다 줄 수 있어요? 다 떨어졌어요 ㅠ", "mentions": ["翔太"]},
+    {"id": 18, "user": "翔太", "text": "行けたら買ってきます", "reply_to": 17},
+    {"id": 19, "user": "美玲", "text": "年末大扫除哪天做？"},
+    {"id": 20, "user": "翔太", "text": "それは週末に改めて決めましょう、みんなの予定見てから", "reply_to": 19},
+    {"id": 21, "user": "현우", "text": "네 대청소는 주말에 다시 정해요"},
+    {"id": 22, "user": "Lucas", "text": "update: got the car!! I'll drive us to Costco Saturday, leaving 10am 🚗"},
+    {"id": 23, "user": "현우", "text": "오 굿굿! 10시 출발", "reply_to": 22},
+    {"id": 24, "user": "美玲", "text": "我也要去！"},
+    {"id": 25, "user": "翔太", "text": "僕も行きます"},
+    {"id": 26, "user": "Lucas", "text": "cool, car fits 4"},
+    {"id": 27, "user": "현우", "text": "다음에 다 같이 고기 구워 먹어요 🥩"},
+    {"id": 28, "user": "美玲", "text": "好啊好啊"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "공과금 정산 앱 사용"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "메이링에게 한 지난달 인터넷비 송금 질문"},
+    {"gid": "I3", "anchor_ids": [9, 10, 22, 23], "description": "토요일 코스트코 운전 부탁에 대한 Lucas의 답"},
+    {"gid": "I4", "anchor_ids": [11, 12, 13, 14, 15], "description": "밤 난방 온도"},
+    {"gid": "I5", "anchor_ids": [17, 18], "description": "휴지를 사다 달라는 부탁에 대한 쇼타의 답"},
+    {"gid": "I6", "anchor_ids": [19, 20, 21], "description": "연말 대청소 날짜"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "我回头看看", "note": "'나중에 볼게'."},
+    {"message_id": 10, "expression": "maybe, depends if my cousin lends me the car", "note": "조건부 maybe."},
+    {"message_id": 18, "expression": "行けたら買ってきます", "note": "'갈 수 있으면'. 일본어에서 거절에 가까운 완곡 표현."},
+    {"message_id": 27, "expression": "다음에 다 같이 고기 구워 먹어요", "note": "사교적 제안. 항목 아님"}
+  ]
+}

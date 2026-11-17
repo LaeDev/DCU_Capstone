@@ -1,0 +1,53 @@
+{
+  "scenario_id": "S008",
+  "creator": "한형빈",
+  "topic": "국제교류 동아리 6명이 귀국하는 교환학생 송별회를 준비하는 방",
+  "participants": {"승우": "ko", "지아": "ko", "遥": "ja", "Daniel": "en", "小美": "zh", "浩然": "zh"},
+  "messages": [
+    {"id": 1, "user": "승우", "text": "마리 송별회 날짜 투표해요! 12/11(목) vs 12/12(금). 오늘 밤 10시에 마감할게요"},
+    {"id": 2, "user": "遥", "text": "12日がいいです", "reply_to": 1},
+    {"id": 3, "user": "Daniel", "text": "friday 12th for me"},
+    {"id": 4, "user": "小美", "text": "我投12号"},
+    {"id": 5, "user": "지아", "text": "저도 12일!"},
+    {"id": 6, "user": "浩然", "text": "11号我有实验，12号可以"},
+    {"id": 7, "user": "승우", "text": "10시 됐습니다~ 만장일치로 12/12(금) 확정 🎉"},
+    {"id": 8, "user": "지아", "text": "장소는요? 삼겹살집 vs 노래방 있는 파티룸"},
+    {"id": 9, "user": "Daniel", "text": "samgyeopsal!! Marie loves it", "reply_to": 8},
+    {"id": 10, "user": "小美", "text": "我想去派对房，可以唱歌🎤"},
+    {"id": 11, "user": "遥", "text": "私はどっちでも…"},
+    {"id": 12, "user": "浩然", "text": "我也想吃烤肉"},
+    {"id": 13, "user": "승우", "text": "전 파티룸이 사진 찍기도 좋을 것 같은데 ㅋㅋ 2:2네"},
+    {"id": 14, "user": "지아", "text": "롤링페이퍼 누가 맡아 줄 사람~?"},
+    {"id": 15, "user": "遥", "text": "ローリングペーパー、私がやります！みんなのメッセージ集めるね", "reply_to": 14},
+    {"id": 16, "user": "지아", "text": "遥 짱 👍"},
+    {"id": 17, "user": "승우", "text": "@Daniel 1년 사진 모아서 영상 만들어 줄 수 있어요? Daniel 편집 잘하잖아요", "mentions": ["Daniel"]},
+    {"id": 18, "user": "Daniel", "text": "haha maybe, I'll see if I have time after finals", "reply_to": 17},
+    {"id": 19, "user": "小美", "text": "@浩然 蛋糕你能订吗？你家附近那家很好吃", "mentions": ["浩然"]},
+    {"id": 20, "user": "浩然", "text": "我考虑一下，那家要提前三天预约", "reply_to": 19},
+    {"id": 21, "user": "지아", "text": "선물 예산은 1인 얼마로 할까요?"},
+    {"id": 22, "user": "승우", "text": "인원 다 확정되면 그때 나중에 다시 얘기해요. 아직 다른 학과 애들 올지 몰라서", "reply_to": 21},
+    {"id": 23, "user": "遥", "text": "了解です"},
+    {"id": 24, "user": "小美", "text": "@지아 派对房要预约几个人？要我帮忙问吗？", "mentions": ["지아"]},
+    {"id": 25, "user": "Daniel", "text": "also should we invite Marie's host family? just a thought"},
+    {"id": 26, "user": "승우", "text": "오 좋은 생각인데 그건 장소 정해지고 나서 나중에 다시 얘기해요", "reply_to": 25},
+    {"id": 27, "user": "浩然", "text": "好，我查了，蛋糕我来订，12号下午取", "reply_to": 20},
+    {"id": 28, "user": "小美", "text": "太好了！🎂"},
+    {"id": 29, "user": "지아", "text": "마리 가기 전에 우리끼리도 밥 한번 먹어요 ㅠㅠ"},
+    {"id": 30, "user": "Daniel", "text": "yes we should hang out sometime"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6, 7], "description": "송별회 날짜"},
+    {"gid": "I2", "anchor_ids": [8, 9, 10, 12, 13], "description": "송별회 장소(삼겹살집 또는 파티룸)"},
+    {"gid": "I3", "anchor_ids": [14, 15, 16], "description": "롤링페이퍼 준비"},
+    {"gid": "I4", "anchor_ids": [17, 18], "description": "1년 사진 영상 제작에 대한 Daniel의 답"},
+    {"gid": "I5", "anchor_ids": [19, 20, 27], "description": "케이크 주문"},
+    {"gid": "I6", "anchor_ids": [21, 22, 23], "description": "선물 1인 예산"},
+    {"gid": "I7", "anchor_ids": [24], "description": "지아에게 한 파티룸 예약 인원 질문"},
+    {"gid": "I8", "anchor_ids": [25, 26], "description": "마리의 호스트 가족 초대 여부"}
+  ],
+  "hedges": [
+    {"message_id": 11, "expression": "どっちでも…", "note": "선호를 밝히지 않는 답. 동률 상황을 풀지 못함"},
+    {"message_id": 18, "expression": "maybe, I'll see if I have time", "note": "흐리는 표현"},
+    {"message_id": 20, "expression": "我考虑一下", "note": "흐리는 표현"}
+  ]
+}

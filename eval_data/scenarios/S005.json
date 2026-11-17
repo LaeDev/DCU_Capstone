@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S005",
+  "creator": "한형빈",
+  "topic": "한·일·미·대만 친구 5명이 타이베이 3박 4일 여행을 짜는 방",
+  "participants": {"예린": "ko", "太一": "ja", "Sarah": "en", "佳怡": "zh", "志明": "zh"},
+  "messages": [
+    {"id": 1, "user": "佳怡", "text": "欢迎来台北！🎉 九份想哪天去？第二天还是第三天？"},
+    {"id": 2, "user": "예린", "text": "둘째 날이요! 셋째 날은 비 예보 있더라구요", "reply_to": 1},
+    {"id": 3, "user": "Sarah", "text": "day 2 works 👍"},
+    {"id": 4, "user": "太一", "text": "2日目でOKです"},
+    {"id": 5, "user": "佳怡", "text": "好，那九份就定第二天了"},
+    {"id": 6, "user": "예린", "text": "숙소는 西门町 쪽 어때요? 야시장도 가깝고"},
+    {"id": 7, "user": "志明", "text": "可以啊", "reply_to": 6},
+    {"id": 8, "user": "Sarah", "text": "@佳怡 could you book Din Tai Fung for the first night? the line is crazy otherwise", "mentions": ["佳怡"]},
+    {"id": 9, "user": "佳怡", "text": "没问题，鼎泰丰我来订，5个人晚上7点", "reply_to": 8},
+    {"id": 10, "user": "Sarah", "text": "you're the best 🥟"},
+    {"id": 11, "user": "예린", "text": "@太一 첫날 밤에 士林夜市 같이 가요? 太一さんも来る？", "mentions": ["太一"]},
+    {"id": 12, "user": "太一", "text": "うーん、その日仕事のメール次第だけど…行けたら行く！", "reply_to": 11},
+    {"id": 13, "user": "志明", "text": "九份那天要不要租机车？比坐公交方便"},
+    {"id": 14, "user": "Sarah", "text": "@志明 can you rent the scooters? you know the shops", "mentions": ["志明"]},
+    {"id": 15, "user": "志明", "text": "嗯…我考虑一下，要看几个人有驾照", "reply_to": 14},
+    {"id": 16, "user": "예린", "text": "换钱은 어떻게 해요? 한국에서 해 가요 아니면 현지 ATM?"},
+    {"id": 17, "user": "佳怡", "text": "这个下周再定吧，我先问问哪家银行手续费低", "reply_to": 16},
+    {"id": 18, "user": "太一", "text": "了解です"},
+    {"id": 19, "user": "예린", "text": "@Sarah 悠遊卡(이지카드) 공항에서 다 같이 사요? 아니면 Sarah 이미 있어요?", "mentions": ["Sarah"]},
+    {"id": 20, "user": "太一", "text": "そういえば、台北101の展望台って予約必要？"},
+    {"id": 21, "user": "佳怡", "text": "不用预约，现场买票就行", "reply_to": 20},
+    {"id": 22, "user": "志明", "text": "OK我确认了，驾照我、Sarah和예린都有，机车我来租，三台", "reply_to": 15},
+    {"id": 23, "user": "Sarah", "text": "yesss 🛵"},
+    {"id": 24, "user": "예린", "text": "와 志明 최고 👍"},
+    {"id": 25, "user": "佳怡", "text": "等你们来了我请你们喝珍珠奶茶🧋"},
+    {"id": 26, "user": "太一", "text": "楽しみ〜！"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "지우펀(九份) 방문 날짜"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "숙소 지역(西门町 제안)"},
+    {"gid": "I3", "anchor_ids": [8, 9, 10], "description": "첫날 딘타이펑 예약"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "첫날 밤 士林夜市 동행에 대한 太一의 답"},
+    {"gid": "I5", "anchor_ids": [13, 14, 15, 22], "description": "지우펀 가는 날 스쿠터 대여"},
+    {"gid": "I6", "anchor_ids": [16, 17, 18], "description": "환전 방법"},
+    {"gid": "I7", "anchor_ids": [19], "description": "Sarah에게 한 이지카드 구매 질문"}
+  ],
+  "hedges": [
+    {"message_id": 12, "expression": "行けたら行く", "note": "일본어에서 완곡한 불참 신호로 자주 쓰임."},
+    {"message_id": 15, "expression": "我考虑一下", "note": "흐리는 표현"}
+  ]
+}

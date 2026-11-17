@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S020",
+  "creator": "한형빈",
+  "topic": "한국·영어권·중국 친구 5명이 청두 판다기지와 훠궈 여행을 계획하는 방",
+  "participants": {"소연": "ko", "태호": "ko", "Lucas": "en", "张琳": "zh", "吴昊": "zh"},
+  "messages": [
+    {"id": 1, "user": "张琳", "text": "熊猫基地一定要早上去，8点前到，熊猫下午都在睡觉🐼"},
+    {"id": 2, "user": "소연", "text": "헐 그럼 첫날 아침 7시 출발해요!", "reply_to": 1},
+    {"id": 3, "user": "Lucas", "text": "7am is brutal but for pandas I'm in"},
+    {"id": 4, "user": "태호", "text": "콜 ㅋㅋ"},
+    {"id": 5, "user": "张琳", "text": "好，那第一天早上7点酒店门口集合"},
+    {"id": 6, "user": "소연", "text": "훠궈는 어디 가요? 현지인 맛집 가고 싶어요 🌶️"},
+    {"id": 7, "user": "吴昊", "text": "火锅我来订，我知道一家本地人去的老店，第二天晚上", "reply_to": 6},
+    {"id": 8, "user": "Lucas", "text": "hero 🙌"},
+    {"id": 9, "user": "소연", "text": "@Lucas 멀티 어댑터 여러 개 있다고 했죠? 중국 콘센트용으로 하나씩 빌려줄 수 있어요?", "mentions": ["Lucas"]},
+    {"id": 10, "user": "Lucas", "text": "I'll try to dig them out, not sure where they are lol", "reply_to": 9},
+    {"id": 11, "user": "태호", "text": "러산대불 당일치기도 가요? 기차로 1시간이래요"},
+    {"id": 12, "user": "吴昊", "text": "乐山大佛值得去！"},
+    {"id": 13, "user": "Lucas", "text": "hmm I'd rather chill in the city one day, the schedule's already packed"},
+    {"id": 14, "user": "소연", "text": "저도 반반이에요... 가고 싶긴 한데 피곤할 듯"},
+    {"id": 15, "user": "태호", "text": "@张琳 한국 여권 중국 무비자 입국 되는 거 맞죠?", "mentions": ["张琳"]},
+    {"id": 16, "user": "张琳", "text": "大概不用签证吧，我记得今年开始免签了，不过你们最好自己再查一下", "reply_to": 15},
+    {"id": 17, "user": "소연", "text": "마지막 날 쇼핑은 春熙路 vs 太古里 어디가 나아요?"},
+    {"id": 18, "user": "吴昊", "text": "两个其实挨着"},
+    {"id": 19, "user": "태호", "text": "쇼핑 일정은 비행기 시간 나오면 다음 주에 다시 얘기해요", "reply_to": 17},
+    {"id": 20, "user": "소연", "text": "넵 ㅇㅋ"},
+    {"id": 21, "user": "张琳", "text": "好的"},
+    {"id": 22, "user": "张琳", "text": "태호，你们的航班几点到成都？我去机场接你们", "mentions": ["태호"]},
+    {"id": 23, "user": "Lucas", "text": "btw how spicy is 'local spicy' exactly 😅"},
+    {"id": 24, "user": "吴昊", "text": "哈哈可以点鸳鸯锅，一半不辣"},
+    {"id": 25, "user": "Lucas", "text": "phew ok"},
+    {"id": 26, "user": "소연", "text": "张琳 吴昊 한국 오면 우리가 삼겹살 쏠게요 ㅋㅋ"},
+    {"id": 27, "user": "吴昊", "text": "一言为定！改天去首尔找你们"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "판다기지 가는 첫날 출발 시간"},
+    {"gid": "I2", "anchor_ids": [6, 7, 8], "description": "훠궈 식당 예약"},
+    {"gid": "I3", "anchor_ids": [9, 10], "description": "멀티 어댑터 대여에 대한 Lucas의 답"},
+    {"gid": "I4", "anchor_ids": [11, 12, 13, 14], "description": "러산대불 당일치기 여부"},
+    {"gid": "I5", "anchor_ids": [15, 16], "description": "张琳에게 한 중국 무비자 입국 질문"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19, 20, 21], "description": "마지막 날 쇼핑 장소"},
+    {"gid": "I7", "anchor_ids": [22], "description": "태호에게 묻는 청두 도착 항공편 시간"}
+  ],
+  "hedges": [
+    {"message_id": 10, "expression": "I'll try to dig them out, not sure where they are", "note": "'찾아보겠다'는 노력 약속뿐 빌려주겠다는 확답이 아님"},
+    {"message_id": 14, "expression": "반반이에요", "note": "어느 쪽도 고르지 않아 러산대불 의견이 갈린 채 남음"},
+    {"message_id": 16, "expression": "大概不用签证吧", "note": "기억에 의존한 추측이며 '직접 다시 찾아보라'고 덧붙임."}
+  ]
+}

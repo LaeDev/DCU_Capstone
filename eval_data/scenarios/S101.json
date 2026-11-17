@@ -1,0 +1,53 @@
+{
+  "scenario_id": "S101",
+  "creator": "정서현",
+  "topic": "교환학생 시절 친구들이 지현의 서울 결혼식 준비를 돕는 국제 단체방",
+  "participants": {"지현": "ko", "수빈": "ko", "Haruka": "ja", "Daniel": "en", "王芳": "zh"},
+  "messages": [
+    {"id": 1, "user": "지현", "text": "다들 안녕~ 드디어 날짜 잡았어요!! 5월 16일 토요일 서울에서 해요 💍"},
+    {"id": 2, "user": "Daniel", "text": "CONGRATS!!! 🎉 May 16 works for me, wouldn't miss it"},
+    {"id": 3, "user": "Haruka", "text": "おめでとう〜！！絶対行く🥹"},
+    {"id": 4, "user": "王芳", "text": "恭喜恭喜！！我也一定去"},
+    {"id": 5, "user": "지현", "text": "근데 부탁이 하나 있는데… 축가 불러줄 사람? 王芳 너 노래 잘하잖아 ㅎㅎ", "mentions": ["王芳"]},
+    {"id": 6, "user": "수빈", "text": "브라이덜 샤워는 내가 준비할게! 날짜랑 장소는 아직 미정"},
+    {"id": 7, "user": "王芳", "text": "啊…唱歌吗😂 我考虑一下哈", "reply_to": 5},
+    {"id": 8, "user": "Haruka", "text": "ブライダルシャワー、日程いつにする？4月の週末がいいかな", "reply_to": 6},
+    {"id": 9, "user": "수빈", "text": "4월 25일 토요일 어때요?"},
+    {"id": 10, "user": "Daniel", "text": "I won't be in Seoul until May 13 so go ahead without me 😭"},
+    {"id": 11, "user": "Haruka", "text": "25日OKです！"},
+    {"id": 12, "user": "수빈", "text": "그럼 브라이덜 샤워는 4/25로 확정! 장소는 제가 알아볼게요", "reply_to": 11},
+    {"id": 13, "user": "지현", "text": "그리고 Daniel, 영어 사회 부분 좀 맡아줄 수 있어? 외국인 하객이 꽤 있어서", "mentions": ["Daniel"]},
+    {"id": 14, "user": "Daniel", "text": "Sure, I'll do the English MC part. Just send me the script when it's ready 👍", "reply_to": 13},
+    {"id": 15, "user": "지현", "text": "고마워ㅠㅠ 진짜 든든하다"},
+    {"id": 16, "user": "Haruka", "text": "二次会どうする？やる？"},
+    {"id": 17, "user": "수빈", "text": "2차는 하객 수 나오고 나서 정하자, 다음 주에 다시 얘기해요", "reply_to": 16},
+    {"id": 18, "user": "王芳", "text": "对了 지현，伴手礼你想要什么风格的？我认识一个做手工糖的朋友", "mentions": ["지현"]},
+    {"id": 19, "user": "지현", "text": "오 手工糖 좋다! 근데 가격 먼저 알아봐 줄 수 있어?", "reply_to": 18, "mentions": ["王芳"]},
+    {"id": 20, "user": "王芳", "text": "好的，我问一下再告诉你", "reply_to": 19},
+    {"id": 21, "user": "Daniel", "text": "btw does anyone know if I need a K-ETA for Korea? US passport"},
+    {"id": 22, "user": "Haruka", "text": "日本人はいらないけど、アメリカは…どうだろう？", "reply_to": 21},
+    {"id": 23, "user": "수빈", "text": "미국은 한동안 면제였던 것 같은데 지금은 잘 모르겠어요 ㅠ", "reply_to": 21},
+    {"id": 24, "user": "지현", "text": "아 그리고 청첩장 모바일로만 할지 종이도 할지 고민 중… 의견 plz"},
+    {"id": 25, "user": "Haruka", "text": "モバイルで十分じゃない？エコだし"},
+    {"id": 26, "user": "Daniel", "text": "paper ones are nice for grandparents tho"},
+    {"id": 27, "user": "수빈", "text": "난 진짜 반반… 둘 다 장단점 있음"},
+    {"id": 28, "user": "Haruka", "text": "지현ちゃん、結婚式終わったら今度みんなでご飯行こうね〜", "mentions": ["지현"]},
+    {"id": 29, "user": "지현", "text": "당연하지 ㅎㅎ 다음에 밥 한번 먹자!!"},
+    {"id": 30, "user": "Daniel", "text": "🙌"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [5, 7], "description": "축가 부탁에 대한 王芳의 답"},
+    {"gid": "I2", "anchor_ids": [8, 9, 11, 12], "description": "브라이덜 샤워 날짜"},
+    {"gid": "I3", "anchor_ids": [6, 12], "description": "브라이덜 샤워 장소 알아보기"},
+    {"gid": "I4", "anchor_ids": [13, 14], "description": "Daniel에게 부탁한 영어 사회"},
+    {"gid": "I5", "anchor_ids": [16, 17], "description": "2차 진행 여부"},
+    {"gid": "I6", "anchor_ids": [18, 19, 20], "description": "답례품 수제 사탕 가격 확인"},
+    {"gid": "I7", "anchor_ids": [21, 22, 23], "description": "Daniel의 K-ETA 필요 여부 질문"},
+    {"gid": "I8", "anchor_ids": [24, 25, 26, 27], "description": "청첩장 형식(모바일/종이)"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "我考虑一下哈", "note": "웃으며 넘기는 말투"},
+    {"message_id": 22, "expression": "どうだろう？", "note": "모른다는 뜻, 답이 되지 않음"},
+    {"message_id": 23, "expression": "~것 같은데 지금은 잘 모르겠어요", "note": "추측만 하고 확실한 답은 없음"}
+  ]
+}

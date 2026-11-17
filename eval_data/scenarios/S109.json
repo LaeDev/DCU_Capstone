@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S109",
+  "creator": "정서현",
+  "topic": "다국적 교회 성가대의 크리스마스 칸타타 준비 방",
+  "participants": {"은혜": "ko", "요셉": "ko", "恵美": "ja", "Grace": "en", "张静": "zh"},
+  "messages": [
+    {"id": 1, "user": "은혜", "text": "크리스마스 칸타타 곡 최종 정해야 해요! 후보는 'O Holy Night' 아니면 '고요한 밤 4개국어 버전'"},
+    {"id": 2, "user": "Grace", "text": "4-language Silent Night would be so meaningful 🥹"},
+    {"id": 3, "user": "恵美", "text": "私も4か国語バージョンがいいです"},
+    {"id": 4, "user": "张静", "text": "我也同意"},
+    {"id": 5, "user": "요셉", "text": "그럼 4개국어 버전으로 갑시다!"},
+    {"id": 6, "user": "은혜", "text": "가사 발음 가이드 녹음이 필요한데, 恵美さん은 일본어, 张静 씨는 중국어 부탁드려도 될까요?", "mentions": ["恵美", "张静"]},
+    {"id": 7, "user": "恵美", "text": "はい、日本語パートは私が録音します！", "reply_to": 6},
+    {"id": 8, "user": "张静", "text": "中文的话…我最近嗓子不太好，我尽量吧", "reply_to": 6},
+    {"id": 9, "user": "Grace", "text": "English part is easy, everyone knows it lol"},
+    {"id": 10, "user": "요셉", "text": "연습은 매주 토요일 2시 어때요?"},
+    {"id": 11, "user": "Grace", "text": "I work until 3 on Saturdays 😢 Sunday after service?"},
+    {"id": 12, "user": "恵美", "text": "日曜でもいいです"},
+    {"id": 13, "user": "은혜", "text": "저는 토요일이 더 좋은데…"},
+    {"id": 14, "user": "张静", "text": "演出服装要统一吗？白衬衫？"},
+    {"id": 15, "user": "요셉", "text": "의상은 목사님이랑 상의하고 다음 주에 정해요", "reply_to": 14},
+    {"id": 16, "user": "은혜", "text": "네 다음 주에 같이 정해요"},
+    {"id": 17, "user": "Grace", "text": "who's bringing a keyboard? the church one has a broken key"},
+    {"id": 18, "user": "恵美", "text": "요셉さん、クリスマス当日の受付もお願いできますか？", "mentions": ["요셉"]},
+    {"id": 19, "user": "요셉", "text": "그날 아침에 다른 봉사가 있어서… 확답은 지금 못 드리겠어요", "reply_to": 18},
+    {"id": 20, "user": "张静", "text": "对了，平安夜聚餐要不要AA？"},
+    {"id": 21, "user": "은혜", "text": "그건 다음 달 모임 때 다시 얘기해요 ㅎㅎ", "reply_to": 20},
+    {"id": 22, "user": "Grace", "text": "Merry early Christmas everyone 🎄 let's grab coffee sometime!"},
+    {"id": 23, "user": "恵美", "text": "ぜひ☕"},
+    {"id": 24, "user": "张静", "text": "好呀～"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "칸타타 곡 선정"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "恵美의 일본어 발음 가이드 녹음"},
+    {"gid": "I3", "anchor_ids": [6, 8], "description": "张静의 중국어 발음 가이드 녹음"},
+    {"gid": "I4", "anchor_ids": [10, 11, 12, 13], "description": "연습 요일"},
+    {"gid": "I5", "anchor_ids": [14, 15, 16], "description": "공연 의상 통일 여부"},
+    {"gid": "I6", "anchor_ids": [17], "description": "키보드 지참"},
+    {"gid": "I7", "anchor_ids": [18, 19], "description": "요셉에게 부탁한 성탄절 당일 안내"},
+    {"gid": "I8", "anchor_ids": [20, 21], "description": "성탄 전야 식사 비용 분담"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "我尽量吧", "note": "'해 보겠다'는 약한 표현, 목 상태를 이유로 깔아 둠"},
+    {"message_id": 19, "expression": "확답은 지금 못 드리겠어요", "note": "거절도 수락도 아님"}
+  ]
+}

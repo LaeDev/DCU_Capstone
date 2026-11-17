@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S039",
+  "creator": "한형빈",
+  "topic": "학생 해커톤에 나가는 다국적 팀이 아이디어와 역할을 정하는 방",
+  "participants": {"도현": "ko", "유진": "ko", "蒼": "ja", "方宇": "zh", "Sam": "en"},
+  "messages": [
+    {"id": 1, "user": "도현", "text": "해커톤 아이디어 투표 갑니다! A 캠퍼스 분실물 찾기 앱 / B 학식 리뷰 앱. 오늘 밤 10시 마감"},
+    {"id": 2, "user": "Sam", "text": "A for sure", "reply_to": 1},
+    {"id": 3, "user": "方宇", "text": "我投A"},
+    {"id": 4, "user": "蒼", "text": "Bがいいな〜学食好きだし😂"},
+    {"id": 5, "user": "유진", "text": "저는 A요"},
+    {"id": 6, "user": "도현", "text": "마감! A 4표 B 1표 → 분실물 앱으로 갑니다 🔍", "reply_to": 1},
+    {"id": 7, "user": "蒼", "text": "了解〜"},
+    {"id": 8, "user": "Sam", "text": "I'll handle the backend, FastAPI + Postgres ok?"},
+    {"id": 9, "user": "도현", "text": "완벽 Sam 백엔드 부탁해", "reply_to": 8},
+    {"id": 10, "user": "도현", "text": "蒼 프론트 메인 맡아줄 수 있어? React 잘하잖아", "mentions": ["蒼"]},
+    {"id": 11, "user": "蒼", "text": "うーん、できたら手伝うよ。メインはちょっと厳しいかも…", "reply_to": 10},
+    {"id": 12, "user": "方宇", "text": "도현，我们队名叫什么？报名表要填", "mentions": ["도현"]},
+    {"id": 13, "user": "유진", "text": "숙소는 어떡해요? 해커톤 장소가 판교라 멀어요"},
+    {"id": 14, "user": "Sam", "text": "there's a hostel nearby but idk if it's worth it", "reply_to": 13},
+    {"id": 15, "user": "유진", "text": "주최측에서 숙소 지원 공지 나온다고 했으니까 그거 나오면 그때 다시 얘기해요"},
+    {"id": 16, "user": "方宇", "text": "OK 等通知"},
+    {"id": 17, "user": "Sam", "text": "also, presentation in English or Korean? the judges are mixed"},
+    {"id": 18, "user": "유진", "text": "한국어가 편하긴 한데..", "reply_to": 17},
+    {"id": 19, "user": "Sam", "text": "English would help with the international judges"},
+    {"id": 20, "user": "方宇", "text": "我都可以，英语也行"},
+    {"id": 21, "user": "도현", "text": "애매하네 ㅋㅋ"},
+    {"id": 22, "user": "Sam", "text": "蒼さん no pressure on the frontend btw 🙏", "mentions": ["蒼"]},
+    {"id": 23, "user": "蒼", "text": "ありがと〜"},
+    {"id": 24, "user": "유진", "text": "해커톤 끝나면 고기 먹으러 가요 🥩"},
+    {"id": 25, "user": "方宇", "text": "好啊好啊"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 6], "description": "해커톤 아이디어"},
+    {"gid": "I2", "anchor_ids": [8, 9], "description": "백엔드 개발 담당"},
+    {"gid": "I3", "anchor_ids": [10, 11], "description": "아오이에게 한 프론트엔드 메인 요청"},
+    {"gid": "I4", "anchor_ids": [12], "description": "도현에게 한 팀 이름 질문"},
+    {"gid": "I5", "anchor_ids": [13, 14, 15, 16], "description": "해커톤 숙소"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19, 20, 21], "description": "발표 언어"}
+  ],
+  "hedges": [
+    {"message_id": 11, "expression": "できたら手伝うよ。…厳しいかも", "note": "보조는 조건부, 메인은 어렵다고 흐림."}
+  ]
+}

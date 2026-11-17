@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S009",
+  "creator": "한형빈",
+  "topic": "한국·중국·미국 친구 5명이 가평 캠핑을 계획하는 방",
+  "participants": {"동현": "ko", "유나": "ko", "杨帆": "zh", "雪": "zh", "Ryan": "en"},
+  "messages": [
+    {"id": 1, "user": "동현", "text": "가평 캠핑 글램핑으로 갈래요 아니면 오토캠핑? 장비 생각하면 글램핑이 편하긴 함"},
+    {"id": 2, "user": "Ryan", "text": "glamping please, I don't own a single camping thing lol", "reply_to": 1},
+    {"id": 3, "user": "杨帆", "text": "我也支持glamping，省事"},
+    {"id": 4, "user": "유나", "text": "글램핑 찬성이요~"},
+    {"id": 5, "user": "동현", "text": "ㅇㅋ 글램핑으로 갑니다 ⛺"},
+    {"id": 6, "user": "雪", "text": "BBQ的肉谁来买？"},
+    {"id": 7, "user": "杨帆", "text": "肉我来买，我认识一家韩牛店，周五下班去买", "reply_to": 6},
+    {"id": 8, "user": "雪", "text": "好的👍"},
+    {"id": 9, "user": "동현", "text": "@유나 차 가져올 수 있어? 짐이 좀 많을 것 같아서", "mentions": ["유나"]},
+    {"id": 10, "user": "雪", "text": "我们住一晚还是两晚？"},
+    {"id": 11, "user": "Ryan", "text": "two nights would be chill but idk about budget"},
+    {"id": 12, "user": "杨帆", "text": "这个下周再定吧，等大家排班表出来", "reply_to": 10},
+    {"id": 13, "user": "동현", "text": "네 그럼 다음 주에 다시 정해요"},
+    {"id": 14, "user": "유나", "text": "@Ryan 글램핑이어도 개인 텐트 하나 있으면 좋대요, 혹시 있어요?", "mentions": ["Ryan"]},
+    {"id": 15, "user": "Ryan", "text": "hmm I might have a small one in storage, let me check", "reply_to": 14},
+    {"id": 16, "user": "雪", "text": "如果下雨怎么办？要取消吗？☔"},
+    {"id": 17, "user": "동현", "text": "비 와도 글램핑은 괜찮지 않나? 안에서 고기 구우면 되지"},
+    {"id": 18, "user": "杨帆", "text": "下大雨的话还是取消比较安全", "reply_to": 16},
+    {"id": 19, "user": "Ryan", "text": "I'm with Fan, rain + river = sketchy"},
+    {"id": 20, "user": "유나", "text": "음 저는 동현 쪽... 애매하네요 ㅋㅋ"},
+    {"id": 21, "user": "雪", "text": "아 그리고 마시멜로 꼭 사 와요 🍡 我要烤棉花糖"},
+    {"id": 22, "user": "杨帆", "text": "哈哈记下了"},
+    {"id": 23, "user": "Ryan", "text": "what time are we leaving seoul btw?"},
+    {"id": 24, "user": "동현", "text": "토요일 오전 9시쯤? 길 막히기 전에", "reply_to": 23},
+    {"id": 25, "user": "Ryan", "text": "ok 👌"},
+    {"id": 26, "user": "유나", "text": "캠핑 갔다 와서 다음에 다 같이 치맥 한번 해요 🍗"},
+    {"id": 27, "user": "杨帆", "text": "好啊改天"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "캠핑 방식(글램핑 또는 오토캠핑)"},
+    {"gid": "I2", "anchor_ids": [6, 7, 8], "description": "바비큐 고기 구매"},
+    {"gid": "I3", "anchor_ids": [9], "description": "유나에게 한 차량 지참 질문"},
+    {"gid": "I4", "anchor_ids": [10, 11, 12, 13], "description": "숙박 일수(1박 또는 2박)"},
+    {"gid": "I5", "anchor_ids": [14, 15], "description": "개인 텐트 보유에 대한 Ryan의 답"},
+    {"gid": "I6", "anchor_ids": [16, 17, 18, 19, 20], "description": "비 올 때 캠핑 취소 여부"},
+    {"gid": "I7", "anchor_ids": [23, 24, 25], "description": "서울 출발 시간"}
+  ],
+  "hedges": [
+    {"message_id": 15, "expression": "I might have one, let me check", "note": "'있을지도'라는 추측에 확인하겠다는 말뿐이고 결과 보고가 없음"},
+    {"message_id": 20, "expression": "애매하네요", "note": "한쪽 편을 들다가 '애매하다'로 흐려 의견 대립이 그대로 남음"}
+  ]
+}

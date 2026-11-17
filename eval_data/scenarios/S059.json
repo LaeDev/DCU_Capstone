@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S059",
+  "creator": "김기범",
+  "topic": "한미 원격 개발팀이 사내 해커톤을 기획하는 방",
+  "participants": {"서준": "ko", "지아": "ko", "Tyler": "en", "Megan": "en"},
+  "messages": [
+    {"id": 1, "user": "서준", "text": "사내 해커톤 진짜 해요?? 해요!! 🔥"},
+    {"id": 2, "user": "Megan", "text": "yesss finally"},
+    {"id": 3, "user": "지아", "text": "날짜는 언제가 좋아요? 1월 둘째 주 vs 셋째 주"},
+    {"id": 4, "user": "Tyler", "text": "2nd week, before everyone gets busy again", "reply_to": 3},
+    {"id": 5, "user": "Megan", "text": "3rd week pls, I'm on PTO the 2nd week", "reply_to": 3},
+    {"id": 6, "user": "서준", "text": "저는 아무 때나 괜찮아요"},
+    {"id": 7, "user": "지아", "text": "흠 1:1이네.."},
+    {"id": 8, "user": "Tyler", "text": "theme — AI stuff or totally free?"},
+    {"id": 9, "user": "지아", "text": "자유 주제요!", "reply_to": 8},
+    {"id": 10, "user": "Megan", "text": "free theme +1", "reply_to": 8},
+    {"id": 11, "user": "서준", "text": "저도 자유 주제 찬성"},
+    {"id": 12, "user": "Tyler", "text": "ok free theme wins, 3 votes. locking it in 🔒"},
+    {"id": 13, "user": "서준", "text": "Tyler, 디스코드 서버 하나 파 줄 수 있어요? 팀 채널용", "mentions": ["Tyler"]},
+    {"id": 14, "user": "Tyler", "text": "sure, I'll set it up tonight", "reply_to": 13},
+    {"id": 15, "user": "Megan", "text": "지아, what are the judging criteria gonna be? need to put it in the announcement", "mentions": ["지아"]},
+    {"id": 16, "user": "지아", "text": "음 좀 고민해 볼게요 ㅎㅎ 아직 감이 안 와서", "reply_to": 15},
+    {"id": 17, "user": "지아", "text": "상금은 얼마로 해요?"},
+    {"id": 18, "user": "서준", "text": "그건 경영지원팀이랑 얘기해 보고 나중에 다시 얘기해요", "reply_to": 17},
+    {"id": 19, "user": "Megan", "text": "sounds good"},
+    {"id": 20, "user": "서준", "text": "Megan, 리모트 참가자들 굿즈 배송은 어떻게 해요? 해외도 보내야 하나", "mentions": ["Megan"]},
+    {"id": 21, "user": "Tyler", "text": "wait is the pizza budget separate lol"},
+    {"id": 22, "user": "지아", "text": "ㅋㅋㅋ 피자 중요하죠"},
+    {"id": 23, "user": "Megan", "text": "pizza is non-negotiable 🍕", "reply_to": 21},
+    {"id": 24, "user": "Tyler", "text": "😂"},
+    {"id": 25, "user": "서준", "text": "다들 내일 봬요~"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [3, 4, 5, 7], "description": "해커톤 날짜(1월 둘째 주/셋째 주)"},
+    {"gid": "I2", "anchor_ids": [8, 9, 10, 12], "description": "해커톤 주제(AI/자유)"},
+    {"gid": "I3", "anchor_ids": [13, 14], "description": "팀 채널용 디스코드 서버 개설"},
+    {"gid": "I4", "anchor_ids": [15, 16], "description": "심사 기준에 대한 지아의 답"},
+    {"gid": "I5", "anchor_ids": [17, 18], "description": "해커톤 상금 규모"},
+    {"gid": "I6", "anchor_ids": [20], "description": "리모트 참가자 굿즈 배송에 대한 서준의 질문"}
+  ],
+  "hedges": [
+    {"message_id": 6, "expression": "아무 때나 괜찮아요", "note": "어느 쪽이든 괜찮다며 선택을 넘김"},
+    {"message_id": 16, "expression": "좀 고민해 볼게요", "note": "아직 감이 안 온다며 답을 미룸"}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S051",
+  "creator": "김기범",
+  "topic": "미국·중국 크로스보더 이커머스 스타트업이 물류 파트너와 연말 운영을 논의하는 방",
+  "participants": {"Jessica": "en", "Tom": "en", "黄磊": "zh", "孙悦": "zh"},
+  "messages": [
+    {"id": 1, "user": "Jessica", "text": "ok so for Q1 we need to pick a logistics partner. Cainiao or DHL?"},
+    {"id": 2, "user": "黄磊", "text": "菜鸟便宜很多，时效也还行", "reply_to": 1},
+    {"id": 3, "user": "Tom", "text": "DHL is way more reliable for US customers tho", "reply_to": 1},
+    {"id": 4, "user": "孙悦", "text": "两家的报价我都还没拿到最终版"},
+    {"id": 5, "user": "黄磊", "text": "这个下周再定吧，等报价出来再比较", "reply_to": 1},
+    {"id": 6, "user": "Jessica", "text": "makes sense. let's revisit next week once we have both quotes"},
+    {"id": 7, "user": "Tom", "text": "👍"},
+    {"id": 8, "user": "孙悦", "text": "Tom，你有没有认识的报关行？之前那家太慢了", "mentions": ["Tom"]},
+    {"id": 9, "user": "Jessica", "text": "Tom can you update the SKU spreadsheet with the new holiday bundles?", "mentions": ["Tom"]},
+    {"id": 10, "user": "Tom", "text": "yep I'll do it tonight", "reply_to": 9},
+    {"id": 11, "user": "黄磊", "text": "Jessica，黑五期间仓库要不要加临时工？", "mentions": ["Jessica"]},
+    {"id": 12, "user": "Jessica", "text": "eh maybe. depends on a lot of stuff tbh", "reply_to": 11},
+    {"id": 13, "user": "孙悦", "text": "退货政策呢？30天还是60天？"},
+    {"id": 14, "user": "Tom", "text": "60 days is standard in the US now", "reply_to": 13},
+    {"id": 15, "user": "黄磊", "text": "60天成本太高了，30天就够", "reply_to": 13},
+    {"id": 16, "user": "孙悦", "text": "我也不确定，两边都有道理"},
+    {"id": 17, "user": "Jessica", "text": "hmm 🤔"},
+    {"id": 18, "user": "Tom", "text": "btw anyone watching the game tonight? 🏈"},
+    {"id": 19, "user": "黄磊", "text": "什么比赛 哈哈"},
+    {"id": 20, "user": "Tom", "text": "nvm lol"},
+    {"id": 21, "user": "孙悦", "text": "我们的weekly sync要不要改时间？现在对中国这边太晚了"},
+    {"id": 22, "user": "Jessica", "text": "good point, let's revisit after Thanksgiving, everyone's schedule is a mess rn", "reply_to": 21},
+    {"id": 23, "user": "孙悦", "text": "好的"},
+    {"id": 24, "user": "黄磊", "text": "收到"},
+    {"id": 25, "user": "Jessica", "text": "ok thanks all, have a good night/morning 😄"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 5, 6], "description": "Q1 물류 파트너(Cainiao/DHL)"},
+    {"gid": "I2", "anchor_ids": [8], "description": "관세사 소개에 대한 孙悦의 질문"},
+    {"gid": "I3", "anchor_ids": [9, 10], "description": "연말 번들 반영한 SKU 스프레드시트 갱신"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "블랙프라이데이 창고 임시 인력에 대한 Jessica의 답"},
+    {"gid": "I5", "anchor_ids": [13, 14, 15, 16], "description": "반품 정책 기간(30일/60일)"},
+    {"gid": "I6", "anchor_ids": [21, 22], "description": "주간 싱크 미팅 시간 변경"}
+  ],
+  "hedges": [
+    {"message_id": 12, "expression": "eh maybe. depends on a lot of stuff", "note": "조건을 밝히지 않은 '아마'"},
+    {"message_id": 16, "expression": "我也不确定", "note": "의견을 정하지 않음"},
+    {"message_id": 17, "expression": "hmm 🤔", "note": "결정권자가 입장 없이 반응만 남김"}
+  ]
+}

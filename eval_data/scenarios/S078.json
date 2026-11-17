@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S078",
+  "creator": "김기범",
+  "topic": "싱가포르 콘도에 사는 영어권·중국·일본 가족들이 바비큐와 가사도우미·수영장 문제를 의논하는 방",
+  "participants": {"Rachel": "en", "孙悦": "zh", "徐明": "zh", "恵美": "ja"},
+  "messages": [
+    {"id": 1, "user": "Rachel", "text": "Hi neighbours! thinking of a BBQ at the condo pit for the kids before school holidays end 🍖"},
+    {"id": 2, "user": "孙悦", "text": "好啊！孩子们肯定开心", "reply_to": 1},
+    {"id": 3, "user": "恵美", "text": "いいですね！参加したいです"},
+    {"id": 4, "user": "徐明", "text": "+1"},
+    {"id": 5, "user": "Rachel", "text": "Pit 2 is free on Sat 29th evening. I'll book it through the condo app now"},
+    {"id": 6, "user": "Rachel", "text": "booked ✅ Sat 29th, 6-10pm"},
+    {"id": 7, "user": "孙悦", "text": "太棒了 谢谢Rachel！"},
+    {"id": 8, "user": "恵美", "text": "ありがとうございます🙏"},
+    {"id": 9, "user": "徐明", "text": "吃的东西怎么分配？每家带什么？"},
+    {"id": 10, "user": "孙悦", "text": "这个下周再定吧，看看有几家来", "reply_to": 9},
+    {"id": 11, "user": "Rachel", "text": "sure, let's sort food next week once we have a headcount"},
+    {"id": 12, "user": "恵美", "text": "了解です"},
+    {"id": 13, "user": "孙悦", "text": "另外我在想，我们几家能不能合请一个钟点工helper？每家一周一天，比单独请便宜"},
+    {"id": 14, "user": "徐明", "text": "我考虑一下，要跟我老婆商量", "reply_to": 13},
+    {"id": 15, "user": "恵美", "text": "うーん…検討させてください", "reply_to": 13},
+    {"id": 16, "user": "徐明", "text": "对了，管委会说要把泳池开放时间改成早上8点，大家要不要联名反对？孩子周末早上要上游泳课"},
+    {"id": 17, "user": "Rachel", "text": "honestly 8am is fine for us"},
+    {"id": 18, "user": "孙悦", "text": "我反对，我们7点就去游"},
+    {"id": 19, "user": "恵美", "text": "私はどちらでも…"},
+    {"id": 20, "user": "Rachel", "text": "@恵美 btw is there a Japanese Saturday school you'd recommend? my son's friend's family just moved from Osaka and asked me", "mentions": ["恵美"]},
+    {"id": 21, "user": "孙悦", "text": "我儿子的游泳教练下个月有空位，有人想一起上团体课吗？比较便宜"},
+    {"id": 22, "user": "徐明", "text": "哦 不错", "reply_to": 21},
+    {"id": 23, "user": "恵美", "text": "孙悦さん、今日のケーキありがとうございました！今度うちにもお茶しに来てください☕"},
+    {"id": 24, "user": "孙悦", "text": "好呀 一定去！"},
+    {"id": 25, "user": "Rachel", "text": "see you all on the 29th! 🎉"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 5, 6], "description": "콘도 바비큐장 예약"},
+    {"gid": "I2", "anchor_ids": [9, 10, 11, 12], "description": "바비큐 음식 분담"},
+    {"gid": "I3", "anchor_ids": [13, 14, 15], "description": "시간제 가사도우미 공동 고용"},
+    {"gid": "I4", "anchor_ids": [16, 17, 18, 19], "description": "수영장 개장 시간 변경 반대 연명"},
+    {"gid": "I5", "anchor_ids": [20], "description": "에미에게 한 일본어 토요학교 추천 질문"},
+    {"gid": "I6", "anchor_ids": [21, 22], "description": "아이들 수영 단체 레슨"}
+  ],
+  "hedges": [
+    {"message_id": 14, "expression": "我考虑一下", "note": "아내와 상의를 이유로 답을 미룸."},
+    {"message_id": 15, "expression": "検討させてください", "note": "일본식 완곡 표현. 사실상 거절일 수 있음."},
+    {"message_id": 19, "expression": "私はどちらでも…", "note": "중립. 연명 찬반에 입장 없음"},
+    {"message_id": 23, "expression": "今度うちにもお茶しに来てください", "note": "사교적 초대. 날짜 없음, 항목 아님"},
+    {"message_id": 24, "expression": "一定去", "note": "'꼭 갈게'지만 인사성 맞장구"}
+  ]
+}

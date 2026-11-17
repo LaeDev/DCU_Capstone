@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S031",
+  "creator": "한형빈",
+  "topic": "컴퓨터비전 수업 기말 프로젝트 팀이 데이터셋과 작업 분담을 정하는 방",
+  "participants": {"Jacob": "en", "Hannah": "en", "吴昊": "zh", "徐丽": "zh"},
+  "messages": [
+    {"id": 1, "user": "Jacob", "text": "ok team, final project kickoff 🚀 first thing: dataset. COCO subset or do we collect our own campus images?"},
+    {"id": 2, "user": "Hannah", "text": "own images would be cooler for the demo", "reply_to": 1},
+    {"id": 3, "user": "吴昊", "text": "同意自己拍，校园场景比较有特色"},
+    {"id": 4, "user": "徐丽", "text": "我也同意 custom dataset"},
+    {"id": 5, "user": "Jacob", "text": "cool, custom campus dataset it is ✅"},
+    {"id": 6, "user": "吴昊", "text": "GPU服务器我来申请，系里的 A100 要提前一周"},
+    {"id": 7, "user": "Hannah", "text": "thank you!! 🙏", "reply_to": 6},
+    {"id": 8, "user": "Hannah", "text": "徐丽 could you handle the data augmentation script? you did that in HW3 right", "mentions": ["徐丽"]},
+    {"id": 9, "user": "徐丽", "text": "我尽量吧，看情况，这周还有两个due", "reply_to": 8},
+    {"id": 10, "user": "Jacob", "text": "report - LaTeX on Overleaf or Google Docs?"},
+    {"id": 11, "user": "吴昊", "text": "Overleaf，公式好写", "reply_to": 10},
+    {"id": 12, "user": "Hannah", "text": "google docs pls, I've never used latex 😭"},
+    {"id": 13, "user": "徐丽", "text": "都行"},
+    {"id": 14, "user": "Jacob", "text": "lol 1-1, I'll abstain"},
+    {"id": 15, "user": "吴昊", "text": "Jacob baseline model 跑完了吗？YOLO 那个", "mentions": ["Jacob"]},
+    {"id": 16, "user": "Hannah", "text": "btw do we need a demo video? the syllabus mentions it"},
+    {"id": 17, "user": "Jacob", "text": "think so. let's figure that out after the midterm tho, too early", "reply_to": 16},
+    {"id": 18, "user": "Hannah", "text": "yeah after midterm 👍"},
+    {"id": 19, "user": "Hannah", "text": "weekly sync Tuesdays 9pm on Zoom?"},
+    {"id": 20, "user": "徐丽", "text": "👍"},
+    {"id": 21, "user": "吴昊", "text": "GPU申请已经提交了，等系里批准"},
+    {"id": 22, "user": "Jacob", "text": "nice. anyone want boba after class?"},
+    {"id": 23, "user": "Hannah", "text": "always 🧋"},
+    {"id": 24, "user": "徐丽", "text": "下次我请你们喝奶茶"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "사용할 데이터셋"},
+    {"gid": "I2", "anchor_ids": [6, 7, 21], "description": "학과 GPU 서버 사용 신청"},
+    {"gid": "I3", "anchor_ids": [8, 9], "description": "쉬리에게 한 데이터 증강 스크립트 요청"},
+    {"gid": "I4", "anchor_ids": [10, 11, 12, 14], "description": "보고서 작성 도구"},
+    {"gid": "I5", "anchor_ids": [15], "description": "제이콥에게 한 베이스라인 모델 학습 진행 질문"},
+    {"gid": "I6", "anchor_ids": [16, 17, 18], "description": "데모 영상 제작 여부"},
+    {"gid": "I7", "anchor_ids": [19, 20], "description": "정기 화상회의 시간"}
+  ],
+  "hedges": [
+    {"message_id": 9, "expression": "我尽量吧，看情况", "note": "다른 과제를 이유로 든 '최대한, 상황 봐서'"}
+  ]
+}

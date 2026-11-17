@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S103",
+  "creator": "정서현",
+  "topic": "도쿄의 일·영·중 언어교환 모임 운영진 방",
+  "participants": {"さくら": "ja", "健太": "ja", "Emily": "en", "张伟": "zh", "刘洋": "zh"},
+  "messages": [
+    {"id": 1, "user": "さくら", "text": "みなさん、来月から交換会の曜日を固定したいです！水曜か土曜、どっちがいい？"},
+    {"id": 2, "user": "Emily", "text": "Saturday for me! weekdays are rough with work"},
+    {"id": 3, "user": "张伟", "text": "我周三比较方便，周六要打工"},
+    {"id": 4, "user": "健太", "text": "水曜派です"},
+    {"id": 5, "user": "刘洋", "text": "周六吧，周六来的人会多一点"},
+    {"id": 6, "user": "さくら", "text": "えっと…2対2ですね😂 私はどっちでも大丈夫なんだけど…"},
+    {"id": 7, "user": "Emily", "text": "lol deadlock"},
+    {"id": 8, "user": "健太", "text": "会場なんだけど、区民センターの部屋、誰か予約してくれる？"},
+    {"id": 9, "user": "张伟", "text": "我来订吧，我住那附近", "reply_to": 8},
+    {"id": 10, "user": "健太", "text": "助かる！ありがとう"},
+    {"id": 11, "user": "Emily", "text": "Also, should we charge a small fee? like 300 yen for snacks"},
+    {"id": 12, "user": "刘洋", "text": "我觉得可以"},
+    {"id": 13, "user": "健太", "text": "うーん、お金取ると来なくなる人もいるかも…"},
+    {"id": 14, "user": "さくら", "text": "参加費の件は月曜に改めて話しましょう、今週ちょっとバタバタで🙏"},
+    {"id": 15, "user": "Emily", "text": "sure, let's circle back Monday", "reply_to": 14},
+    {"id": 16, "user": "刘洋", "text": "さくら，上次说的新人介绍slide做好了吗？", "mentions": ["さくら"]},
+    {"id": 17, "user": "さくら", "text": "あ、まだです…今週中に作ります！", "reply_to": 16},
+    {"id": 18, "user": "健太", "text": "Emily, could you be the English table host every week?", "mentions": ["Emily"]},
+    {"id": 19, "user": "Emily", "text": "hmm every week might be a lot... we'll see 😅", "reply_to": 18},
+    {"id": 20, "user": "张伟", "text": "对了，要不要做一个LINE公告？每次都要重复说规则，好累"},
+    {"id": 21, "user": "健太", "text": "张伟さん、部屋は何時から何時で取る？", "mentions": ["张伟"]},
+    {"id": 22, "user": "张伟", "text": "晚上7点到9点，OK吗？", "reply_to": 21},
+    {"id": 23, "user": "健太", "text": "OK!"},
+    {"id": 24, "user": "さくら", "text": "来月のSNS告知、健太くんにお願いしてもいい？", "mentions": ["健太"]},
+    {"id": 25, "user": "健太", "text": "SNSか…検討します💦", "reply_to": 24},
+    {"id": 26, "user": "刘洋", "text": "今天大家辛苦了，下次一起去吃拉面吧🍜"},
+    {"id": 27, "user": "Emily", "text": "ramen yesss"},
+    {"id": 28, "user": "さくら", "text": "行きましょ〜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "정기 모임 요일(수요일/토요일)"},
+    {"gid": "I2", "anchor_ids": [8, 9, 21, 22, 23], "description": "구민센터 방 예약과 시간대"},
+    {"gid": "I3", "anchor_ids": [11, 12, 13, 14, 15], "description": "참가비 징수 여부"},
+    {"gid": "I4", "anchor_ids": [16, 17], "description": "신입 소개 슬라이드"},
+    {"gid": "I5", "anchor_ids": [18, 19], "description": "Emily에게 부탁한 매주 영어 테이블 진행"},
+    {"gid": "I6", "anchor_ids": [20], "description": "LINE 공지 작성 제안"},
+    {"gid": "I7", "anchor_ids": [24, 25], "description": "다음 달 SNS 홍보 담당"}
+  ],
+  "hedges": [
+    {"message_id": 19, "expression": "we'll see", "note": "부담스럽다는 말과 함께 써서 사실상 회피"},
+    {"message_id": 25, "expression": "検討します", "note": "일본어 관용 표현으로 정중한 거절에 가까움"}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S026",
+  "creator": "한형빈",
+  "topic": "같은 지도교수 아래 졸업논문을 쓰는 4학년들이 교수 미팅과 중간심사를 준비하는 방",
+  "participants": {"민재": "ko", "하은": "ko", "서준": "ko", "Daniel": "en"},
+  "messages": [
+    {"id": 1, "user": "민재", "text": "교수님이 이번 주 중에 다같이 미팅하자고 하심. 목요일 3시 or 금요일 10시 중에"},
+    {"id": 2, "user": "하은", "text": "저는 둘 다 돼요", "reply_to": 1},
+    {"id": 3, "user": "서준", "text": "목요일 선호", "reply_to": 1},
+    {"id": 4, "user": "Daniel", "text": "I might be able to make Thursday, have to check if my TA shift moved", "reply_to": 1},
+    {"id": 5, "user": "민재", "text": "ㅇㅋ Daniel 확인되면 알려줘", "reply_to": 4, "mentions": ["Daniel"]},
+    {"id": 6, "user": "하은", "text": "그리고 중간심사 PPT 템플릿 통일하는 거 어때요? 학과 로고 들어간 걸로"},
+    {"id": 7, "user": "서준", "text": "좋아요 그게 깔끔할 듯", "reply_to": 6},
+    {"id": 8, "user": "민재", "text": "ㅇㅇ 찬성. 하은이가 템플릿 파일 올려줄 수 있어?", "reply_to": 6, "mentions": ["하은"]},
+    {"id": 9, "user": "하은", "text": "넵 제가 오늘 드라이브에 올릴게요", "reply_to": 8},
+    {"id": 10, "user": "민재", "text": "서준아 IRB 신청서 같이 써줄 수 있어? 너도 설문 쓰면 양식 겹치는 게 많아서", "mentions": ["서준"]},
+    {"id": 11, "user": "서준", "text": "음 생각해 볼게요.. 제가 설문을 할지 아직 확실치 않아서", "reply_to": 10},
+    {"id": 12, "user": "하은", "text": "Daniel, could you proofread my English abstract? 200 words 정도예요 🙏", "mentions": ["Daniel"]},
+    {"id": 13, "user": "Daniel", "text": "sure, send it over. I'll have it back to you by Sunday", "reply_to": 12},
+    {"id": 14, "user": "하은", "text": "감사해요!! ㅠㅠ"},
+    {"id": 15, "user": "민재", "text": "참고문헌 스타일은 APA로 통일할까 IEEE로 할까"},
+    {"id": 16, "user": "서준", "text": "학과 규정에 정해져 있지 않나요?", "reply_to": 15},
+    {"id": 17, "user": "하은", "text": "작년 선배들은 둘 다 썼던데.."},
+    {"id": 18, "user": "민재", "text": "그럼 규정 찾아보고 나중에 다시 얘기해요"},
+    {"id": 19, "user": "서준", "text": "넵"},
+    {"id": 20, "user": "Daniel", "text": "Confirmed - my TA shift moved to Friday, so Thursday 3pm works 👍", "reply_to": 4},
+    {"id": 21, "user": "민재", "text": "오 그럼 목요일 3시로 교수님께 말씀드릴게!", "reply_to": 20},
+    {"id": 22, "user": "하은", "text": "연구실 프린터 토너 다 떨어졌던데 누가 주문해요?"},
+    {"id": 23, "user": "Daniel", "text": "btw which room is the meeting in?"},
+    {"id": 24, "user": "민재", "text": "교수님 방 503호", "reply_to": 23},
+    {"id": 25, "user": "하은", "text": "심사 끝나면 다같이 밥 한번 먹어요 🍚"},
+    {"id": 26, "user": "Daniel", "text": "definitely, korean bbq 🙌"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 4, 20, 21], "description": "지도교수 미팅 일시"},
+    {"gid": "I2", "anchor_ids": [6, 7, 8], "description": "중간심사 PPT 템플릿 통일"},
+    {"gid": "I3", "anchor_ids": [8, 9], "description": "템플릿 파일 공유 드라이브 업로드"},
+    {"gid": "I4", "anchor_ids": [10, 11], "description": "서준에게 한 IRB 신청서 공동 작성 요청"},
+    {"gid": "I5", "anchor_ids": [12, 13], "description": "대니얼에게 한 영문 초록 교정 요청"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17, 18], "description": "참고문헌 스타일"},
+    {"gid": "I7", "anchor_ids": [22], "description": "연구실 프린터 토너 주문"}
+  ],
+  "hedges": [
+    {"message_id": 4, "expression": "I might be able to make Thursday", "note": "조교 근무 확인 전의 조건부 답"},
+    {"message_id": 11, "expression": "생각해 볼게요", "note": "설문 여부가 불확실하다는 이유를 댄 미룸"}
+  ]
+}

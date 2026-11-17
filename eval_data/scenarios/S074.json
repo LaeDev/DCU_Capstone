@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S074",
+  "creator": "김기범",
+  "topic": "요코하마 아파트 반려견 보호자 모임이 도그런 청소 당번과 산책 시간을 정하는 방",
+  "participants": {"由香": "ja", "大輔": "ja", "Jessica": "en", "Mark": "en"},
+  "messages": [
+    {"id": 1, "user": "由香", "text": "来月からドッグランの掃除当番を回したいんですが、1週目どなたかお願いできますか？"},
+    {"id": 2, "user": "Jessica", "text": "I can take week 1!", "reply_to": 1},
+    {"id": 3, "user": "由香", "text": "ありがとうございます！じゃあ1週目はJessicaさんで"},
+    {"id": 4, "user": "Mark", "text": "@由香 random q, what flea & tick meds do you use for Mochi? our vet recommended something pricey", "mentions": ["由香"]},
+    {"id": 5, "user": "大輔", "text": "朝の散歩グループ、7時と6時半どっちがいいですか？"},
+    {"id": 6, "user": "Jessica", "text": "7 for me, I can't do 6:30 😴", "reply_to": 5},
+    {"id": 7, "user": "由香", "text": "私は6時半がいいです、出勤前なので"},
+    {"id": 8, "user": "Mark", "text": "7 works better"},
+    {"id": 9, "user": "大輔", "text": "僕は6時半派です"},
+    {"id": 10, "user": "Jessica", "text": "haha 2 vs 2"},
+    {"id": 11, "user": "由香", "text": "Markさん、管理組合から狂犬病の注射済票の提出を頼まれてるんですけど、もう出しました？", "mentions": ["Mark"]},
+    {"id": 12, "user": "由香", "text": "あと、みんなで同じペットシッター会社と契約したら割引になるらしいです。どうですか？"},
+    {"id": 13, "user": "Mark", "text": "we'll see, we usually just ask my in-laws", "reply_to": 12},
+    {"id": 14, "user": "Jessica", "text": "hmm I'd consider it if it's cheaper", "reply_to": 12},
+    {"id": 15, "user": "大輔", "text": "大型犬のエレベーター使用ルール、管理組合に提案しませんか？抱っこできない犬はどうするのか決まってなくて"},
+    {"id": 16, "user": "Mark", "text": "good idea, our Lab is 30kg lol"},
+    {"id": 17, "user": "由香", "text": "それは来月の総会で話しましょう、議題に入れてもらいます", "reply_to": 15},
+    {"id": 18, "user": "大輔", "text": "了解です、来月の総会で"},
+    {"id": 19, "user": "Jessica", "text": "oh wait, week 1 next month I'll be in Melbourne for work 😩 can someone swap?"},
+    {"id": 20, "user": "大輔", "text": "じゃあ僕が1週目やります。Jessicaさんは2週目で", "reply_to": 19},
+    {"id": 21, "user": "Jessica", "text": "thank you Daisuke!! week 2 for me then 🙏"},
+    {"id": 22, "user": "由香", "text": "了解です、表を直しておきます📝"},
+    {"id": 23, "user": "Jessica", "text": "Yuka btw Mochi's new haircut is sooo cute 😍", "mentions": ["由香"]},
+    {"id": 24, "user": "由香", "text": "ありがとう〜！あ、Markさんごめんなさい、さっきの返事です。ノミダニの薬はネクスガードスペクトラ使ってます。病院で一番安かったので", "mentions": ["Mark"]},
+    {"id": 25, "user": "Mark", "text": "perfect thanks!", "reply_to": 24},
+    {"id": 26, "user": "Jessica", "text": "we should all do a doggy birthday party sometime 🎂🐶"},
+    {"id": 27, "user": "大輔", "text": "いいですね笑"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 19, 20, 21, 22], "description": "다음 달 1주차 도그런 청소 당번"},
+    {"gid": "I2", "anchor_ids": [4, 24, 25], "description": "모치에게 쓰는 벼룩·진드기 약에 대한 유카의 답"},
+    {"gid": "I3", "anchor_ids": [5, 6, 7, 8, 9, 10], "description": "아침 산책 그룹 시간"},
+    {"gid": "I4", "anchor_ids": [11], "description": "Mark에게 한 광견병 주사 증명서 제출 질문"},
+    {"gid": "I5", "anchor_ids": [12, 13, 14], "description": "펫시터 업체 공동 계약"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17, 18], "description": "대형견 엘리베이터 이용 규칙 건의"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "we'll see", "note": "관심 없다는 뉘앙스의 회피."},
+    {"message_id": 14, "expression": "I'd consider it if it's cheaper", "note": "조건부 검토."},
+    {"message_id": 26, "expression": "sometime", "note": "사교적 제안. 항목 아님"}
+  ]
+}

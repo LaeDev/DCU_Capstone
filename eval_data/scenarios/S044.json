@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S044",
+  "creator": "김기범",
+  "topic": "글로벌 스타트업이 시리즈A 투자 피칭 자료를 준비하는 방",
+  "participants": {"수빈": "ko", "도윤": "ko", "Ryan": "en", "张伟": "zh"},
+  "messages": [
+    {"id": 1, "user": "수빈", "text": "시리즈A 데크 마감 다음 주 금요일이에요!! 다들 파이팅 💪"},
+    {"id": 2, "user": "Ryan", "text": "let's gooo"},
+    {"id": 3, "user": "수빈", "text": "Ryan, 영문 문장 검수 한 번 해 줄 수 있어요? native check 필요해서요", "mentions": ["Ryan"]},
+    {"id": 4, "user": "Ryan", "text": "maybe? if I have time this weekend. got a lot on my plate rn", "reply_to": 3},
+    {"id": 5, "user": "张伟", "text": "财务模型那个sheet需要更新到10月的数据"},
+    {"id": 6, "user": "수빈", "text": "맞아요 그거 누가 해 주실 수 있나요?"},
+    {"id": 7, "user": "张伟", "text": "我来更新吧，明天上午搞定", "reply_to": 6},
+    {"id": 8, "user": "수빈", "text": "감사해요 张伟님!"},
+    {"id": 9, "user": "도윤", "text": "데모 영상 길이 투표해요. 2분 vs 5분"},
+    {"id": 10, "user": "수빈", "text": "2분"},
+    {"id": 11, "user": "Ryan", "text": "2 min. investors have zero attention span lol"},
+    {"id": 12, "user": "张伟", "text": "2分钟+1"},
+    {"id": 13, "user": "도윤", "text": "넵 그럼 2분 버전으로 갑니다, 투표 마감!"},
+    {"id": 14, "user": "수빈", "text": "도윤님 경쟁사 비교표는 어디까지 됐어요?", "mentions": ["도윤"]},
+    {"id": 15, "user": "张伟", "text": "我觉得应该加一页中国市场的slide，投资人一定会问的"},
+    {"id": 16, "user": "수빈", "text": "오 좋네요"},
+    {"id": 17, "user": "Ryan", "text": "btw the coffee machine is broken again 😩"},
+    {"id": 18, "user": "도윤", "text": "ㅋㅋㅋ 또요?"},
+    {"id": 19, "user": "수빈", "text": "아 그리고 사무실 이전 건은요? 계약 1월 만료잖아요"},
+    {"id": 20, "user": "도윤", "text": "그건 투자 끝나고 나중에 다시 얘기해요. 지금 그거까지 할 여력이 없어요", "reply_to": 19},
+    {"id": 21, "user": "수빈", "text": "ㅇㅋ"},
+    {"id": 22, "user": "Ryan", "text": "agreed, after the round"},
+    {"id": 23, "user": "张伟", "text": "好的"},
+    {"id": 24, "user": "Ryan", "text": "ok I'm out, gym time 🏋️"},
+    {"id": 25, "user": "수빈", "text": "ㅂㅂ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [3, 4], "description": "데크 영문 검수에 대한 Ryan의 답"},
+    {"gid": "I2", "anchor_ids": [5, 6, 7], "description": "재무 모델 시트 10월 데이터 갱신"},
+    {"gid": "I3", "anchor_ids": [9, 10, 11, 13], "description": "데모 영상 길이(2분/5분)"},
+    {"gid": "I4", "anchor_ids": [14], "description": "경쟁사 비교표 진행 상황에 대한 수빈의 질문"},
+    {"gid": "I5", "anchor_ids": [15, 16], "description": "중국 시장 슬라이드 추가"},
+    {"gid": "I6", "anchor_ids": [19, 20, 22], "description": "사무실 이전"}
+  ],
+  "hedges": [
+    {"message_id": 4, "expression": "maybe? if I have time this weekend", "note": "조건부 '아마'. 바쁘다는 말까지 붙어 거절일 수도 있음"}
+  ]
+}

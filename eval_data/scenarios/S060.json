@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S060",
+  "creator": "김기범",
+  "topic": "글로벌 모바일 앱 팀이 v3.0 릴리스 범위를 줄이고 일정을 잡는 방",
+  "participants": {"하준": "ko", "수아": "ko", "Nina": "en", "結衣": "ja", "马超": "zh"},
+  "messages": [
+    {"id": 1, "user": "하준", "text": "v3.0 스코프 너무 커요 😭 오늘 컷할 거 정해야 합니다"},
+    {"id": 2, "user": "Nina", "text": "agreed, we're like 3 weeks behind"},
+    {"id": 3, "user": "하준", "text": "다크모드는 이번에 넣어요 말아요?"},
+    {"id": 4, "user": "马超", "text": "暗黑模式用户呼声很高的", "reply_to": 3},
+    {"id": 5, "user": "Nina", "text": "but design isn't done yet", "reply_to": 4},
+    {"id": 6, "user": "수아", "text": "다크모드는 다음 플래닝 때 다시 얘기해요. 디자인 리뷰 끝나고 판단하는 게 맞을 듯", "reply_to": 3},
+    {"id": 7, "user": "Nina", "text": "yeah let's revisit at next planning"},
+    {"id": 8, "user": "马超", "text": "行吧"},
+    {"id": 9, "user": "하준", "text": "오프라인 모드는요? 이거 빼면 일정 맞출 수 있는데"},
+    {"id": 10, "user": "Nina", "text": "cut it. nobody asked for it", "reply_to": 9},
+    {"id": 11, "user": "马超", "text": "不行，东南亚市场很需要离线模式", "reply_to": 10},
+    {"id": 12, "user": "수아", "text": "저는 반반.. 둘 다 이해가 돼요"},
+    {"id": 13, "user": "結衣", "text": "App Storeの日本語スクショ、誰が作りますか？"},
+    {"id": 14, "user": "結衣", "text": "あ、私やりますね！来週月曜までに", "reply_to": 13},
+    {"id": 15, "user": "하준", "text": "結衣さん 감사합니다 🙏"},
+    {"id": 16, "user": "马超", "text": "Nina，Android 14的测试机我们有几台？不够的话要申请", "mentions": ["Nina"]},
+    {"id": 17, "user": "하준", "text": "코드 프리즈 12월 1일로 하면 어때요?"},
+    {"id": 18, "user": "Nina", "text": "lol did anyone see the new office plants"},
+    {"id": 19, "user": "수아", "text": "ㅋㅋ 봤어요 몬스테라 대박"},
+    {"id": 20, "user": "結衣", "text": "かわいいですよね🌿"},
+    {"id": 21, "user": "马超", "text": "嗯嗯", "reply_to": 17},
+    {"id": 22, "user": "수아", "text": "베타 테스터 모집은 언제 시작해요?"},
+    {"id": 23, "user": "하준", "text": "그건 스코프 정리되고 나중에 다시 얘기해요", "reply_to": 22},
+    {"id": 24, "user": "結衣", "text": "了解です"},
+    {"id": 25, "user": "Nina", "text": "ok gotta run, standup in 5"},
+    {"id": 26, "user": "马超", "text": "拜拜"},
+    {"id": 27, "user": "수아", "text": "다들 수고했어요~"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [3, 6, 7], "description": "다크모드의 v3.0 포함 여부"},
+    {"gid": "I2", "anchor_ids": [9, 10, 11, 12], "description": "오프라인 모드의 v3.0 포함 여부"},
+    {"gid": "I3", "anchor_ids": [13, 14], "description": "App Store 일본어 스크린샷 제작"},
+    {"gid": "I4", "anchor_ids": [16], "description": "Android 14 테스트 기기 수량에 대한 马超의 질문"},
+    {"gid": "I5", "anchor_ids": [17, 21], "description": "코드 프리즈 날짜"},
+    {"gid": "I6", "anchor_ids": [22, 23], "description": "베타 테스터 모집 시작 시점"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "行吧", "note": "마지못해 받아들이는 말투"},
+    {"message_id": 12, "expression": "저는 반반..", "note": "양쪽 다 이해된다며 선택하지 않음"},
+    {"message_id": 21, "expression": "嗯嗯", "note": "짧은 맞장구로 의사 표현이 약함"}
+  ]
+}

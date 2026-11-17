@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S075",
+  "creator": "김기범",
+  "topic": "베이징 아파트 단지 한국인·중국인·외국인 이웃이 난방·엘리베이터 수리·주차를 의논하는 방",
+  "participants": {"성민": "ko", "지수": "ko", "王建华": "zh", "赵丽": "zh", "Anna": "en"},
+  "messages": [
+    {"id": 1, "user": "赵丽", "text": "各位邻居，这都11月中了暖气还不热，大家家里也这样吗？🥶"},
+    {"id": 2, "user": "성민", "text": "저희 집도요 ㅠㅠ 라디에이터가 미지근해요"},
+    {"id": 3, "user": "Anna", "text": "same here, I'm wearing 2 sweaters indoors lol"},
+    {"id": 4, "user": "赵丽", "text": "要不我们一起写个联名信给物业？人多比较有用"},
+    {"id": 5, "user": "성민", "text": "오 그런 방법도 있네요", "reply_to": 4},
+    {"id": 6, "user": "지수", "text": "王师傅，电梯维修到底什么时候开始？저희 집 다음 주에 가구 배송 와요", "mentions": ["王建华"]},
+    {"id": 7, "user": "王建华", "text": "大概下周吧，具体时间还没定，等通知", "reply_to": 6},
+    {"id": 8, "user": "지수", "text": "아 네..."},
+    {"id": 9, "user": "성민", "text": "Anna, 혹시 관리실 공지문 영어로 번역해 주실 수 있어요? 외국인 세대가 공지를 못 읽어서 항의가 많대요", "mentions": ["Anna"]},
+    {"id": 10, "user": "Anna", "text": "Sure! send me the text, I'll translate it tonight 👍", "reply_to": 9},
+    {"id": 11, "user": "성민", "text": "감사해요!! 지금 보낼게요"},
+    {"id": 12, "user": "王建华", "text": "另外，地下车位的分配方案，物业想听听大家的意见"},
+    {"id": 13, "user": "赵丽", "text": "我觉得应该按入住时间先后"},
+    {"id": 14, "user": "Anna", "text": "a lottery would be fairer imo"},
+    {"id": 15, "user": "王建华", "text": "这个下个月业主大会再定吧，到时候投票"},
+    {"id": 16, "user": "성민", "text": "네 다음 달 业主大会 때 정해요", "reply_to": 15},
+    {"id": 17, "user": "赵丽", "text": "还有，楼道里那个净水器的滤芯该换了，费用大家分？每户50块"},
+    {"id": 18, "user": "지수", "text": "저는 찬성이요"},
+    {"id": 19, "user": "Anna", "text": "hmm I never use it tho, I don't think I should pay"},
+    {"id": 20, "user": "성민", "text": "저도 거의 안 써서... 쓰는 집만 내는 게 맞지 않을까요"},
+    {"id": 21, "user": "赵丽", "text": "那用的人也不多啊，50块都凑不齐 😂"},
+    {"id": 22, "user": "赵丽", "text": "지수씨，你们家门口那个快递是你的吗？已经放了三天了", "mentions": ["지수"]},
+    {"id": 23, "user": "Anna", "text": "btw anyone know a good dumpling place nearby? 🥟"},
+    {"id": 24, "user": "赵丽", "text": "楼下那家东北饺子馆不错！改天一起去"},
+    {"id": 25, "user": "성민", "text": "오 거기 맛있어요 ㅋㅋ"},
+    {"id": 26, "user": "지수", "text": "가가 🥟"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 4, 5], "description": "난방 문제로 관리사무소에 보내는 공동 서한"},
+    {"gid": "I2", "anchor_ids": [6, 7, 8], "description": "엘리베이터 수리 시작 시기에 대한 왕젠화의 답"},
+    {"gid": "I3", "anchor_ids": [9, 10, 11], "description": "관리실 공지문 영어 번역"},
+    {"gid": "I4", "anchor_ids": [12, 13, 14, 15, 16], "description": "지하 주차 자리 배정 방식"},
+    {"gid": "I5", "anchor_ids": [17, 18, 19, 20, 21], "description": "복도 정수기 필터 교체 비용 분담"},
+    {"gid": "I6", "anchor_ids": [22], "description": "지수에게 한 문 앞 택배 질문"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "大概下周吧，具体时间还没定", "note": "흐리는 표현"},
+    {"message_id": 24, "expression": "改天一起去", "note": "사교적 제안. 항목 아님"}
+  ]
+}

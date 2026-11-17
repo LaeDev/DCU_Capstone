@@ -1,0 +1,41 @@
+{
+  "scenario_id": "S034",
+  "creator": "한형빈",
+  "topic": "자연어처리 연구실 대학원생들이 실험 결과로 학회 논문 투고를 준비하는 방",
+  "participants": {"승현": "ko", "다인": "ko", "罗佳": "zh", "Ben": "en"},
+  "messages": [
+    {"id": 1, "user": "승현", "text": "이번 실험 결과로 논문 하나 쓰자. 투고는 KCC로 할지 해외 워크숍으로 할지 고민인데"},
+    {"id": 2, "user": "Ben", "text": "the ACL workshop deadline is 3 weeks later than KCC, more time", "reply_to": 1},
+    {"id": 3, "user": "다인", "text": "근데 KCC가 붙을 확률은 높잖아요"},
+    {"id": 4, "user": "罗佳", "text": "我觉得可以试试国外的 workshop"},
+    {"id": 5, "user": "승현", "text": "음.. 교수님 출장 다녀오시면 그때 같이 정하자. 다음 주 수요일 복귀하셔"},
+    {"id": 6, "user": "Ben", "text": "ok 👍"},
+    {"id": 7, "user": "승현", "text": "다인아 실험 결과 표 좀 정리해줄 수 있어? ablation 포함해서", "mentions": ["다인"]},
+    {"id": 8, "user": "다인", "text": "넵 제가 금요일까지 할게요", "reply_to": 7},
+    {"id": 9, "user": "Ben", "text": "what about author order?"},
+    {"id": 10, "user": "승현", "text": "그건 실험 다 끝나고 정하는 게 좋을 듯", "reply_to": 9},
+    {"id": 11, "user": "Ben", "text": "fair, let's circle back on that after the experiments are done"},
+    {"id": 12, "user": "罗佳", "text": "승현 哥，baseline 的代码会公开吗？我们的代码要不要也公开？", "mentions": ["승현"]},
+    {"id": 13, "user": "Ben", "text": "罗佳, there's a related paper that's only in Chinese, could you summarize it in English for us? just the method part", "mentions": ["罗佳"]},
+    {"id": 14, "user": "罗佳", "text": "我看看吧，不一定有时间，这周 TA 的活很多", "reply_to": 13},
+    {"id": 15, "user": "다인", "text": "그리고 랩미팅 화요일에서 목요일로 옮기는 거 어때요? 화요일에 수업이 생겨서"},
+    {"id": 16, "user": "Ben", "text": "oh I have a seminar Thursday mornings tho", "reply_to": 15},
+    {"id": 17, "user": "Ben", "text": "anyone got the GPU usage logs from last week?"},
+    {"id": 18, "user": "다인", "text": "서버 /logs 폴더에 있어요", "reply_to": 17},
+    {"id": 19, "user": "Ben", "text": "thx!"},
+    {"id": 20, "user": "罗佳", "text": "下次一起去吃韩国烤肉吧，我请客😆"},
+    {"id": 21, "user": "다인", "text": "오 좋아요 ㅋㅋ"},
+    {"id": 22, "user": "승현", "text": "논문 끝나면 회식 한번 하자"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "논문 투고 학회"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "실험 결과 표 정리"},
+    {"gid": "I3", "anchor_ids": [9, 10, 11], "description": "저자 순서"},
+    {"gid": "I4", "anchor_ids": [12], "description": "승현에게 한 베이스라인·자체 코드 공개 질문"},
+    {"gid": "I5", "anchor_ids": [13, 14], "description": "뤄자에게 한 중국어 관련 논문 영어 요약 요청"},
+    {"gid": "I6", "anchor_ids": [15, 16], "description": "랩미팅 요일 변경"}
+  ],
+  "hedges": [
+    {"message_id": 14, "expression": "我看看吧，不一定有时间", "note": "조교 업무를 이유로 든 유보"}
+  ]
+}

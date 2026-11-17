@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S052",
+  "creator": "김기범",
+  "topic": "다국적 SaaS 회사가 고객 데이터 마이그레이션 프로젝트를 킥오프하는 방",
+  "participants": {"준호": "ko", "소희": "ko", "Ben": "en", "莉子": "ja", "何静": "zh"},
+  "messages": [
+    {"id": 1, "user": "준호", "text": "마이그레이션 킥오프 방입니다~ 컷오버는 12월 7일 일요일 새벽으로 생각 중이에요"},
+    {"id": 2, "user": "何静", "text": "👍"},
+    {"id": 3, "user": "莉子", "text": "준호さん、データマッピングの資料ってどこにありますか？", "mentions": ["준호"]},
+    {"id": 4, "user": "준호", "text": "아 그거 아직 드라이브에 안 올렸네요, 지금 공유 드릴게요!", "reply_to": 3},
+    {"id": 5, "user": "莉子", "text": "ありがとうございます！"},
+    {"id": 6, "user": "준호", "text": "Ben, rollback plan 문서 작성 부탁드려도 될까요?", "mentions": ["Ben"]},
+    {"id": 7, "user": "Ben", "text": "I'll try, can't promise anything this week tho 😅", "reply_to": 6},
+    {"id": 8, "user": "何静", "text": "소희，中国客户的数据必须留在国内服务器，这个合规那边确认了吗？", "mentions": ["소희"]},
+    {"id": 9, "user": "소희", "text": "고객사 공지 메일은 누가 써요?"},
+    {"id": 10, "user": "莉子", "text": "お客様向けのメール、文面は週末に改めて考えましょうか。まだ日程も固まってないので", "reply_to": 9},
+    {"id": 11, "user": "소희", "text": "네 좋아요"},
+    {"id": 12, "user": "Ben", "text": "works for me"},
+    {"id": 13, "user": "소희", "text": "테스트 환경은 기존 staging 재활용할지 새로 팔지도 정해야 해요"},
+    {"id": 14, "user": "준호", "text": "그건 인프라팀 답 오면 나중에 다시 얘기해요", "reply_to": 13},
+    {"id": 15, "user": "Ben", "text": "dry run — 2 or 3 times before cutover?"},
+    {"id": 16, "user": "莉子", "text": "3回は欲しいです", "reply_to": 15},
+    {"id": 17, "user": "何静", "text": "两次就够了吧，时间不够", "reply_to": 15},
+    {"id": 18, "user": "Ben", "text": "I'm on the fence tbh"},
+    {"id": 19, "user": "소희", "text": "저도 잘 모르겠어요 ㅎㅎ"},
+    {"id": 20, "user": "준호", "text": "흠.."},
+    {"id": 21, "user": "Ben", "text": "anyway, gotta jump on another call"},
+    {"id": 22, "user": "何静", "text": "拜拜"},
+    {"id": 23, "user": "莉子", "text": "お疲れ様です！"},
+    {"id": 24, "user": "소희", "text": "다들 수고하셨어요~ 다음에 커피 한잔해요 ☕"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2], "description": "마이그레이션 컷오버 일시"},
+    {"gid": "I2", "anchor_ids": [3, 4], "description": "데이터 매핑 자료 위치에 대한 莉子의 질문"},
+    {"gid": "I3", "anchor_ids": [6, 7], "description": "롤백 계획 문서 작성에 대한 Ben의 답"},
+    {"gid": "I4", "anchor_ids": [8], "description": "중국 고객 데이터 국내 보관 규정 확인에 대한 何静의 질문"},
+    {"gid": "I5", "anchor_ids": [9, 10, 11, 12], "description": "고객사 공지 메일 문안"},
+    {"gid": "I6", "anchor_ids": [13, 14], "description": "테스트 환경(기존 staging 재활용/신규 구축)"},
+    {"gid": "I7", "anchor_ids": [15, 16, 17, 18], "description": "컷오버 전 리허설(dry run) 횟수"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "I'll try, can't promise anything", "note": "해 보겠다지만 약속은 못 한다는 답"},
+    {"message_id": 18, "expression": "I'm on the fence", "note": "어느 쪽도 고르지 않음"},
+    {"message_id": 19, "expression": "잘 모르겠어요", "note": "의견을 내지 않음"},
+    {"message_id": 24, "expression": "다음에 커피 한잔해요", "note": "사교적 빈말. 항목 아님"}
+  ]
+}

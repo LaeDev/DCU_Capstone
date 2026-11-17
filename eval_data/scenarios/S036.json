@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S036",
+  "creator": "한형빈",
+  "topic": "국제학부 학생회가 학과 MT 장소·날짜·준비를 정하는 방",
+  "participants": {"하늘": "ko", "성민": "ko", "千尋": "ja", "郭婷": "zh", "Leo": "en"},
+  "messages": [
+    {"id": 1, "user": "하늘", "text": "국제학부 MT 장소 투표 오늘 6시 마감! 가평 vs 대부도 🗳️"},
+    {"id": 2, "user": "Leo", "text": "Gapyeong for me, heard there's rafting", "reply_to": 1},
+    {"id": 3, "user": "郭婷", "text": "我投加平"},
+    {"id": 4, "user": "千尋", "text": "大阜島がいいな〜海見たい🌊"},
+    {"id": 5, "user": "성민", "text": "가평 한 표"},
+    {"id": 6, "user": "하늘", "text": "투표 마감! 가평 4 : 대부도 1 → 가평으로 결정 🎉", "reply_to": 1},
+    {"id": 7, "user": "千尋", "text": "カピョンでOK〜楽しみ！"},
+    {"id": 8, "user": "성민", "text": "날짜는 5/17-18 아니면 5/24-25?"},
+    {"id": 9, "user": "Leo", "text": "17-18 please, the 24th is my friend's wedding", "reply_to": 8},
+    {"id": 10, "user": "郭婷", "text": "24-25比较好，17号我有考试", "reply_to": 8},
+    {"id": 11, "user": "千尋", "text": "どっちでも大丈夫です"},
+    {"id": 12, "user": "하늘", "text": "흠 1:1이네.. 다른 사람들 의견 더 받아봐야겠다"},
+    {"id": 13, "user": "하늘", "text": "버스 대절은 누가 알아볼래? 40인승 필요"},
+    {"id": 14, "user": "Leo", "text": "I can look into buses, but no promises, my schedule's packed this week", "reply_to": 13},
+    {"id": 15, "user": "千尋", "text": "あの、ハラールとかベジタリアンの人の食事ってどうなりますか？留学生にいるかも"},
+    {"id": 16, "user": "郭婷", "text": "买东西谁去？"},
+    {"id": 17, "user": "성민", "text": "장보기 인원은 날짜 정해지고 나서 해도 될 듯", "reply_to": 16},
+    {"id": 18, "user": "郭婷", "text": "对，这个出发前一周再定吧"},
+    {"id": 19, "user": "하늘", "text": "ㅇㅋ 장보기는 출발 일주일 전에"},
+    {"id": 20, "user": "Leo", "text": "what about games? like the rec program"},
+    {"id": 21, "user": "성민", "text": "레크 프로그램은 다음 회의 때 정하자, 아이디어 각자 생각해 오기", "reply_to": 20},
+    {"id": 22, "user": "하늘", "text": "넵 다음 회의에서!"},
+    {"id": 23, "user": "Leo", "text": "lol ok"},
+    {"id": 24, "user": "郭婷", "text": "Leo 你的韩语进步好快 😂"},
+    {"id": 25, "user": "Leo", "text": "감사합니다 ㅋㅋ"},
+    {"id": 26, "user": "千尋", "text": "MT楽しみすぎる〜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 6], "description": "MT 장소"},
+    {"gid": "I2", "anchor_ids": [8, 9, 10, 12], "description": "MT 날짜"},
+    {"gid": "I3", "anchor_ids": [13, 14], "description": "40인승 버스 대절 알아보기"},
+    {"gid": "I4", "anchor_ids": [15], "description": "할랄·채식 식단 준비"},
+    {"gid": "I5", "anchor_ids": [16, 17, 18, 19], "description": "장보기 담당"},
+    {"gid": "I6", "anchor_ids": [20, 21, 22], "description": "레크리에이션 프로그램"}
+  ],
+  "hedges": [
+    {"message_id": 14, "expression": "I can look into buses, but no promises", "note": "알아볼 수는 있다면서 약속은 못 한다고 함"}
+  ]
+}

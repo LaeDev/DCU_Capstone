@@ -7,7 +7,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 MEMBERS = ["한형빈", "김기범", "정서현"]
 TYPES = ["question", "task", "decision"]
 STATUSES = ["확정", "보류", "미결", "확인 필요"]
-LANGS = ["ko", "ja", "en"]
+LANGS = ["ko", "ja", "en", "zh"]
 NO_TARGET = "(없음)"
 
 

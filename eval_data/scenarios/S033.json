@@ -1,0 +1,43 @@
+{
+  "scenario_id": "S033",
+  "creator": "한형빈",
+  "topic": "유학생 한국어 수업 기말 말하기 시험을 한국인 튜터와 함께 연습하는 방",
+  "participants": {"소연": "ko", "재원": "ko", "陈美玲": "zh", "拓海": "ja", "Sophie": "en"},
+  "messages": [
+    {"id": 1, "user": "소연", "text": "기말 말하기 시험 2주 남았어요~ 연습 월요일이랑 수요일 중에 언제가 좋아요?"},
+    {"id": 2, "user": "拓海", "text": "月曜日はバイトがあるので水曜日がいいです", "reply_to": 1},
+    {"id": 3, "user": "Sophie", "text": "Wednesday works for me!"},
+    {"id": 4, "user": "陈美玲", "text": "周三可以 👌"},
+    {"id": 5, "user": "소연", "text": "그럼 수요일 오후 4시 언어교육원 205호로 해요 ✨"},
+    {"id": 6, "user": "소연", "text": "拓海 씨 발표 주제 정했어요? 3분 스피치요", "mentions": ["拓海"]},
+    {"id": 7, "user": "Sophie", "text": "소연 쌤, could you share the grading rubric? I want to know how they score pronunciation", "mentions": ["소연"]},
+    {"id": 8, "user": "소연", "text": "Sure! 오늘 밤에 루브릭 파일 올릴게요", "reply_to": 7},
+    {"id": 9, "user": "Sophie", "text": "thank you!! 감사합니다 🙇‍♀️"},
+    {"id": 10, "user": "Sophie", "text": "재원 씨, could you record the model answers? I learn better by listening", "mentions": ["재원"]},
+    {"id": 11, "user": "재원", "text": "음 일단 해볼게요.. 이번 주 좀 바빠서 장담은 못 하고요", "reply_to": 10},
+    {"id": 12, "user": "재원", "text": "근데 시험 장소 어디인지 아는 사람? 본관이에요 언어교육원이에요?"},
+    {"id": 13, "user": "拓海", "text": "あ、テーマは「韓国のカフェ文化」にします！☕", "reply_to": 6},
+    {"id": 14, "user": "소연", "text": "오 좋네요 ㅎㅎ", "reply_to": 13},
+    {"id": 15, "user": "陈美玲", "text": "要不要请别的老师来当模拟考试的评委？更像真的考试"},
+    {"id": 16, "user": "소연", "text": "좋은 생각인데 선생님들 일정 확인해야 해서 그건 다음 주에 다시 정해요", "reply_to": 15},
+    {"id": 17, "user": "陈美玲", "text": "好的，下周再说 👌"},
+    {"id": 18, "user": "拓海", "text": "了解です"},
+    {"id": 19, "user": "Sophie", "text": "카페 문화 sounds fun lol"},
+    {"id": 20, "user": "陈美玲", "text": "拓海 你的韩语发音比我好多了😂"},
+    {"id": 21, "user": "拓海", "text": "いやいや、美玲さんのほうが上手だよ"},
+    {"id": 22, "user": "소연", "text": "다들 시험 끝나면 같이 떡볶이 먹으러 가요 🌶️"},
+    {"id": 23, "user": "Sophie", "text": "yesss 떡볶이!!"},
+    {"id": 24, "user": "재원", "text": "콜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "말하기 연습 요일과 장소"},
+    {"gid": "I2", "anchor_ids": [6, 13, 14], "description": "다쿠미에게 한 스피치 주제 질문"},
+    {"gid": "I3", "anchor_ids": [7, 8], "description": "소피가 요청한 채점 루브릭 공유"},
+    {"gid": "I4", "anchor_ids": [10, 11], "description": "재원에게 한 모범 답안 녹음 요청"},
+    {"gid": "I5", "anchor_ids": [12], "description": "시험 장소"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17], "description": "모의시험에 다른 선생님 심사위원 초청"}
+  ],
+  "hedges": [
+    {"message_id": 11, "expression": "일단 해볼게요.. 장담은 못 하고요", "note": "해보겠다고 하면서 장담은 못 한다고 해 실제 수행 여부가 불분명"}
+  ]
+}

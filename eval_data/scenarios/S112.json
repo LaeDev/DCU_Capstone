@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S112",
+  "creator": "정서현",
+  "topic": "4개국 학생이 한 팀으로 나간 48시간 온라인 해커톤 마무리 방",
+  "participants": {"동현": "ko", "소희": "ko", "Kevin": "en", "拓海": "ja", "黄丽": "zh"},
+  "messages": [
+    {"id": 1, "user": "Kevin", "text": "ok team, submission deadline is Sunday 9am KST. where are we?"},
+    {"id": 2, "user": "동현", "text": "백엔드 API 80% 됬어요. 로그인만 남음"},
+    {"id": 3, "user": "拓海", "text": "フロントはあと地図の画面だけです"},
+    {"id": 4, "user": "Kevin", "text": "黄丽, when will the cleaned dataset be ready?", "mentions": ["黄丽"]},
+    {"id": 5, "user": "黄丽", "text": "大概明天中午吧，数据有点乱😵", "reply_to": 4},
+    {"id": 6, "user": "소희", "text": "데모 영상은 누가 찍어요? 3분 제한이래요"},
+    {"id": 7, "user": "Kevin", "text": "I'll record the demo video, I already have OBS set up", "reply_to": 6},
+    {"id": 8, "user": "소희", "text": "굿굿 👍"},
+    {"id": 9, "user": "拓海", "text": "地図はGoogle Mapsにする？それともMapbox？"},
+    {"id": 10, "user": "동현", "text": "Google Maps가 문서 많아서 편할 듯"},
+    {"id": 11, "user": "Kevin", "text": "Google Maps works"},
+    {"id": 12, "user": "拓海", "text": "じゃあGoogle Mapsで！"},
+    {"id": 13, "user": "소희", "text": "발표 슬라이드 영어로 써야 하는데 Kevin이 마지막에 검수해 줄 수 있어요?", "mentions": ["Kevin"]},
+    {"id": 14, "user": "Kevin", "text": "sure, just send it to me by Saturday night", "reply_to": 13},
+    {"id": 15, "user": "拓海", "text": "あ、やっぱりGoogle MapsのAPIキー、クレカ登録が必要でした…Mapboxに変えてもいい？", "reply_to": 12},
+    {"id": 16, "user": "黄丽", "text": "我们的项目名字还没定呢！\"EcoRoute\" 怎么样？"},
+    {"id": 17, "user": "동현", "text": "오 괜찮다"},
+    {"id": 18, "user": "소희", "text": "拓海さん、ピッチの日本語版も作れますか？日本人の審査員もいるらしいです", "mentions": ["拓海"]},
+    {"id": 19, "user": "拓海", "text": "時間があれば…前向きに考えます", "reply_to": 18},
+    {"id": 20, "user": "Kevin", "text": "also the GitHub repo — public or private? rules say judges need access"},
+    {"id": 21, "user": "동현", "text": "제출 직전에 public으로 바꾸면 될 듯한데, 그건 내일 아침에 다시 정해요", "reply_to": 20},
+    {"id": 22, "user": "黄丽", "text": "OK 明天早上再说"},
+    {"id": 23, "user": "소희", "text": "다들 밥은 먹고 해요 ㅠㅠ"},
+    {"id": 24, "user": "拓海", "text": "終わったらオンラインで打ち上げしよう🎉"},
+    {"id": 25, "user": "Kevin", "text": "🙌"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [4, 5], "description": "정리된 데이터셋 완료 시점"},
+    {"gid": "I2", "anchor_ids": [6, 7, 8], "description": "데모 영상 촬영"},
+    {"gid": "I3", "anchor_ids": [9, 10, 11, 12, 15], "description": "지도 라이브러리(Google Maps/Mapbox)"},
+    {"gid": "I4", "anchor_ids": [13, 14], "description": "Kevin에게 부탁한 영어 슬라이드 검수"},
+    {"gid": "I5", "anchor_ids": [16, 17], "description": "프로젝트 이름"},
+    {"gid": "I6", "anchor_ids": [18, 19], "description": "拓海에게 부탁한 일본어 피치 자료"},
+    {"gid": "I7", "anchor_ids": [20, 21, 22], "description": "GitHub 저장소 공개 여부"}
+  ],
+  "hedges": [
+    {"message_id": 5, "expression": "大概明天中午吧", "note": "추측으로 답한 완료 시점"},
+    {"message_id": 19, "expression": "時間があれば…前向きに考えます", "note": "조건을 붙인 완곡 표현"}
+  ]
+}

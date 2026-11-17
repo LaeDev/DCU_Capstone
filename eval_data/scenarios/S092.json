@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S092",
+  "creator": "정서현",
+  "topic": "한·일·미·중 학생들이 대학 국제 축제 음식 부스를 준비하는 방",
+  "participants": {"하은": "ko", "민호": "ko", "結衣": "ja", "Jake": "en", "郑雪": "zh", "杨帆": "zh"},
+  "messages": [
+    {"id": 1, "user": "하은", "text": "국제 축제 음식 부스 메뉴 두 개만 가능하대요. 후보: 떡볶이, 타코야키, 煎饼果子"},
+    {"id": 2, "user": "민호", "text": "떡볶이는 무조건 ㅋㅋ", "reply_to": 1},
+    {"id": 3, "user": "結衣", "text": "たこ焼きやりたい！"},
+    {"id": 4, "user": "郑雪", "text": "煎饼果子吧，成本低又好做"},
+    {"id": 5, "user": "Jake", "text": "honestly takoyaki or jianbing, tteokbokki is everywhere lol"},
+    {"id": 6, "user": "杨帆", "text": "我也投煎饼果子"},
+    {"id": 7, "user": "민호", "text": "아 떡볶이 진짜 안 돼요? 😂"},
+    {"id": 8, "user": "하은", "text": "일단 표가 다 갈려서… 좀 더 얘기해 봐요"},
+    {"id": 9, "user": "하은", "text": "@Jake 온라인 위생교육 들었어요? 안 들으면 부스 못 들어간대요", "mentions": ["Jake"]},
+    {"id": 10, "user": "Jake", "text": "not yet! I'll do it tonight, promise 🙏", "reply_to": 9},
+    {"id": 11, "user": "하은", "text": "넵 수료증 캡처해서 보내주세요"},
+    {"id": 12, "user": "민호", "text": "재료는 누가 사러 가요? 杨帆 차 있지 않아요?", "mentions": ["杨帆"]},
+    {"id": 13, "user": "杨帆", "text": "看情况吧，周末可能要回老家一趟", "reply_to": 12},
+    {"id": 14, "user": "結衣", "text": "飾り付けはどうする？国旗とか？"},
+    {"id": 15, "user": "郑雪", "text": "可以做一个小地图墙", "reply_to": 14},
+    {"id": 16, "user": "結衣", "text": "いいね！でも週末に改めて相談しましょう、今日はみんな忙しそう"},
+    {"id": 17, "user": "Jake", "text": "weekend works"},
+    {"id": 18, "user": "민호", "text": "가스버너 2개 필요한데 빌릴 데 아는 사람?"},
+    {"id": 19, "user": "郑雪", "text": "結衣，章鱼烧的机器你们社团有吗？", "mentions": ["結衣"]},
+    {"id": 20, "user": "結衣", "text": "たぶんあると思う、サークルの先輩に聞いてみるね", "reply_to": 19},
+    {"id": 21, "user": "Jake", "text": "what about pricing? 3000 won each?"},
+    {"id": 22, "user": "하은", "text": "가격은 메뉴 정해지고 나서 다시 얘기해요", "reply_to": 21},
+    {"id": 23, "user": "郑雪", "text": "好的 先定菜单"},
+    {"id": 24, "user": "Jake", "text": "did the hygiene training, cert sent to 하은 ✅"},
+    {"id": 25, "user": "하은", "text": "확인했어요 감사!", "reply_to": 24},
+    {"id": 26, "user": "杨帆", "text": "축제 끝나면 우리 같이 한잔해요"},
+    {"id": 27, "user": "민호", "text": "ㅋㅋㅋ 杨帆 한국어 늘었네"},
+    {"id": 28, "user": "結衣", "text": "打ち上げしよ〜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6, 8], "description": "부스 메뉴 두 가지 선정"},
+    {"gid": "I2", "anchor_ids": [9, 10, 24, 25], "description": "제이크의 온라인 위생교육 이수"},
+    {"gid": "I3", "anchor_ids": [12, 13], "description": "양판 차로 재료 사러 가기"},
+    {"gid": "I4", "anchor_ids": [14, 15, 16, 17], "description": "부스 장식"},
+    {"gid": "I5", "anchor_ids": [18], "description": "가스버너 2개 빌릴 곳"},
+    {"gid": "I6", "anchor_ids": [19, 20], "description": "정쉐가 유이에게 물은 동아리 타코야키 기계"},
+    {"gid": "I7", "anchor_ids": [21, 22, 23], "description": "메뉴 가격"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "看情况吧", "note": "고향에 갈 수도 있다며 답을 미룸"},
+    {"message_id": 20, "expression": "たぶんあると思う", "note": "흐리는 표현"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scenario_id": "S035",
+  "creator": "한형빈",
+  "topic": "일본 대학에 온 영어권 교환학생과 일본인 튜터가 학기 초 행정과 환영회를 챙기는 방",
+  "participants": {"優花": "ja", "颯太": "ja", "Emily": "en", "Tom": "en"},
+  "messages": [
+    {"id": 1, "user": "優花", "text": "留学生のみなさん、ようこそ！履修登録で困ったら何でも聞いてね😊"},
+    {"id": 2, "user": "Emily", "text": "thank you Yuka! when do the Japanese placement test results come out?", "mentions": ["優花"]},
+    {"id": 3, "user": "優花", "text": "たぶん来週の月曜かな…事務の人もはっきり言ってなかった", "reply_to": 2},
+    {"id": 4, "user": "Tom", "text": "Sota, are you taking Prof. Yamada's media seminar? we could sign up together", "mentions": ["颯太"]},
+    {"id": 5, "user": "颯太", "text": "うーん、検討します。時間割がまだ決まってなくて", "reply_to": 4},
+    {"id": 6, "user": "Tom", "text": "no worries"},
+    {"id": 7, "user": "Emily", "text": "also we need to submit photos for the student ID, can we just give them to someone?"},
+    {"id": 8, "user": "優花", "text": "私がまとめて事務に持っていきます！明日までに写真ちょうだい", "reply_to": 7},
+    {"id": 9, "user": "Emily", "text": "amazing, I'll bring mine tomorrow 🙏", "reply_to": 8},
+    {"id": 10, "user": "Tom", "text": "same, tysm"},
+    {"id": 11, "user": "颯太", "text": "歓迎会いつにする？来週の金曜とか"},
+    {"id": 12, "user": "優花", "text": "金曜はゼミがあるかも…", "reply_to": 11},
+    {"id": 13, "user": "Emily", "text": "I'm free any day except Thursday"},
+    {"id": 14, "user": "颯太", "text": "じゃあ日程は週末に改めて決めよう、みんなの予定がわかってから"},
+    {"id": 15, "user": "優花", "text": "うん、週末に決めよ〜"},
+    {"id": 16, "user": "Tom", "text": "should we buy bikes together? the shop near the station gives a discount for 3+ ppl"},
+    {"id": 17, "user": "Emily", "text": "oh nice", "reply_to": 16},
+    {"id": 18, "user": "Tom", "text": "Sota what clubs would you recommend? I wanna try something traditional lol", "mentions": ["颯太"]},
+    {"id": 19, "user": "優花", "text": "学食のカレーおすすめだよ〜 Emily絶対食べてね"},
+    {"id": 20, "user": "Emily", "text": "noted 🍛"},
+    {"id": 21, "user": "颯太", "text": "Tomさん、今度飲みに行きましょう！"},
+    {"id": 22, "user": "Tom", "text": "let's go 🍶"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [2, 3], "description": "일본어 레벨테스트 결과 발표일"},
+    {"gid": "I2", "anchor_ids": [4, 5], "description": "소타에게 한 미디어 세미나 공동 수강 제안"},
+    {"gid": "I3", "anchor_ids": [7, 8, 9, 10], "description": "학생증 사진 일괄 제출"},
+    {"gid": "I4", "anchor_ids": [11, 12, 13, 14, 15], "description": "환영회 날짜"},
+    {"gid": "I5", "anchor_ids": [16, 17], "description": "자전거 공동 구매"},
+    {"gid": "I6", "anchor_ids": [18], "description": "소타에게 한 동아리 추천 질문"}
+  ],
+  "hedges": [
+    {"message_id": 3, "expression": "たぶん…かな、はっきり言ってなかった", "note": "추측일 뿐이라고 스스로 밝힘"},
+    {"message_id": 5, "expression": "検討します", "note": "직역하면 검토 중이지만 실제로는 완곡한 거절일 수 있음"},
+    {"message_id": 12, "expression": "ゼミがあるかも", "note": "금요일 가능 여부를 흐림"}
+  ]
+}

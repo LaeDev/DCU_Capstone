@@ -1,0 +1,43 @@
+{
+  "scenario_id": "S117",
+  "creator": "정서현",
+  "topic": "다국적 마인크래프트 서버 커뮤니티 관리자 방",
+  "participants": {"성민": "ko", "유나": "ko", "Marcus": "en", "Chloe": "en", "蓮": "ja"},
+  "messages": [
+    {"id": 1, "user": "성민", "text": "서버 비용이 다음 달부터 월 3만 원 올라요 ㅠ 후원 받을까요, 아니면 서버 사양 낮출까요?"},
+    {"id": 2, "user": "Marcus", "text": "lower specs = lag. I'd rahter do donations"},
+    {"id": 3, "user": "蓮", "text": "寄付はちょっと…ルールとか面倒になりそう"},
+    {"id": 4, "user": "유나", "text": "저는 둘 다 별로… 다른 방법 없나"},
+    {"id": 5, "user": "Chloe", "text": "we also need to fix the spawn area, griefers wrecked it again 😤"},
+    {"id": 6, "user": "蓮", "text": "スポーンの修復、僕がやります！今夜やっておきます", "reply_to": 5},
+    {"id": 7, "user": "Chloe", "text": "legend 🙏"},
+    {"id": 8, "user": "성민", "text": "그리고 새 시즌 맵 리셋은 언제 할까요?"},
+    {"id": 9, "user": "Marcus", "text": "after the holidays? like Jan 5"},
+    {"id": 10, "user": "유나", "text": "1월 5일 좋아요"},
+    {"id": 11, "user": "성민", "text": "아 근데 1월 첫 주에 제가 여행이라 리셋 작업을 못 해요 ㅠ", "reply_to": 9},
+    {"id": 12, "user": "Marcus", "text": "hmm ok"},
+    {"id": 13, "user": "유나", "text": "蓮 님, 디스코드 봇 명령어 일본어 번역 좀 해 주실 수 있어요?", "mentions": ["蓮"]},
+    {"id": 14, "user": "蓮", "text": "いいですけど…まあ、考えときます", "reply_to": 13},
+    {"id": 15, "user": "Chloe", "text": "who's running the build contest this month? Marcus did it last time"},
+    {"id": 16, "user": "Marcus", "text": "I'm out this month, sorry. Chloe?"},
+    {"id": 17, "user": "Chloe", "text": "lol nice try. I'm swamped too"},
+    {"id": 18, "user": "성민", "text": "신고된 유저 xKillerx 영구밴 할까요? 증거 스샷은 있어요"},
+    {"id": 19, "user": "유나", "text": "이건 일요일 운영진 회의 때 다 같이 보고 정해요", "reply_to": 18},
+    {"id": 20, "user": "Marcus", "text": "sounds good, sunday then"},
+    {"id": 21, "user": "Chloe", "text": "btw 성민 do we have a backup of the world file?", "mentions": ["성민"]},
+    {"id": 22, "user": "蓮", "text": "お疲れさまです〜"},
+    {"id": 23, "user": "유나", "text": "다들 굿밤 🌙"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4], "description": "서버 비용 인상 대응(후원/사양 하향)"},
+    {"gid": "I2", "anchor_ids": [5, 6, 7], "description": "스폰 지역 복구"},
+    {"gid": "I3", "anchor_ids": [8, 9, 10, 11, 12], "description": "새 시즌 맵 리셋 날짜"},
+    {"gid": "I4", "anchor_ids": [13, 14], "description": "蓮에게 부탁한 봇 명령어 일본어 번역"},
+    {"gid": "I5", "anchor_ids": [15, 16, 17], "description": "이번 달 건축 대회 진행 담당"},
+    {"gid": "I6", "anchor_ids": [18, 19, 20], "description": "신고 유저 영구 차단"},
+    {"gid": "I7", "anchor_ids": [21], "description": "성민에게 한 월드 파일 백업 질문"}
+  ],
+  "hedges": [
+    {"message_id": 14, "expression": "まあ、考えときます", "note": "'いいですけど'로 시작하지만 확답이 아니고 미루는 표현"}
+  ]
+}

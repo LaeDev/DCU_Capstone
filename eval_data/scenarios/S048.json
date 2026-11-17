@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S048",
+  "creator": "김기범",
+  "topic": "리모트 개발팀이 DB 장애 회고와 온콜 운영 방식을 논의하는 방",
+  "participants": {"승민": "ko", "유나": "ko", "Kevin": "en", "Olivia": "en"},
+  "messages": [
+    {"id": 1, "user": "승민", "text": "어제 새벽 DB 장애 다들 고생 많았어요 😵"},
+    {"id": 2, "user": "Kevin", "text": "that was brutal. 3am pages are the worst"},
+    {"id": 3, "user": "Olivia", "text": "tbh we got lucky it was only 40 min"},
+    {"id": 4, "user": "승민", "text": "회고 문서 누가 정리해 줄 수 있을까요?"},
+    {"id": 5, "user": "유나", "text": "제가 쓸게요! 타임라인은 제가 제일 잘 알아서", "reply_to": 4},
+    {"id": 6, "user": "승민", "text": "땡큐 유나님"},
+    {"id": 7, "user": "승민", "text": "그리고 온콜 로테이션 1주 단위로 바꾸는 거 어때요? 지금 2주는 너무 빡셈"},
+    {"id": 8, "user": "Kevin", "text": "+1 for weekly", "reply_to": 7},
+    {"id": 9, "user": "Olivia", "text": "weekly works. 2 weeks straight killed me last time", "reply_to": 7},
+    {"id": 10, "user": "승민", "text": "그럼 다음 달부터 1주 로테이션으로 갑니다"},
+    {"id": 11, "user": "유나", "text": "Kevin, runbook 링크 어디 있어요? 위키에서 못 찾겠어요", "mentions": ["Kevin"]},
+    {"id": 12, "user": "승민", "text": "Kevin, DB 커넥션 알림 임계값 지금 몇으로 돼 있어요? 너무 늦게 울린 것 같아서", "mentions": ["Kevin"]},
+    {"id": 13, "user": "Kevin", "text": "hmm not sure off the top of my head, I'll take a look at some point", "reply_to": 12},
+    {"id": 14, "user": "Olivia", "text": "승민, can we get budget for 2 more PagerDuty seats? the contractors need them", "mentions": ["승민"]},
+    {"id": 15, "user": "승민", "text": "음 그건 좀 생각해 볼게요. 분기 예산이 빠듯해서", "reply_to": 14},
+    {"id": 16, "user": "Olivia", "text": "k"},
+    {"id": 17, "user": "유나", "text": "회고 미팅은 언제 해요?"},
+    {"id": 18, "user": "승민", "text": "이번 주는 다들 지쳤으니까 나중에 다시 잡아요", "reply_to": 17},
+    {"id": 19, "user": "Kevin", "text": "🙏 thank god"},
+    {"id": 20, "user": "Olivia", "text": "also should we finally move off Grafana to Datadog?"},
+    {"id": 21, "user": "Kevin", "text": "Datadog is $$$ though", "reply_to": 20},
+    {"id": 22, "user": "유나", "text": "저는 Datadog 찬성이요. 대시보드 관리가 너무 귀찮아요"},
+    {"id": 23, "user": "승민", "text": "흠 저는 아직 잘 모르겠어요"},
+    {"id": 24, "user": "Kevin", "text": "I'm logging off, need sleep lol"},
+    {"id": 25, "user": "유나", "text": "푹 쉬세요~"},
+    {"id": 26, "user": "Olivia", "text": "night all 🌙"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [4, 5], "description": "DB 장애 회고 문서 작성"},
+    {"gid": "I2", "anchor_ids": [7, 8, 9, 10], "description": "온콜 로테이션 주기"},
+    {"gid": "I3", "anchor_ids": [11], "description": "runbook 위치에 대한 유나의 질문"},
+    {"gid": "I4", "anchor_ids": [12, 13], "description": "DB 커넥션 알림 임계값에 대한 Kevin의 답"},
+    {"gid": "I5", "anchor_ids": [14, 15], "description": "PagerDuty 좌석 2개 예산 요청에 대한 승민의 답"},
+    {"gid": "I6", "anchor_ids": [17, 18], "description": "장애 회고 미팅 일정"},
+    {"gid": "I7", "anchor_ids": [20, 21, 22, 23], "description": "모니터링 도구 Grafana→Datadog 전환"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "I'll take a look at some point", "note": "기한 없는 '언젠가 볼게'. 질문에 대한 실제 답이 없음"},
+    {"message_id": 15, "expression": "좀 생각해 볼게요", "note": "예산이 빠듯하다는 말과 함께 나온 완곡한 답. 거절일 수도 있음"},
+    {"message_id": 23, "expression": "아직 잘 모르겠어요", "note": "결정권자가 입장을 밝히지 않음"}
+  ]
+}

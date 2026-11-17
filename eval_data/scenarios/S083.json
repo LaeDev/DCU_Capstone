@@ -1,0 +1,52 @@
+{
+  "scenario_id": "S083",
+  "creator": "정서현",
+  "topic": "일·미·중 게이머가 MMO 길드 레이드와 운영을 정하는 방",
+  "participants": {"Sora": "ja", "ゆうと": "ja", "Mike": "en", "Jess": "en", "张伟": "zh"},
+  "messages": [
+    {"id": 1, "user": "Mike", "text": "Raid night this week — Friday 9pm JST again?"},
+    {"id": 2, "user": "Sora", "text": "金曜21時でOK！", "reply_to": 1},
+    {"id": 3, "user": "张伟", "text": "可以，周五九点没问题"},
+    {"id": 4, "user": "Jess", "text": "Friday works 🙌"},
+    {"id": 5, "user": "ゆうと", "text": "了解です"},
+    {"id": 6, "user": "Sora", "text": "ゆうとさん、来月から僕の代わりにギルマスやってもらえませんか？仕事が忙しくなって…", "mentions": ["ゆうと"]},
+    {"id": 7, "user": "ゆうと", "text": "えっ、マジですか…前向きに考えます🙇", "reply_to": 6},
+    {"id": 8, "user": "Jess", "text": "Also, should we move from LINE voice to Discord? way better for raids"},
+    {"id": 9, "user": "Mike", "text": "hmm we'll see, half the guild isn't on Discord", "reply_to": 8},
+    {"id": 10, "user": "张伟", "text": "再说吧，我觉得LINE也还行"},
+    {"id": 11, "user": "Mike", "text": "@张伟 can you farm the tank gear from the dungeon before raid? we need your def up", "mentions": ["张伟"]},
+    {"id": 12, "user": "张伟", "text": "OK我周末刷，周五前应该能搞定", "reply_to": 11},
+    {"id": 13, "user": "Mike", "text": "legend 🙏"},
+    {"id": 14, "user": "Jess", "text": "Who's writing the recruitment post for new members? we're short 2 healers"},
+    {"id": 15, "user": "Sora", "text": "ヒーラー足りないのは痛いね…"},
+    {"id": 16, "user": "ゆうと", "text": "ギルド銀行のゴールド、誰が管理するかも決めないと"},
+    {"id": 17, "user": "Mike", "text": "yeah the bank is a mess lol"},
+    {"id": 18, "user": "Sora", "text": "それは週末に改めて話そう、ちゃんと帳簿見てから", "reply_to": 16},
+    {"id": 19, "user": "Jess", "text": "sounds good, weekend then"},
+    {"id": 20, "user": "Mike", "text": "wait bad news — patch maintenance moved to Friday night 😭"},
+    {"id": 21, "user": "Mike", "text": "can we do Saturday 9pm instead?"},
+    {"id": 22, "user": "Sora", "text": "土曜21時、大丈夫です", "reply_to": 21},
+    {"id": 23, "user": "张伟", "text": "周六也可以"},
+    {"id": 24, "user": "Jess", "text": "Sat it is!"},
+    {"id": 25, "user": "ゆうと", "text": "土曜了解👍"},
+    {"id": 26, "user": "Mike", "text": "ok raid moved to SATURDAY 9pm, final"},
+    {"id": 27, "user": "张伟", "text": "以后有机会线下聚一聚吧哈哈"},
+    {"id": 28, "user": "Sora", "text": "今度オフ会しようね〜"},
+    {"id": 29, "user": "Jess", "text": "lol yes someday"},
+    {"id": 30, "user": "ゆうと", "text": "タンクの装備、张伟さん大丈夫そう？", "mentions": ["张伟"]},
+    {"id": 31, "user": "张伟", "text": "没问题，周六前肯定好 💪", "reply_to": 30}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 20, 21, 22, 26], "description": "이번 주 레이드 요일과 시간"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "소라가 유토에게 한 길드마스터 인계 부탁"},
+    {"gid": "I3", "anchor_ids": [8, 9, 10], "description": "음성 채팅을 디스코드로 옮길지"},
+    {"gid": "I4", "anchor_ids": [11, 12, 30, 31], "description": "장웨이의 탱커 장비 파밍"},
+    {"gid": "I5", "anchor_ids": [14], "description": "신규 멤버 모집 글 작성"},
+    {"gid": "I6", "anchor_ids": [16, 18, 19], "description": "길드 은행 골드 관리 담당"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "前向きに考えます", "note": "흐리는 표현"},
+    {"message_id": 9, "expression": "we'll see", "note": "찬반을 정하지 않고 넘기는 표현"},
+    {"message_id": 10, "expression": "再说吧", "note": "'나중에 보자'로 사실상 소극적 반대에 가까움, 시점 없음"}
+  ]
+}

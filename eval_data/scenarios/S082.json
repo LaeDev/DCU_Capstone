@@ -1,0 +1,50 @@
+{
+  "scenario_id": "S082",
+  "creator": "정서현",
+  "topic": "한·중 학생 밴드가 학교 축제 무대 공연을 준비하는 방",
+  "participants": {"서준": "ko", "하린": "ko", "陈浩": "zh", "林小雨": "zh"},
+  "messages": [
+    {"id": 1, "user": "서준", "text": "축제 무대 마지막 곡 투표할게요! 1) Wonderwall 2) 小幸运 3) 밤양갱"},
+    {"id": 2, "user": "林小雨", "text": "我投2 小幸运！", "reply_to": 1},
+    {"id": 3, "user": "陈浩", "text": "1 Wonderwall 吧，吉他solo好玩", "reply_to": 1},
+    {"id": 4, "user": "하린", "text": "저도 Wonderwall ㅎㅎ"},
+    {"id": 5, "user": "서준", "text": "저도 1번이요"},
+    {"id": 6, "user": "林小雨", "text": "好吧 那就Wonderwall😂"},
+    {"id": 7, "user": "서준", "text": "투표 마감! 마지막 곡은 Wonderwall로 갑니다 🎸"},
+    {"id": 8, "user": "하린", "text": "@陈浩 이번 주 합주실 예약 좀 해줄 수 있어? 너 학생회 계정 있잖아", "mentions": ["陈浩"]},
+    {"id": 9, "user": "陈浩", "text": "看情况吧，这周我有点忙😵", "reply_to": 8},
+    {"id": 10, "user": "하린", "text": "아 ㅇㅋ…"},
+    {"id": 11, "user": "서준", "text": "그리고 포스터! 小雨가 그림 잘 그리던데 혹시 해줄 수 있어요?", "mentions": ["林小雨"]},
+    {"id": 12, "user": "林小雨", "text": "嗯…我考虑一下，最近作业好多", "reply_to": 11},
+    {"id": 13, "user": "陈浩", "text": "하린，你的贝斯音箱下周能借我用一下吗？我的坏了", "mentions": ["하린"]},
+    {"id": 14, "user": "서준", "text": "리허설은 언제 할까요? 저는 목요일 저녁 좋아요"},
+    {"id": 15, "user": "하린", "text": "저는 금요일이 나은데…"},
+    {"id": 16, "user": "陈浩", "text": "周四周五我都不确定"},
+    {"id": 17, "user": "林小雨", "text": "这个下周再定吧，大家课表还没出"},
+    {"id": 18, "user": "서준", "text": "그래요 리허설 날짜는 다음 주에 다시 정해요", "reply_to": 17},
+    {"id": 19, "user": "하린", "text": "의상은 다 같이 블랙으로 맞출까요?"},
+    {"id": 20, "user": "林小雨", "text": "可以呀🖤"},
+    {"id": 21, "user": "서준", "text": "근데 축제 끝나고 마라탕 한번 먹으러 가요 ㅋㅋ"},
+    {"id": 22, "user": "陈浩", "text": "好啊 我知道一家很好吃的"},
+    {"id": 23, "user": "林小雨", "text": "刚才说的海报，我想了想，好，我来做！周日前给你们看草稿", "reply_to": 11},
+    {"id": 24, "user": "서준", "text": "오 대박 감사해요 小雨 🙏"},
+    {"id": 25, "user": "하린", "text": "기대돼요!!"},
+    {"id": 26, "user": "서준", "text": "세트리스트 순서는 제가 정리해서 공지에 올려둘게요"},
+    {"id": 27, "user": "하린", "text": "ㅇㅋㅇㅋ"},
+    {"id": 28, "user": "陈浩", "text": "辛苦了 서준"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 7], "description": "축제 무대 마지막 곡 선정"},
+    {"gid": "I2", "anchor_ids": [8, 9], "description": "천하오에게 한 합주실 예약 요청"},
+    {"gid": "I3", "anchor_ids": [11, 12, 23], "description": "공연 포스터 제작"},
+    {"gid": "I4", "anchor_ids": [14, 15, 16, 17, 18], "description": "리허설 날짜"},
+    {"gid": "I5", "anchor_ids": [13], "description": "천하오가 하린에게 한 베이스 앰프 대여 부탁"},
+    {"gid": "I6", "anchor_ids": [19, 20], "description": "공연 의상 색 통일"},
+    {"gid": "I7", "anchor_ids": [26, 27], "description": "세트리스트 순서 정리와 공지"}
+  ],
+  "hedges": [
+    {"message_id": 9, "expression": "看情况吧", "note": "흐리는 표현"},
+    {"message_id": 12, "expression": "我考虑一下", "note": "흐리는 표현"},
+    {"message_id": 16, "expression": "都不确定", "note": "목·금 모두 확실하지 않다는 답으로 어느 쪽에도 동의하지 않음"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S041",
+  "creator": "김기범",
+  "topic": "서울·도쿄·상하이·미국 합동 제품팀이 Q1 릴리스 일정과 운영 방침을 정하는 방",
+  "participants": {"지훈": "ko", "서연": "ko", "Yuki": "ja", "Daniel": "en", "李娜": "zh"},
+  "messages": [
+    {"id": 1, "user": "지훈", "text": "다들 굿모닝~ Q1 릴리스 날짜 오늘 정해야 해요. 저는 3월 12일 제안합니다"},
+    {"id": 2, "user": "Daniel", "text": "March 12 works for me 👍", "reply_to": 1},
+    {"id": 3, "user": "Yuki", "text": "12日、大丈夫です！ちょうどスプリント終わりなので", "reply_to": 1},
+    {"id": 4, "user": "李娜", "text": "我这边也OK，3月12号没问题", "reply_to": 1},
+    {"id": 5, "user": "서연", "text": "그럼 3/12로 픽스! 캘린더에 박아둘게요"},
+    {"id": 6, "user": "지훈", "text": "Daniel, QA 인력 2명 더 붙일 수 있어요? 회귀 테스트 범위가 꽤 커서요", "mentions": ["Daniel"]},
+    {"id": 7, "user": "Daniel", "text": "hmm, we'll see. depends on what the US side has going on that week", "reply_to": 6},
+    {"id": 8, "user": "서연", "text": "릴리스 노트 중국어판은 누가 해요?"},
+    {"id": 9, "user": "李娜", "text": "中文版我来写，周五前给你们", "reply_to": 8},
+    {"id": 10, "user": "서연", "text": "감사합니다 李娜さん 🙏 아 습관적으로 さん 붙임 ㅋㅋ"},
+    {"id": 11, "user": "李娜", "text": "哈哈没事"},
+    {"id": 12, "user": "Yuki", "text": "すみません、staging環境のアクセス権まだもらってないんですが、誰に頼めばいいですか？"},
+    {"id": 13, "user": "지훈", "text": "그리고 feature flag 기본값 on으로 갈지 off로 갈지도 정해야 하는데"},
+    {"id": 14, "user": "Daniel", "text": "I'd ship it ON. we tested it enough imo", "reply_to": 13},
+    {"id": 15, "user": "서연", "text": "저는 off 쪽이요.. 첫 주는 좀 보수적으로 가는 게 safe할 듯", "reply_to": 13},
+    {"id": 16, "user": "李娜", "text": "我也觉得先off比较稳"},
+    {"id": 17, "user": "Daniel", "text": "idk, off means nobody actually uses it lol"},
+    {"id": 18, "user": "지훈", "text": "음 반반이네 ㅋㅋ"},
+    {"id": 19, "user": "Yuki", "text": "私はONでいいと思います、ユーザーの反応も早く見たいので"},
+    {"id": 20, "user": "서연", "text": "아 그리고 다음 달 오프라인 미팅 서울에서 할지 도쿄에서 할지는요?"},
+    {"id": 21, "user": "지훈", "text": "그건 예산 나오고 나중에 다시 얘기해요. 지금 정하기엔 일러요", "reply_to": 20},
+    {"id": 22, "user": "Daniel", "text": "👍"},
+    {"id": 23, "user": "서연", "text": "넵"},
+    {"id": 24, "user": "지훈", "text": "다들 수고했어요! 서울 오면 다음에 밥 한번 먹어요 ㅎㅎ"},
+    {"id": 25, "user": "Yuki", "text": "ぜひ！韓国料理食べたいです🍜"},
+    {"id": 26, "user": "李娜", "text": "好呀，改天请你们吃火锅"},
+    {"id": 27, "user": "Daniel", "text": "count me in haha"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4], "description": "Q1 릴리스 날짜"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "QA 인력 추가에 대한 Daniel의 답"},
+    {"gid": "I3", "anchor_ids": [8, 9], "description": "릴리스 노트 중국어판 작성"},
+    {"gid": "I4", "anchor_ids": [12], "description": "staging 환경 접근 권한에 대한 Yuki의 질문"},
+    {"gid": "I5", "anchor_ids": [13, 14, 15, 17], "description": "feature flag 기본값(on/off)"},
+    {"gid": "I6", "anchor_ids": [20, 21], "description": "다음 달 오프라인 미팅 장소(서울/도쿄)"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "we'll see", "note": "흐리는 표현"},
+    {"message_id": 24, "expression": "다음에 밥 한번 먹어요", "note": "인사성 빈말. 약속이 아니므로 항목 아님"},
+    {"message_id": 26, "expression": "改天请你们吃火锅", "note": "'언젠가 한턱' 류의 사교적 빈말. 항목 아님"}
+  ]
+}

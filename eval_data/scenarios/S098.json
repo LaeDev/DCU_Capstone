@@ -1,0 +1,41 @@
+{
+  "scenario_id": "S098",
+  "creator": "정서현",
+  "topic": "한·일·미·중 별 관측 동호회가 유성우 관측 캠핑을 준비하는 방",
+  "participants": {"시우": "ko", "나연": "ko", "悠真": "ja", "Hannah": "en", "罗晨": "zh"},
+  "messages": [
+    {"id": 1, "user": "시우", "text": "12/14 쌍둥이자리 유성우 보러 영월 별마로천문대 쪽으로 가는 거 어때요?"},
+    {"id": 2, "user": "Hannah", "text": "sounds great! is the sky dark there?", "reply_to": 1},
+    {"id": 3, "user": "시우", "text": "광해 거의 없어요 ✨", "reply_to": 2},
+    {"id": 4, "user": "罗晨", "text": "同意，我早就想去了"},
+    {"id": 5, "user": "나연", "text": "좋아요 영월로 가요!"},
+    {"id": 6, "user": "悠真", "text": "영월、いいですね"},
+    {"id": 7, "user": "시우", "text": "그럼 관측지는 영월로 확정!"},
+    {"id": 8, "user": "나연", "text": "@悠真 혹시 悠真 씨 망원경 가져올 수 있어요? 돕소니안 큰 거", "mentions": ["悠真"]},
+    {"id": 9, "user": "悠真", "text": "うーん、重いので…検討します", "reply_to": 8},
+    {"id": 10, "user": "Hannah", "text": "@罗晨 can I ride with you? I don't have a car", "mentions": ["罗晨"]},
+    {"id": 11, "user": "罗晨", "text": "晚饭吃火锅吧！冬天露营吃火锅最爽"},
+    {"id": 12, "user": "Hannah", "text": "or BBQ? easier to clean up lol", "reply_to": 11},
+    {"id": 13, "user": "시우", "text": "둘 다 좋은데 ㅋㅋ"},
+    {"id": 14, "user": "나연", "text": "캠핑장 예약은 날씨 예보 보고 목요일에 다시 얘기해요"},
+    {"id": 15, "user": "시우", "text": "ㅇㅋ 목요일에", "reply_to": 14},
+    {"id": 16, "user": "悠真", "text": "了解です、木曜日に"},
+    {"id": 17, "user": "시우", "text": "나연 씨, 핫팩이랑 담요 좀 사줄 수 있어요? 영하 10도래요 🥶", "mentions": ["나연"]},
+    {"id": 18, "user": "나연", "text": "네 제가 살게요! 쿠팡으로 시킬게요", "reply_to": 17},
+    {"id": 19, "user": "罗晨", "text": "谢谢나연！"},
+    {"id": 20, "user": "Hannah", "text": "let's get hot chocolate after lol"},
+    {"id": 21, "user": "罗晨", "text": "下次一起去看极光吧哈哈"},
+    {"id": 22, "user": "悠真", "text": "いつか行きましょう〜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 4, 5, 6, 7], "description": "유성우 관측지"},
+    {"gid": "I2", "anchor_ids": [8, 9], "description": "나연이 유마에게 부탁한 대형 망원경"},
+    {"gid": "I3", "anchor_ids": [10], "description": "해나가 뤄천에게 부탁한 차량 동승"},
+    {"gid": "I4", "anchor_ids": [11, 12, 13], "description": "캠핑 저녁 메뉴(훠궈/바비큐)"},
+    {"gid": "I5", "anchor_ids": [14, 15, 16], "description": "캠핑장 예약"},
+    {"gid": "I6", "anchor_ids": [17, 18], "description": "핫팩과 담요 구매"}
+  ],
+  "hedges": [
+    {"message_id": 9, "expression": "検討します", "note": "무게를 이유로 든 뒤 '검토하겠다'고 함, 일본어에서 완곡한 거절에 가까움"}
+  ]
+}

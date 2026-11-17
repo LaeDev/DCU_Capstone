@@ -1,0 +1,51 @@
+{
+  "scenario_id": "S043",
+  "creator": "김기범",
+  "topic": "원격 디자인팀이 시니어 프로덕트 디자이너 채용 면접을 준비하는 방",
+  "participants": {"Sarah": "en", "Mike": "en", "さくら": "ja", "健太": "ja", "刘洋": "zh"},
+  "messages": [
+    {"id": 1, "user": "Sarah", "text": "morning all! we got 3 shortlisted candidates for the senior product designer role 🎉"},
+    {"id": 2, "user": "Mike", "text": "nice!! finally"},
+    {"id": 3, "user": "刘洋", "text": "太好了。Sarah，这个职位的薪资范围定了吗？HR那边问我", "mentions": ["Sarah"]},
+    {"id": 4, "user": "Sarah", "text": "who wants to do the first-round interviews? need one interviewer"},
+    {"id": 5, "user": "Mike", "text": "I'll take the first round. send me the calendar invites", "reply_to": 4},
+    {"id": 6, "user": "Sarah", "text": "perfect thx Mike"},
+    {"id": 7, "user": "Sarah", "text": "さくら could you review the portfolios before Wed? you have the best eye for UI stuff", "mentions": ["さくら"]},
+    {"id": 8, "user": "さくら", "text": "うーん、今週ちょっと立て込んでて…前向きに考えます！", "reply_to": 7},
+    {"id": 9, "user": "健太", "text": "JDの日本語版ってありますか？日本の候補者もいるので"},
+    {"id": 10, "user": "Sarah", "text": "not yet! 健太 could you translate it?", "reply_to": 9, "mentions": ["健太"]},
+    {"id": 11, "user": "健太", "text": "やります！今日中に共有します", "reply_to": 10},
+    {"id": 12, "user": "Mike", "text": "for the interview day, Tuesday or Thursday next week?"},
+    {"id": 13, "user": "刘洋", "text": "周二我可以", "reply_to": 12},
+    {"id": 14, "user": "さくら", "text": "木曜のほうが助かります", "reply_to": 12},
+    {"id": 15, "user": "健太", "text": "どっちでも大丈夫です"},
+    {"id": 16, "user": "Mike", "text": "lol so 1 vs 1. Sarah?", "mentions": ["Sarah"]},
+    {"id": 17, "user": "Sarah", "text": "honestly both are kinda packed for me 😅"},
+    {"id": 18, "user": "Mike", "text": "also, do we give them a take-home assignment or not? last time ppl complained it was too long"},
+    {"id": 19, "user": "刘洋", "text": "我觉得可以给，但是要短一点"},
+    {"id": 20, "user": "Sarah", "text": "let's circle back Monday on the take-home thing, I need to check with legal about IP stuff", "reply_to": 18},
+    {"id": 21, "user": "Mike", "text": "👍"},
+    {"id": 22, "user": "刘洋", "text": "好的"},
+    {"id": 23, "user": "健太", "text": "了解です"},
+    {"id": 24, "user": "さくら", "text": "ところでSarahさん、オンボーディング資料って更新されました？", "mentions": ["Sarah"]},
+    {"id": 25, "user": "Sarah", "text": "oh and re: salary range 刘洋 — it's 95-110k USD, HR confirmed yesterday. sorry forgot to reply!", "reply_to": 3, "mentions": ["刘洋"]},
+    {"id": 26, "user": "刘洋", "text": "收到，谢谢！"},
+    {"id": 27, "user": "Mike", "text": "let's grab drinks after we hire someone lol"},
+    {"id": 28, "user": "健太", "text": "いいですね、今度飲みに行きましょう🍺"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [4, 5], "description": "1차 면접관 담당"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "수요일 전 포트폴리오 검토에 대한 さくら의 답"},
+    {"gid": "I3", "anchor_ids": [12, 13, 14, 17], "description": "면접 요일(화/목)"},
+    {"gid": "I4", "anchor_ids": [3, 25], "description": "刘洋이 Sarah에게 물은 직무 연봉 범위"},
+    {"gid": "I5", "anchor_ids": [18, 19, 20], "description": "과제 전형 시행 여부"},
+    {"gid": "I6", "anchor_ids": [9, 10, 11], "description": "채용 공고(JD) 일본어 번역"},
+    {"gid": "I7", "anchor_ids": [24], "description": "온보딩 자료 갱신에 대한 さくら의 질문"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "前向きに考えます", "note": "바쁘다는 말 뒤에 붙은 긍정적 검토 표현. 실제로는 거절에 가까울 수 있음"},
+    {"message_id": 15, "expression": "どっちでも大丈夫です", "note": "어느 쪽이든 괜찮다며 선택을 넘김"},
+    {"message_id": 17, "expression": "both are kinda packed for me", "note": "결정권자로 지목됐지만 어느 쪽도 고르지 않음"},
+    {"message_id": 28, "expression": "今度飲みに行きましょう", "note": "사교적 빈말. 항목 아님"}
+  ]
+}

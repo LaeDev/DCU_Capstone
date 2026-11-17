@@ -1,0 +1,50 @@
+{
+  "scenario_id": "S018",
+  "creator": "한형빈",
+  "topic": "영어권·일본·한국 어학당 친구 5명이 핼러윈 홈파티를 여는 방",
+  "participants": {"Ethan": "en", "Mia": "en", "凛": "ja", "健": "ja", "은지": "ko"},
+  "messages": [
+    {"id": 1, "user": "Ethan", "text": "halloween party theme vote! A) movie villains B) anime characters. closes tonight 9pm"},
+    {"id": 2, "user": "凛", "text": "B！アニメキャラがいい", "reply_to": 1},
+    {"id": 3, "user": "은지", "text": "저도 B요 ㅋㅋ 코스프레 해 보고 싶었음"},
+    {"id": 4, "user": "Mia", "text": "A for me, villains are more fun lol"},
+    {"id": 5, "user": "健", "text": "Bで"},
+    {"id": 6, "user": "Ethan", "text": "9pm! 4 vs 1, anime characters it is 🎃"},
+    {"id": 7, "user": "Mia", "text": "I'll host at my place, I have a big living room and my roommate's away that weekend"},
+    {"id": 8, "user": "은지", "text": "Mia 최고!! thank you 🙏", "reply_to": 7},
+    {"id": 9, "user": "Ethan", "text": "@健 you've got a DJ controller right? could you do music?", "mentions": ["健"]},
+    {"id": 10, "user": "健", "text": "あー…考えとく。その日バイト入るかもだし", "reply_to": 9},
+    {"id": 11, "user": "凛", "text": "食べ物はどうする？持ち寄り？それともピザ頼む？"},
+    {"id": 12, "user": "Mia", "text": "potluck is more fun!"},
+    {"id": 13, "user": "은지", "text": "피자가 편하지 않아요? 다들 바쁠 텐데"},
+    {"id": 14, "user": "Ethan", "text": "honestly could go either way 🤷"},
+    {"id": 15, "user": "凛", "text": "은지さん、メイク手伝ってくれる？韓国のメイク上手そう💄", "mentions": ["은지"]},
+    {"id": 16, "user": "은지", "text": "음... 저도 제 코스프레 준비해야 해서 생각해 볼게요 ㅎㅎ", "reply_to": 15},
+    {"id": 17, "user": "Mia", "text": "what about a photo booth corner? props, backdrop, ring light"},
+    {"id": 18, "user": "Ethan", "text": "love it but let's circle back Monday, need to see how much the decorations cost first", "reply_to": 17},
+    {"id": 19, "user": "Mia", "text": "ok Monday 👍"},
+    {"id": 20, "user": "凛", "text": "了解！"},
+    {"id": 21, "user": "은지", "text": "@Ethan 그래서 총 몇 명 와요? 다른 반 친구들도 와요?", "mentions": ["Ethan"]},
+    {"id": 22, "user": "健", "text": "ていうかハロウィン当日って梨泰院めっちゃ混むよね"},
+    {"id": 23, "user": "Mia", "text": "yeah that's why house party > going out lol"},
+    {"id": 24, "user": "은지", "text": "凛さん 아까 메이크업 얘기요, 제 거 일찍 끝내고 해 드릴게요! 6시까지 와 주세요 💄", "reply_to": 15, "mentions": ["凛"]},
+    {"id": 25, "user": "凛", "text": "やった〜！ありがとう은지さん🥰"},
+    {"id": 26, "user": "Ethan", "text": "this is gonna be epic"},
+    {"id": 27, "user": "健", "text": "パーティー終わったら今度ラーメン行こうぜ"},
+    {"id": 28, "user": "Ethan", "text": "always down for ramen 🍜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "코스튬 테마"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "파티 장소 제공"},
+    {"gid": "I3", "anchor_ids": [9, 10], "description": "음악(DJ) 담당에 대한 健의 답"},
+    {"gid": "I4", "anchor_ids": [11, 12, 13, 14], "description": "음식 준비 방식(포틀럭 또는 피자)"},
+    {"gid": "I5", "anchor_ids": [15, 16, 24, 25], "description": "凛의 메이크업 도움 부탁"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19, 20], "description": "포토부스 코너 설치"},
+    {"gid": "I7", "anchor_ids": [21], "description": "Ethan에게 한 참석 인원 질문"}
+  ],
+  "hedges": [
+    {"message_id": 10, "expression": "考えとく", "note": "'생각해 둘게'라는 가벼운 회피. 아르바이트 가능성을 덧붙여 거절 쪽으로 기움."},
+    {"message_id": 14, "expression": "could go either way", "note": "입장 표명 없이 대립을 그대로 둠"},
+    {"message_id": 16, "expression": "생각해 볼게요", "note": "흐리는 표현"}
+  ]
+}

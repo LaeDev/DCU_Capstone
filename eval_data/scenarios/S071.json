@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S071",
+  "creator": "김기범",
+  "topic": "시애틀에 사는 한국인 부부가 베이비시터·이웃과 육아 일정을 맞추는 방",
+  "participants": {"수진": "ko", "민혁": "ko", "Grace": "en", "Kevin": "en"},
+  "messages": [
+    {"id": 1, "user": "수진", "text": "Grace, 다음 주부터 화수목 말고 월요일도 와 주실 수 있어요? I'm going back to the office 4 days a week 😥", "mentions": ["Grace"]},
+    {"id": 2, "user": "Grace", "text": "Oh congrats on going back! Let me get back to you on Mondays, I have a class that might conflict", "reply_to": 1},
+    {"id": 3, "user": "민혁", "text": "여보 서윤이 소아과 예방접종 예약했어? 이번 달 안에 해야 된대", "mentions": ["수진"]},
+    {"id": 4, "user": "Kevin", "text": "Hey! Lucas keeps asking about playing with Seoyun again 😄 Saturday morning playdate at the park?"},
+    {"id": 5, "user": "수진", "text": "오 좋아요! Saturday sounds great", "reply_to": 4},
+    {"id": 6, "user": "민혁", "text": "Saturday works for us too 👍 10am?"},
+    {"id": 7, "user": "Kevin", "text": "10am at Green Lake playground, see you there!"},
+    {"id": 8, "user": "수진", "text": "👌"},
+    {"id": 9, "user": "Grace", "text": "btw Sujin, for Seoyun's snacks — any allergies I should know about besides peanuts?", "mentions": ["수진"]},
+    {"id": 10, "user": "수진", "text": "땅콩만 조심하면 돼요! and maybe kiwi, 지난번에 입 주변이 빨개졌어요", "reply_to": 9},
+    {"id": 11, "user": "Grace", "text": "Got it, no peanuts and no kiwi. I'll check labels 👍"},
+    {"id": 12, "user": "민혁", "text": "그리고 어린이집 waitlist 말인데 나는 Bright Horizons가 나은 것 같아. 회사랑 가까워서"},
+    {"id": 13, "user": "수진", "text": "난 동네 Little Sprouts가 좋은데... 원비도 싸고 한국 선생님도 있대"},
+    {"id": 14, "user": "민혁", "text": "음 근데 거긴 대기가 1년이래"},
+    {"id": 15, "user": "수진", "text": "그래도..."},
+    {"id": 16, "user": "민혁", "text": "일단 둘 다 대기 걸어 놓을까?"},
+    {"id": 17, "user": "Grace", "text": "also heads up, I'm visiting family in Texas Dec 20 – Jan 3 🎄"},
+    {"id": 18, "user": "수진", "text": "아 그때 시터 따로 구해야겠네요 ㅠ", "reply_to": 17},
+    {"id": 19, "user": "민혁", "text": "let's circle back next week on that, we need to check our own vacation days first"},
+    {"id": 20, "user": "수진", "text": "ㅇㅇ 다음 주에 다시 얘기하자"},
+    {"id": 21, "user": "Kevin", "text": "btw we should grab dinner sometime, all of us! 🍕"},
+    {"id": 22, "user": "민혁", "text": "Definitely, let's do it sometime"},
+    {"id": 23, "user": "Kevin", "text": "oh and Sujin, do you still want Lucas's old stroller? it's just sitting in our garage", "mentions": ["수진"]},
+    {"id": 24, "user": "수진", "text": "오 진짜요? 음... 일단 보고요, 집에 둘 데가 있을지 모르겠어서 ㅎㅎ", "reply_to": 23},
+    {"id": 25, "user": "Kevin", "text": "no rush!"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2], "description": "월요일 추가 근무 요청에 대한 Grace의 답"},
+    {"gid": "I2", "anchor_ids": [3], "description": "수진에게 한 소아과 예방접종 예약 질문"},
+    {"gid": "I3", "anchor_ids": [4, 5, 6, 7, 8], "description": "토요일 플레이데이트 시간과 장소"},
+    {"gid": "I4", "anchor_ids": [9, 10, 11], "description": "서윤이 간식 알레르기 확인"},
+    {"gid": "I5", "anchor_ids": [12, 13, 14, 15, 16], "description": "어린이집 대기 신청 기관"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19, 20], "description": "Grace 휴가 기간 대체 시터"},
+    {"gid": "I7", "anchor_ids": [23, 24, 25], "description": "중고 유모차를 받을지에 대한 수진의 답"}
+  ],
+  "hedges": [
+    {"message_id": 2, "expression": "Let me get back to you on Mondays", "note": "수업 겹칠 수 있다며 답을 미룸."},
+    {"message_id": 21, "expression": "we should grab dinner sometime", "note": "사교적 제안. 항목 아님"},
+    {"message_id": 22, "expression": "let's do it sometime", "note": "맞장구. 날짜 없음"},
+    {"message_id": 24, "expression": "음... 일단 보고요", "note": "확답을 피하는 답."}
+  ]
+}
