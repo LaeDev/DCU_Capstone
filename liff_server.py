@@ -14,15 +14,19 @@
   POST /api/live/me               LINE 액세스 토큰 검증 -> 내 그룹·시험 모드 참여자 목록
   POST /api/live/card             사람별 카드 생성(백그라운드) 상태 조회. 같은 요청을 다시 보내면 결과를 받는다
   POST /api/live/opened           카드를 본 시각 기록 (다음 '자리를 비운 사이'의 기준)
+  GET  /demo/*, /api/demo/*       시연 화면(진행자 콘솔·카드 비교·흐리는 표현·평가 결과). 서버 컴퓨터에서만 열린다
 """
+import glob
 import json
 import os
+import re
 import sqlite3
 import threading
 import time
 
 import requests
 from fastapi import HTTPException, Request
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -142,7 +146,9 @@ class LiveReq(BaseModel):
 
 
 JOBS = {}
+LAST_GOOD = {}  # (그룹, 보는 사람, 언어, 범위) -> 마지막으로 성공한 카드. 모델이 실패해도 시연이 멈추지 않게
 LLM_LOCK = threading.Lock()
+RETRY_AFTER = 10  # 실패한 작업은 이 초가 지나면 다시 시도
 
 
 def _run(key, kw):
@@ -150,8 +156,13 @@ def _run(key, kw):
         with LLM_LOCK:  # GPU 하나라 한 번에 한 카드씩
             card = live_card.make_card(**kw)
         JOBS[key] = {"status": "done", "card": card, "at": time.time()}
+        LAST_GOOD[key[:4]] = card
     except Exception as e:  # noqa: BLE001
-        JOBS[key] = {"status": "error", "error": str(e)[:300], "at": time.time()}
+        prev = LAST_GOOD.get(key[:4])
+        if prev is not None:  # 이전 결과를 '이전 결과' 표시와 함께 보여 준다
+            JOBS[key] = {"status": "done", "card": prev, "stale": True, "error": str(e)[:300], "at": time.time()}
+        else:
+            JOBS[key] = {"status": "error", "error": str(e)[:300], "at": time.time()}
 
 
 @app.post("/api/live/me")
@@ -173,6 +184,8 @@ def live_card_ep(req: LiveReq):
     lang = lang if lang in ("ko", "ja", "en") else "en"
     key = (g, viewer, lang, mode, n, since)
     job = JOBS.get(key)
+    if job is not None and (job["status"] == "error" or job.get("stale")) and time.time() - job["at"] > RETRY_AFTER:
+        job = None
     if job is None:
         JOBS[key] = {"status": "running", "at": time.time()}
         kw = dict(db=poc1_webhook.DB, group_id=g, viewer=viewer, names=known_names(), lang=lang,
@@ -193,4 +206,145 @@ def live_opened(req: LiveReq):
     return {"ok": True}
 
 
+# ---- 시연용 화면·API (이 컴퓨터에서만. 터널로 들어온 요청은 막는다: 그룹 메시지를 보여 주고 LLM을 돌리기 때문) ----
+LOG_DIR = os.environ.get("DEMO_LOG_DIR", os.path.normpath(os.path.join(HERE, "..", "logs")))
+LOCAL_HOSTS = {"127.0.0.1", "::1", "localhost", "testclient"}
+DEMO = {"status": "idle", "group_id": None, "cards": {}, "progress": "", "at": None}
+
+
+@app.middleware("http")
+async def demo_local_only(request: Request, call_next):
+    p = request.url.path
+    if p.startswith("/demo") or p.startswith("/api/demo"):
+        host = request.client.host if request.client else ""
+        if host not in LOCAL_HOSTS or "cf-connecting-ip" in request.headers or "x-forwarded-for" in request.headers:
+            return JSONResponse({"detail": "시연 화면은 서버 컴퓨터에서만 열 수 있습니다"}, status_code=403)
+    return await call_next(request)
+
+
+def latest_group():
+    con = sqlite3.connect(poc1_webhook.DB)
+    try:
+        r = con.execute("SELECT group_id FROM messages WHERE group_id IS NOT NULL ORDER BY ts DESC LIMIT 1").fetchone()
+    finally:
+        con.close()
+    return r[0] if r else None
+
+
+def group_messages(g):
+    msgs = live_card.build_messages(live_card.load_rows(poc1_webhook.DB, g), known_names(), prefix_mode())
+    for m in msgs:
+        m["hedges"] = live_card.hedge_phrases(m["text"])
+    return msgs
+
+
+def tunnel_info():
+    path = os.path.join(LOG_DIR, "tunnel.log")
+    try:
+        text = open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return None
+    urls = re.findall(r"https://[a-z0-9-]+\.trycloudflare\.com", text)
+    return {"url": urls[-1], "log_modified": os.path.getmtime(path)} if urls else None
+
+
+@app.get("/api/demo/status")
+def demo_status():
+    ollama = {"up": False, "loaded": []}
+    try:
+        tags = requests.get(f"{live_card.HOST}/api/tags", timeout=2).json()
+        ps = requests.get(f"{live_card.HOST}/api/ps", timeout=2).json()
+        ollama = {"up": True, "has_model": any(m["name"] == live_card.MODEL for m in tags.get("models", [])),
+                  "loaded": [{"name": m["name"], "vram_mb": round(m.get("size_vram", 0) / 2**20), "expires_at": m.get("expires_at")}
+                             for m in ps.get("models", [])]}
+    except (requests.RequestException, ValueError):
+        pass
+    con = sqlite3.connect(poc1_webhook.DB)
+    try:
+        groups = [{"group_id": g, "count": n, "last_ts": t} for g, n, t in con.execute(
+            "SELECT group_id, COUNT(*), MAX(ts) FROM messages GROUP BY group_id ORDER BY 3 DESC")]
+    finally:
+        con.close()
+    with DB_LOCK:
+        opens = rcon.execute("SELECT COUNT(*) FROM card_opens").fetchone()[0]
+    g = latest_group()
+    recent = group_messages(g)[-6:] if g else []
+    env = {k: bool(os.environ.get(k)) for k in ("LINE_CHANNEL_SECRET", "LINE_LOGIN_CHANNEL_ID", "LIFF_ID_LIVE", "LIFF_ID_CARD")}
+    return {"model": live_card.MODEL, "ollama": ollama, "groups": groups, "recent": recent, "card_opens": opens,
+            "prefix_mode": prefix_mode(), "env": env, "tunnel": tunnel_info(), "now": time.time(),
+            "demo": {k: v for k, v in DEMO.items() if k != "cards"}, "jobs": len(JOBS)}
+
+
+def _warm(g):
+    try:
+        people = live_card.participants(group_messages(g))
+        cards = {}
+        for name, lang in people.items():
+            DEMO["progress"] = f"{name} 카드 만드는 중 ({len(cards) + 1}/{len(people)})"
+            try:
+                with LLM_LOCK:
+                    cards[name] = live_card.make_card(db=poc1_webhook.DB, group_id=g, viewer=name, names=known_names(),
+                                                      lang=lang, mode="recent", prefix_mode=prefix_mode())
+                LAST_GOOD[(g, name, lang, "recent")] = cards[name]
+            except Exception as e:  # noqa: BLE001
+                cards[name] = {"viewer": name, "lang": lang, "error": str(e)[:300]}
+            DEMO["cards"] = dict(cards)
+        DEMO.update(status="done", progress=f"{len(cards)}명 완료", at=time.time())
+    except Exception as e:  # noqa: BLE001
+        DEMO.update(status="error", progress=str(e)[:300], at=time.time())
+
+
+@app.post("/api/demo/warm")
+def demo_warm():
+    """최신 그룹의 참여자 전원 카드를 미리 만든다 (최근 대화 범위라 추출은 한 번, 번역만 사람별)."""
+    if DEMO["status"] == "running":
+        return {k: v for k, v in DEMO.items() if k != "cards"}
+    g = latest_group()
+    if not g:
+        raise HTTPException(404, "저장된 그룹 메시지가 없습니다")
+    DEMO.update(status="running", group_id=g, cards={}, progress="시작", at=time.time())
+    threading.Thread(target=_warm, args=(g,), daemon=True).start()
+    return {k: v for k, v in DEMO.items() if k != "cards"}
+
+
+@app.get("/api/demo/cards")
+def demo_cards():
+    g = DEMO["group_id"] or latest_group()
+    msgs = group_messages(g)[-live_card.RECENT:] if g else []
+    return {"group_id": g, "status": DEMO["status"], "progress": DEMO["progress"], "at": DEMO["at"],
+            "participants": live_card.participants(msgs) if msgs else {}, "messages": msgs, "cards": DEMO["cards"]}
+
+
+@app.post("/api/demo/reset")
+def demo_reset():
+    """리허설 기록 정리: 두 DB를 백업한 뒤 '카드를 연 시각'과 작업 결과만 지운다. 메시지는 지우지 않는다."""
+    d = os.path.join(LOG_DIR, "backup_" + time.strftime("%Y%m%d_%H%M%S"))
+    os.makedirs(d, exist_ok=True)
+    for src in (poc1_webhook.DB, REPORT_DB):
+        s, t = sqlite3.connect(src), sqlite3.connect(os.path.join(d, os.path.basename(src)))
+        try:
+            s.backup(t)
+        finally:
+            s.close()
+            t.close()
+    with DB_LOCK:
+        n = rcon.execute("DELETE FROM card_opens").rowcount
+        rcon.commit()
+    JOBS.clear()
+    LAST_GOOD.clear()
+    DEMO.update(status="idle", group_id=None, cards={}, progress="", at=None)
+    return {"ok": True, "backup": d, "card_opens_cleared": n}
+
+
+@app.get("/api/demo/eval")
+def demo_eval():
+    runs = glob.glob(os.path.join(HERE, "eval_runs", "*", "compare.json"))
+    if not runs:
+        raise HTTPException(404, "eval_runs 에 compare.json 이 없습니다 (run_eval.py --compare 먼저)")
+    path = max(runs, key=os.path.getmtime)
+    with open(path, encoding="utf-8") as f:
+        return {"path": os.path.relpath(path, HERE), **json.load(f)}
+
+
+app.mount("/demo", StaticFiles(directory=os.path.join(HERE, "demo"), html=True), name="demo")
 app.mount("/liff", StaticFiles(directory=os.path.join(HERE, "liff"), html=True), name="liff")

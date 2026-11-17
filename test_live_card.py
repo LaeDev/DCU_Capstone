@@ -124,6 +124,24 @@ class Api(unittest.TestCase):
         self.poll({"access_token": "good", "persona": "Yuki", "mode": "away"})
         self.assertEqual(len(self.calls), n)  # 같은 요청은 다시 만들지 않고 결과 재사용
 
+    def test_failure_returns_last_good_card(self):
+        body = {"access_token": "good", "persona": "Yuki", "mode": "recent"}
+        good = self.poll(body)
+        self.assertEqual(good["status"], "done")
+        S.JOBS.clear()  # 같은 요청을 새로 만들게 하고, 이번에는 모델이 실패
+        S.live_card.make_card = lambda **kw: (_ for _ in ()).throw(RuntimeError("ollama down"))
+        j = self.poll(body)
+        self.assertEqual((j["status"], j.get("stale")), ("done", True))
+        self.assertEqual(j["card"], good["card"])
+        S.LAST_GOOD.clear()
+        S.JOBS.clear()
+        self.assertEqual(self.poll(body)["status"], "error")  # 이전 결과가 없으면 오류
+
+    def test_demo_api_is_local_only(self):
+        self.assertEqual(self.c.get("/api/demo/status", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
+        self.assertEqual(self.c.get("/demo/", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
+        self.assertEqual(self.c.get("/api/demo/cards").status_code, 200)
+
     def test_no_group(self):
         S.verify_token = lambda tok: {"user_id": "U_none", "display_name": "x"}
         self.assertEqual(self.c.post("/api/live/me", json={"access_token": "t"}).status_code, 404)

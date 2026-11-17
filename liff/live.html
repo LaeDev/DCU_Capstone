@@ -94,7 +94,7 @@ async function load(){
  for (;;){
   const r = await post("/api/live/card", {}); const j = await r.json();
   if (!r.ok){ $("status").textContent = "오류: " + (j.detail || r.status); return; }
-  if (j.status === "done"){ $("status").textContent = ""; render(j.card); if (mode==="away") post("/api/live/opened", {}); return; }
+  if (j.status === "done"){ $("status").textContent = j.stale ? "⚠ 새 카드를 만들지 못해 이전 결과를 보여 줍니다. 잠시 뒤 다시 열어 주세요." : ""; render(j.card); if (mode==="away" && !j.stale) post("/api/live/opened", {}); return; }
   if (j.status === "error"){ $("status").textContent = "카드를 만들지 못했어요: " + j.error; return; }
   const s = Math.round((Date.now()-t0)/1000); $("status").textContent = t.making(s);
   if (s > 180){ $("status").textContent += " — 시간이 너무 걸려 멈췄어요. 다시 열어 주세요."; return; }

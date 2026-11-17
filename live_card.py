@@ -6,6 +6,7 @@
 자리를 비운 사이 = 마지막으로 카드를 연 뒤. 처음이면 마지막으로 말한 뒤. 메시지가 3개 미만이면 최근 대화.
 시험 모드(prefix_mode): 한 계정으로 여러 사람을 흉내 낼 수 있도록 "이름: 내용" 형식의 메시지는 그 이름이 말한 것으로 본다.
 """
+import copy
 import json
 import os
 import re
@@ -34,6 +35,19 @@ ASKING = re.compile(r"[?\uff1f]|주세요|줄 수 있|해줄래|해 줄래|く�
 UNANSWERED = {"ko": "{who}이(가) 나에게 물었는데 아직 답하지 않았어요: \u201c{text}\u201d",
               "ja": "{who}さんからの質問・依頼にまだ返事していません：\u300c{text}\u300d",
               "en": "{who} asked you something and you haven't replied yet: \u201c{text}\u201d"}
+
+
+# 흐리는 표현: 번역하면 '확정'처럼 읽히기 쉬운 말 (시연 화면 강조용. 판정은 LLM·규칙이 한다)
+HEDGE = re.compile(r"前向きに検討|検討(?:します|しておきます|させて)|善処します|考えておきます|また今度|機会があれば|行けたら行く"
+                   r"|다음에 (?:밥|한번|봐요|보자)|언제 (?:밥|한번)|생각해 ?볼게|검토해 ?볼게|나중에 (?:얘기|보자|봐요)|가능하면|될 수도"
+                   r"|circle back|we'?ll see|let me think|maybe (?:later|next time)|i'?ll (?:consider|think about)|if i can", re.I)
+# 번역 용어집: 대화 문맥으로도 못 고친 오역(뒤풀이 -> ブッフェ)을 고정한다
+GLOSSARY = {"ja": {"뒤풀이": "打ち上げ", "회식": "飲み会", "리허설": "リハーサル", "세미나실": "セミナー室", "발표 자료": "発表資料", "회비": "会費"},
+            "en": {"뒤풀이": "after-party", "회식": "team dinner", "리허설": "rehearsal", "세미나실": "seminar room", "발표 자료": "presentation slides", "회비": "fee"}}
+
+
+def hedge_phrases(text):
+    return [m.group(0) for m in HEDGE.finditer(text)]
 
 
 def detect_lang(text):
@@ -196,7 +210,8 @@ def translate(texts, lang, names=(), context=()):
     n = len(texts)
     src, order = protect_names(texts, names)
     system = (f"너는 번역기다. 주어진 한국어 문장 목록을 {LANG_NAME[lang]}로 번역한다. <0>, <1> 같은 표시는 사람 이름이니 그대로 둔다. 숫자, 금액과 통화 단위(원, ウォン, won)는 원문 그대로 둔다. "
-              "확정·보류·미결·확인 필요 같은 상태를 바꾸지 마라. 확정된 내용을 추측이나 완곡한 표현으로 바꾸지 마라. 같은 개수, 같은 순서로 번역문만 넣는다.")
+              "확정·보류·미결·확인 필요 같은 상태를 바꾸지 마라. 확정된 내용을 추측이나 완곡한 표현으로 바꾸지 마라. 같은 개수, 같은 순서로 번역문만 넣는다."
+              " 다음 단어는 반드시 이렇게 번역한다: " + ", ".join(f"{k} -> {v}" for k, v in GLOSSARY[lang].items()) + ".")
     payload = src
     if context:  # 대화에 실제로 나온 그 언어 문장을 용어집처럼 준다 (뒤풀이 -> 打ち上げ)
         system += (" 아래는 이 대화에서 실제로 쓰인 " + LANG_NAME[lang] + " 문장들이다. 번역할 때 먼저 이 문장들에서 같은 뜻의 단어를 찾아 그대로 쓴다 "
@@ -204,7 +219,8 @@ def translate(texts, lang, names=(), context=()):
     schema = {"type": "object", "properties": {"translations": {"type": "array", "items": {"type": "string"}, "minItems": n, "maxItems": n}},
               "required": ["translations"]}
     body = {"model": MODEL, "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-            "format": schema, "stream": False, "think": False, "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048}}
+            "format": schema, "stream": False, "think": False, "keep_alive": "2h",
+            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048}}
     t, err = time.time(), None
     for _ in range(2):  # Ollama 실행기가 가끔 죽어서 한 번 더 시도
         try:
@@ -220,6 +236,19 @@ def translate(texts, lang, names=(), context=()):
     return texts, f"번역 실패: {err}"
 
 
+_EXTRACT_CACHE = {}
+
+
+def cached_extract(win, parts):
+    """같은 구간·참여자면 추출을 다시 하지 않는다 (사람마다 카드를 만들 때 LLM 추출은 한 번, 번역만 사람별)."""
+    key = json.dumps([[(m["id"], m["user"], m["text"]) for m in win], parts, MODEL], ensure_ascii=False, sort_keys=True)
+    if key not in _EXTRACT_CACHE:
+        if len(_EXTRACT_CACHE) > 64:  # ponytail: 통째로 비움. 시연·PoC 규모에서는 충분
+            _EXTRACT_CACHE.clear()
+        _EXTRACT_CACHE[key] = extract(win, parts)
+    return copy.deepcopy(_EXTRACT_CACHE[key])
+
+
 def make_card(db, group_id, viewer, names, lang=None, last_opened_ts=None, mode="away", prefix_mode=False):
     msgs = build_messages(load_rows(db, group_id), names, prefix_mode)
     parts = participants(msgs)
@@ -227,7 +256,7 @@ def make_card(db, group_id, viewer, names, lang=None, last_opened_ts=None, mode=
         lang = parts.get(viewer, "ko")
     win, basis = select_window(msgs, viewer, last_opened_ts, mode)
     win_parts = {u: l for u, l in parts.items() if u in {m["user"] for m in win} or u == viewer}
-    items, t_extract, rules_log = extract(win, win_parts)
+    items, t_extract, rules_log = cached_extract(win, win_parts)
     rule_items = unanswered_to(win, viewer, lang)
     sections = personalize(items, viewer, rule_items, {m["id"]: (m["user"], m["text"]) for m in win})
     flat = [it for s in sections for it in s["items"] if it.get("source") == "llm"]  # 규칙 항목은 이미 보는 사람 언어
@@ -240,6 +269,6 @@ def make_card(db, group_id, viewer, names, lang=None, last_opened_ts=None, mode=
             "window": {"count": len(win), "from_ts": win[0]["ts"] if win else None, "to_ts": win[-1]["ts"] if win else None},
             "total_messages": len(msgs), "participants": parts, "sections": sections,
             "messages": {m["id"]: {"user": m["user"], "lang": m["lang"], "text": m["text"]} for m in win if m["id"] in used},
-            "rules_log": rules_log, "rule_items": len(rule_items),
+            "rules_log": rules_log, "rule_items": len(rule_items), "items_ko": [it.model_dump() for it in items],
             "model": MODEL, "seconds": {"extract": t_extract, "translate": t_translate if isinstance(t_translate, float) else None},
             "warning": t_translate if isinstance(t_translate, str) else None, "created_at": time.time()}
