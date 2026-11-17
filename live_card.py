@@ -51,6 +51,89 @@ def hedge_phrases(text):
     return [m.group(0) for m in HEDGE.finditer(text)]
 
 
+# Patterns for status rules R4-R9. Label guide: tie=미결, only uncertain replies=미결, hedge reply=확인 필요, explicit postponement=보류, explicit acceptance=확정
+TIE = re.compile(r"(?<![\d:])(\d+)\s*[:\-–]\s*\1(?![\d:])|\btied?\b|동률|同数|引き分け", re.I)
+UNCERTAIN = re.compile(r"たぶん|多分|かも|\bmaybe\b|\bprobably\b|\bperhaps\b|\bI guess\b|아마", re.I)
+CONFIRM_WORD = re.compile(r"확정|confirmed|\bagreed\b|決定|確定|決まり", re.I)
+HEDGE_REPLY = re.compile(r"検討(?:します|しておきます|させて)|善処します|考えておきます|we'?ll see|let me think|i'?ll think about|생각해 ?볼게|검토해 ?볼게", re.I)
+POSTPONE = re.compile(r"circle back|(?:decide|talk|discuss)\w* (?:\w+ )?later|나중에 (?:정|얘기|다시)|다음에 다시|[월화수목금토일]요일에 다시|改めて|後で決め", re.I)
+SOCIAL = re.compile(r"밥|ご飯|飯|coffee|drinks?\b|lunch|dinner", re.I)  # social chit-chat ('let's grab a meal sometime') is not an item
+COMMIT = re.compile(r"\bI'?ll\b|\bI will\b|할게|하겠습니다|やります|まとめます|送ります|予約します|確認します|担当します", re.I)
+
+
+def chit(t):
+    """Social chit-chat: a hedge plus a meal/coffee word, unless it is an explicit postponement (circle back)."""
+    return bool(HEDGE.search(t) and SOCIAL.search(t) and not POSTPONE.search(t))
+
+
+def card_rules(items, win):
+    """Apply the label guide deterministically to LLM items and recover hedge replies and postponements the LLM buried.
+    Mutates items in place (may append items) and returns a log."""
+    pos = {m["id"]: i for i, m in enumerate(win)}
+    by_id = {m["id"]: m for m in win}
+    log = []
+
+    def ev_msgs(it):
+        return sorted((by_id[e] for e in it.evidence_ids if e in by_id), key=lambda m: pos[m["id"]])
+
+    for n, it in enumerate(items):
+        confirmed_word = any(CONFIRM_WORD.search(m["text"]) for m in ev_msgs(it))
+        hedged = [m["id"] for m in ev_msgs(it) if HEDGE_REPLY.search(m["text"])]
+        # R6b a 확정 item whose evidence holds a hedge reply and no explicit confirm word -> 확인 필요
+        if it.status == "확정" and hedged and not confirmed_word:
+            log.append(f"R6 item{n}: 확정 근거에 완곡한 답 -> 확인 필요")
+            it.status = "확인 필요"
+        # R9 drop chit-chat from any evidence, and hedge replies from explicitly confirmed items
+        drop = {m["id"] for m in ev_msgs(it) if chit(m["text"])}
+        if it.status == "확정":
+            drop |= set(hedged)
+        if drop and set(it.evidence_ids) - drop:
+            log.append(f"R9 item{n}: 근거에서 {sorted(drop)} 뺌")
+            it.evidence_ids = [e for e in it.evidence_ids if e not in drop]
+        ms = ev_msgs(it)
+        if not ms:
+            continue
+        # R4 tie without an explicit confirm word -> 미결 (not 보류/확정)
+        if it.status in ("보류", "확정") and not confirmed_word and any(TIE.search(m["text"]) for m in ms):
+            log.append(f"R4 item{n}: 동률 표현 -> {it.status} -> 미결")
+            it.status = "미결"
+        # R5 only uncertain replies ('maybe') and no explicit confirm word -> 미결
+        elif it.status == "확정" and it.type != "task" and not confirmed_word and any(UNCERTAIN.search(m["text"]) for m in ms[1:]):
+            log.append(f"R5 item{n}: 불확실한 반응뿐 -> 미결")
+            it.status = "미결"
+        # R8 the person asked explicitly accepts -> task 확정
+        if it.status != "확정" and it.type in ("question", "task"):
+            asker = ms[0]["user"]
+            ok = next((m for m in ms[1:] if m["user"] != asker and COMMIT.search(m["text"]) and not HEDGE_REPLY.search(m["text"])), None)
+            if ok is not None:
+                log.append(f"R8 item{n}: {ok['user']}의 수락 -> task 확정")
+                it.type, it.status, it.owner = "task", "확정", ok["user"]
+
+    for i, m in enumerate(win):
+        if chit(m["text"]):
+            continue
+        covered = [it for it in items if m["id"] in it.evidence_ids and len(it.evidence_ids) <= 3]
+        # R6 hedge reply: narrow items covering it go 확정/미결 -> 확인 필요; if none covers it, add a 확인 필요 item
+        if HEDGE_REPLY.search(m["text"]):
+            for it in covered:
+                if it.status in ("확정", "미결"):
+                    log.append(f"R6 {it.summary[:20]!r}: 완곡한 답 -> 확인 필요")
+                    it.status = "확인 필요"
+            if not covered:
+                prev = win[i - 1] if i else None
+                asked = prev is not None and m["user"].lower() in prev["text"].lower() and ASKING.search(prev["text"])
+                items.append(Item(type="task" if asked else "decision", summary=f"{m['user']}의 완곡한 답: “{m['text'][:50]}”", status="확인 필요",
+                                  owner=m["user"] if asked else None, target_users=[],
+                                  evidence_ids=[prev["id"], m["id"]] if asked else [m["id"]], confidence=1.0))
+                log.append(f"R6 #{m['id']}: 완곡한 답을 '확인 필요' 항목으로 추가")
+        # R7 explicit postponement not covered by any item -> add a 보류 item
+        elif POSTPONE.search(m["text"]) and not TIE.search(m["text"]) and not covered:
+            items.append(Item(type="decision", summary=f"{m['user']}이(가) 미룬 일: “{m['text'][:50]}”", status="보류", owner=None, target_users=[],
+                              evidence_ids=[m["id"]], confidence=1.0))
+            log.append(f"R7 #{m['id']}: 연기 표현을 '보류' 항목으로 추가")
+    return log
+
+
 def detect_lang(text):
     """한글·가나(한자 포함)·라틴 글자 수로 ko/ja/en 추정. 판단할 글자가 없으면 None."""
     h, k, c, l = len(HANGUL.findall(text)), len(KANA.findall(text)), len(KANJI.findall(text)), len(LATIN.findall(text))
@@ -125,6 +208,7 @@ def extract(win, parts, seed=0, temperature=0, raw_out=None):
     for it in items:  # 대화에 없는 메시지 id를 근거로 대면 버린다
         it.evidence_ids = [e for e in it.evidence_ids if e in ids]
     rules_log = apply_rules(items, conv)  # R1 근거 없는 확정, R2 발화자 1명뿐인 결정·질문의 확정 -> 미결, R3 호칭 제거
+    rules_log += card_rules(items, win)  # R4-R9: label guide (eval_data/README.md) applied deterministically
     seen, uniq = set(), []
     for it in items:  # 같은 항목 중복 제거
         key = (it.type, it.status, tuple(sorted(it.evidence_ids)), it.summary.strip())
@@ -144,7 +228,9 @@ def unanswered_to(win, viewer, lang):
     for i, m in enumerate(win):
         if m["user"] == viewer or v not in m["text"].lower() or not ASKING.search(m["text"]):
             continue
-        if any(x["user"] == viewer for x in win[i + 1:i + 4]):
+        reply = next((j for j in range(i + 1, min(i + 4, len(win))) if win[j]["user"] == viewer), None)
+        # if another question to me came before my reply, the reply answers that later question
+        if reply is not None and not any(x["user"] != viewer and v in x["text"].lower() and ASKING.search(x["text"]) for x in win[i + 1:reply]):
             continue
         text = m["text"] if len(m["text"]) <= 60 else m["text"][:57] + "..."
         out.append({"type": "question", "status": "open", "source": "rule", "owner": None, "targets": [viewer],

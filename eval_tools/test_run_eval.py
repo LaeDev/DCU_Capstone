@@ -82,12 +82,12 @@ class T(unittest.TestCase):
         summary, _ = R.run([self._gold_file()], [1, 2], 0.0, True, out, "files")
         o = summary["overall"]
         self.assertEqual(o["recall"]["mean"], 1.0)
-        # 렌터카(정답 '확인 필요')를 LLM이 '확정'으로 냄(발화자 2명이라 R2도 못 막음) -> 3개 중 2개, 치명 1, 흐리는 표현→확정 1
-        self.assertAlmostEqual(o["status_acc"]["mean"], 2 / 3, places=3)
-        self.assertEqual(o["critical_mislabel"]["mean"], 1)
-        self.assertEqual(o["hedge_confirmed"]["mean"], 1)
+        # LLM marks the rental car (gold 확인 필요) as 확정; R2 cannot catch it (two speakers), but R6 lowers it via the hedge reply in evidence
+        self.assertAlmostEqual(o["status_acc"]["mean"], 1.0, places=3)
+        self.assertEqual(o["critical_mislabel"]["mean"], 0)
+        self.assertEqual(o["hedge_confirmed"]["mean"], 0)
         self.assertEqual(o["status_acc"]["sd"], 0.0)
-        self.assertEqual(summary["status_confusion"]["확인 필요"]["확정"], 2)  # seed 2개 합
+        self.assertEqual(summary["status_confusion"]["확인 필요"]["확인 필요"], 2)  # summed over 2 seeds
         for f in ("S900_s1.json", "S900_s2.json", "summary.json", "summary.md"):
             self.assertTrue(os.path.exists(os.path.join(out, f)), f)
         self.assertIn("김기범", summary["per_creator"])

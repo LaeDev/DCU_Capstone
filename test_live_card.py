@@ -68,6 +68,39 @@ class Pipeline(unittest.TestCase):
         self.assertIn("my_asks", chris)  # 내가 요청했고 남이 맡은 일 -> '내가 요청한 것'
         self.assertNotIn("to_me", chris)
         self.assertIn("my_tasks", aya)
+    def test_card_rules(self):
+        win = [{"id": i, "user": u, "text": t} for i, (u, t) in enumerate([
+            ("A", "예산 10만 원 어때요?"), ("B", "좋아요"), ("C", "賛成"), ("A", "그럼 10만 원으로 확정!"),   # 0-3 confirmed
+            ("A", "train or car?"), ("B", "train"), ("C", "car"), ("D", "car"), ("E", "train"), ("B", "so 2-2, let's decide later"),  # 4-9 tie
+            ("A", "空港は電車?"), ("B", "たぶん電車"),                                            # 10-11 uncertain
+            ("A", "B, can you send the form?"), ("B", "Oops, not yet. I'll send it tomorrow"),  # 12-13 acceptance
+            ("A", "C, can you book the room?"), ("C", "前向きに検討します"),                      # 14-15 hedge reply
+            ("D", "dinner place — let's circle back on Monday"),                                 # 16 postponement
+            ("A", "다음에 밥 한번 먹어요"),                                                         # 17 chit-chat
+        ], start=1)]
+        items = [Item(type="decision", summary="예산", status="확정", evidence_ids=[1, 2, 3, 4, 10, 18]),  # evidence mixed with another topic's tie and chit-chat
+                 Item(type="decision", summary="이동", status="보류", evidence_ids=[5, 6, 7, 8, 9, 10]),
+                 Item(type="decision", summary="공항", status="확정", evidence_ids=[11, 12]),
+                 Item(type="question", summary="서류", status="미결", target_users=["B"], evidence_ids=[13, 14]),
+                 Item(type="task", summary="방 예약", status="확정", owner="C", evidence_ids=[15, 16])]
+        log = L.card_rules(items, win)
+        st = {it.summary: it.status for it in items}
+        self.assertEqual(st["예산"], "확정")          # an explicit confirm word survives a mixed-in tie (R4)
+        self.assertNotIn(18, items[0].evidence_ids)   # chit-chat dropped from evidence (R9)
+        self.assertEqual(st["이동"], "미결")          # tie -> 미결 (R4)
+        self.assertEqual(st["공항"], "미결")          # only 'たぶん' -> 미결 (R5)
+        self.assertEqual((items[3].type, items[3].status, items[3].owner), ("task", "확정", "B"))  # acceptance (R8)
+        self.assertEqual(st["방 예약"], "확인 필요")  # 前向きに検討します is not 확정 (R6)
+        added = [it for it in items[5:]]
+        self.assertEqual([(it.status, it.evidence_ids) for it in added], [("보류", [17])])  # postponement item (R7); chit-chat is not an item
+        self.assertTrue(any(l.startswith("R6") for l in log))
+
+    def test_unanswered_skips_reply_to_later_question(self):
+        win = [{"id": 1, "user": "Dana", "text": "Aya, which day works for you?"},
+               {"id": 2, "user": "Chris", "text": "Aya, can you prepare the Q&A?"},
+               {"id": 3, "user": "Aya", "text": "前向きに検討します"}]
+        self.assertEqual([r["evidence"] for r in L.unanswered_to(win, "Aya", "ja")], [[1]])  # Aya's reply answers the second question
+
     def test_unanswered_and_personalize(self):
         msgs = L.build_messages(L.load_rows(S.poc1_webhook.DB, "G1"), {}, True)
         rule = L.unanswered_to(msgs, "민수", "ko")
