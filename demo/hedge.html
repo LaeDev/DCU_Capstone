@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE 흐리는 표현</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:18px}
+.why .q{font-size:20px;font-weight:700;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+@media (max-width:900px){.row{grid-template-columns:1fr}}
+.case{margin-bottom:14px}
+.orig{font-size:19px;line-height:1.5}
+.verdict{display:inline-block;font-weight:700;border-radius:8px;padding:4px 12px;margin-top:10px;font-size:15px}
+.v-ok{color:var(--ok);background:var(--ok-bg)}.v-bad{color:var(--check);background:var(--check-bg)}.v-none{color:var(--hold);background:var(--hold-bg)}
+.view{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.view:first-child{border-top:0}
+.kind{font-size:12px;color:var(--sub);margin-left:6px}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px;font-size:14px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+ <h1>흐리는 말은 '확정'이 되면 안 됩니다</h1>
+ <p class="lead">번역하면 긍정처럼 읽히지만 실제로는 거절일 수도 있는 말입니다. CORE는 이런 말을 근거로 한 항목이 확정으로 올라가지 않게 막는 것을 최우선 지표로 둡니다.</p>
+ <div class="why">
+  <section class="panel"><div class="q">「前向きに検討します」</div><div class="muted">직역: "긍정적으로 검토하겠습니다" → 실제로는 완곡한 거절일 때가 많음</div></section>
+  <section class="panel"><div class="q">"다음에 밥 한번 먹어요"</div><div class="muted">인사치레. 약속이 정해진 것이 아님</div></section>
+  <section class="panel"><div class="q">"Let's circle back on that"</div><div class="muted">"나중에 다시 얘기하자" → 결정을 미룬 것</div></section>
+ </div>
+ <div class="bar" style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+  <h2 style="margin:0">이번 그룹 대화에서 찾은 흐리는 말</h2><span class="muted" id="state"></span>
+ </div>
+ <div id="cases"></div>
+</main>
+<script src="common.js"></script>
+<script>
+nav("hedge.html");
+const SAMPLE = "Yuki: 打ち上げの店、予約してもらえますか？\nAlex: Let's circle back on the venue next week.\n민수: 다음에 밥 한번 먹어요 ㅎㅎ\nYuki: 前向きに検討します";
+async function load() {
+ let d;
+ try { d = await api("/api/demo/cards"); } catch (e) { document.getElementById("state").textContent = "오류: " + e.message; return; }
+ const cards = Object.values(d.cards).filter(c => !c.error);
+ const ko = cards.find(c => c.items_ko) || {};
+ const hedged = d.messages.filter(m => m.hedges.length);
+ document.getElementById("state").textContent = cards.length ? `${hedged.length}개 · 카드 ${ago(d.at * 1000)} 기준` : "카드를 아직 만들지 않았습니다. 진행자 콘솔에서 '카드 미리 만들기'를 누르세요.";
+ const out = document.getElementById("cases");
+ if (!hedged.length) {
+  out.replaceChildren(el("section", {class: "panel"}, el("p", {}, "최근 대화에 흐리는 표현이 없습니다. 시험 모드라면 그룹방에 아래 메시지를 한 줄씩 보내 보세요."), el("pre", {}, SAMPLE)));
+  return;
+ }
+ out.replaceChildren(...hedged.map(m => {
+  const items = (ko.items_ko || []).filter(it => it.evidence_ids.includes(m.id));
+  const confirmed = items.some(it => it.status === "확정");
+  const verdict = !cards.length ? null : !items.length ? el("span", {class: "verdict v-none"}, "항목으로 뽑히지 않음 (잡담으로 봄)")
+   : confirmed ? el("span", {class: "verdict v-bad"}, "✗ 확정으로 표시됨 — 고쳐야 할 오류") : el("span", {class: "verdict v-ok"}, "✓ 확정으로 올리지 않음");
+  const views = [];
+  for (const c of cards) for (const s of c.sections) for (const it of s.items)
+   if (it.evidence.includes(m.id)) views.push(el("div", {class: "view"}, langChip(c.lang), el("span", {class: "who"}, c.viewer), " ", badge(it.status, c.lang), it.text));
+  return el("section", {class: "panel case"}, el("div", {class: "row"},
+   el("div", {}, el("div", {class: "muted"}, langChip(m.lang), m.user, ` · #${m.id}`), el("div", {class: "orig"}, highlight(m.text, m.hedges)), verdict,
+      ...items.map(it => el("div", {class: "muted", style: "margin-top:8px"}, badge(KO_KEY[it.status] || "open"), it.summary, el("span", {class: "kind"}, TYPE_KO[it.type] || it.type)))),
+   el("div", {}, el("h2", {}, "참여자마다 보이는 모습"), ...(views.length ? views : [el("div", {class: "muted"}, cards.length ? "카드에 나오지 않음" : "-")]))));
+ }));
+}
+load();
+setInterval(load, 10000);
+</script>
+</body>
+</html>

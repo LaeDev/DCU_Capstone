@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE 사람별 카드</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}}
+.chat{max-height:calc(100vh - 190px);overflow:auto;position:sticky;top:66px}
+.chat .msg{font-size:14px}
+.chat .id{color:var(--sub);font-size:12px;margin-right:4px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card h3{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:4px}
+.card h4{font-size:13px;color:var(--sub);margin:12px 0 4px;font-weight:600}
+.card h4:first-of-type{margin-top:0}
+.it{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.it:first-of-type{border-top:0}
+.src{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.ev{font-size:12px;color:var(--sub)}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.foot{font-size:12px;color:var(--sub);margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+ <h1>같은 대화, 사람마다 다른 카드</h1>
+ <p class="lead">그룹방의 최근 대화를 한 번 추출하고, 참여자마다 자기 언어·자기 기준으로 나눠 보여 줍니다.</p>
+ <div class="bar">
+  <button class="btn primary" id="warm" type="button">다시 만들기</button>
+  <span class="muted" id="state"></span>
+ </div>
+ <div class="wrap">
+  <section class="panel chat"><h2>원문 대화 <span class="muted" id="count"></span></h2><div id="chat"></div></section>
+  <div class="people" id="people"></div>
+ </div>
+</main>
+<script src="common.js"></script>
+<script>
+nav("cards.html");
+function card(c) {
+ const lang = c.lang || "ko";
+ const box = el("section", {class: "panel card"}, el("h3", {}, langChip(lang), c.viewer));
+ if (c.error) { box.append(el("p", {class: "err"}, "카드를 만들지 못했습니다: " + c.error)); return box; }
+ if (!c.sections.length) box.append(el("p", {class: "muted"}, "카드에 올릴 항목이 없습니다."));
+ for (const s of c.sections) {
+  box.append(el("h4", {}, (SEC[lang] || SEC.en)[s.key] || s.key));
+  for (const it of s.items) {
+   box.append(el("div", {class: "it"}, badge(it.status, lang), it.text, el("span", {class: "src"}, it.source === "rule" ? "규칙" : "LLM"),
+    it.evidence.length ? el("div", {class: "ev"}, "근거 #" + it.evidence.join(", #")) : null));
+  }
+ }
+ const sec = c.seconds || {};
+ box.append(el("div", {class: "foot"}, `추출 ${sec.extract ?? "-"}초` + (sec.translate ? ` · 번역 ${sec.translate}초` : "") + (c.warning ? ` · ${c.warning}` : "")));
+ return box;
+}
+let timer;
+async function load() {
+ let d;
+ try { d = await api("/api/demo/cards"); } catch (e) { document.getElementById("state").textContent = "오류: " + e.message; return; }
+ document.getElementById("count").textContent = `· ${d.messages.length}개`;
+ document.getElementById("chat").replaceChildren(...d.messages.map(m => el("div", {class: "msg"}, el("span", {class: "id"}, "#" + m.id), langChip(m.lang), el("span", {class: "who"}, m.user), highlight(m.text, m.hedges))));
+ const names = Object.keys(d.participants);
+ const order = names.filter(n => d.cards[n]).concat(Object.keys(d.cards).filter(n => !names.includes(n)));
+ document.getElementById("people").replaceChildren(...order.map(n => card(d.cards[n])));
+ const st = {idle: "아직 만든 카드가 없습니다. '다시 만들기'를 누르세요.", running: "만드는 중… " + d.progress, done: `준비됨 · ${ago(d.at * 1000)}`, error: "오류: " + d.progress}[d.status];
+ document.getElementById("state").textContent = st;
+ document.getElementById("warm").disabled = d.status === "running";
+ clearTimeout(timer);
+ if (d.status === "running") timer = setTimeout(load, 2000);
+}
+document.getElementById("warm").onclick = async () => {
+ try { await api("/api/demo/warm", {method: "POST"}); } catch (e) { document.getElementById("state").textContent = "오류: " + e.message; }
+ load();
+};
+load();
+</script>
+</body>
+</html>

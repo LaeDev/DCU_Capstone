@@ -143,6 +143,7 @@ def call_ollama(model, system, user, host, seed, schema=None, temperature=0):
     body = {"model": model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "format": (schema or Result).model_json_schema(), "stream": False, "think": False,
+            "keep_alive": "2h",  # 기본 5분이면 쉬는 동안 모델이 내려가 다음 호출이 느리다
             "options": {"temperature": temperature, "seed": seed, "num_ctx": 8192, "num_predict": 2048}}
     t = time.time()
     for attempt in (1, 2, 3):
