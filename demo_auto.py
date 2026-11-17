@@ -136,6 +136,9 @@ def main():
         else:
             log("[초기화] 건너뜀 - 서버가 꺼져 있음")
         wait_until(warm_at, a.base, "상태 확인·카드 만들기")
+        while dt.datetime.now() < demo and not status(a.base):  # server started late: keep waiting until the demo
+            log("[상태] 서버 꺼짐 - 켜지면 바로 카드를 만든다")
+            time.sleep(30)
     probs = check_status(status(a.base))
     for x in probs:
         log("[상태] " + x)
