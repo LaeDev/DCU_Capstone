@@ -219,10 +219,10 @@ async def demo_local_only(request: Request, call_next):
         host = request.client.host if request.client else ""
         if host not in LOCAL_HOSTS or "cf-connecting-ip" in request.headers or "x-forwarded-for" in request.headers:
             return JSONResponse({"detail": "시연 화면은 서버 컴퓨터에서만 열 수 있습니다"}, status_code=403)
-        resp = await call_next(request)
-        resp.headers["Cache-Control"] = "no-cache"  # 서버를 다시 켠 뒤 옛 화면이 캐시에서 나오지 않게
-        return resp
-    return await call_next(request)
+    resp = await call_next(request)
+    if p.startswith(("/demo", "/liff")):
+        resp.headers["Cache-Control"] = "no-cache"  # 서버를 다시 켠 뒤 옛 화면이 (LINE 앱 브라우저) 캐시에서 나오지 않게
+    return resp
 
 
 def latest_group():
@@ -279,6 +279,7 @@ def demo_status():
 
 
 def _warm(g):
+    live_card._EXTRACT_CACHE.clear()  # '다시 만들기'는 추출부터 새로 (결과가 이상할 때 다시 뽑기)
     try:
         people = live_card.participants(group_messages(g))
         cards = {}

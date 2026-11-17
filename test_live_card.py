@@ -142,6 +142,13 @@ class Api(unittest.TestCase):
         self.assertEqual(self.c.get("/demo/", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
         self.assertEqual(self.c.get("/api/demo/cards").status_code, 200)
 
+    def test_warm_rerolls_extraction(self):
+        L._EXTRACT_CACHE["old"] = "stale"
+        S._warm("G1")
+        self.assertNotIn("old", L._EXTRACT_CACHE)  # '카드 미리 만들기'를 다시 누르면 추출부터 새로
+        self.assertEqual(S.DEMO["status"], "done")
+        self.assertEqual(set(S.DEMO["cards"]), {"민수", "Alex", "Yuki", "Emma"})
+
     def test_no_group(self):
         S.verify_token = lambda tok: {"user_id": "U_none", "display_name": "x"}
         self.assertEqual(self.c.post("/api/live/me", json={"access_token": "t"}).status_code, 404)
