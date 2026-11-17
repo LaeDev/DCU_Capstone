@@ -31,20 +31,23 @@ KANJI = re.compile(r"[\u4e00-\u9fff]")
 LATIN = re.compile(r"[A-Za-z]")
 SPEAKER = re.compile(r"^\s*([^\s:\uff1a\[\]]{1,20})\s*[:\uff1a]\s*(\S.*)$", re.S)
 STATUS_KEY = {"확정": "confirmed", "미결": "open", "보류": "hold", "확인 필요": "check"}
-LANG_NAME = {"ja": "일본어", "en": "영어"}
-ASKING = re.compile(r"[?\uff1f]|주세요|줄 수 있|해줄래|해 줄래|ください|お願い|can you|could you|would you|please", re.I)
+LANG_NAME = {"ja": "일본어", "en": "영어", "zh": "중국어(간체)"}
+ASKING = re.compile(r"[?\uff1f]|주세요|줄 수 있|해줄래|해 줄래|ください|お願い|can you|could you|would you|please|请|麻烦|能不能|帮我", re.I)
 UNANSWERED = {"ko": "{who}이(가) 나에게 물었는데 아직 답하지 않았어요: \u201c{text}\u201d",
               "ja": "{who}さんからの質問・依頼にまだ返事していません：\u300c{text}\u300d",
-              "en": "{who} asked you something and you haven't replied yet: \u201c{text}\u201d"}
+              "en": "{who} asked you something and you haven't replied yet: \u201c{text}\u201d",
+              "zh": "{who}\u95ee\u4e86\u4f60\u95ee\u9898\u6216\u63d0\u4e86\u8bf7\u6c42\uff0c\u4f60\u8fd8\u6ca1\u6709\u56de\u590d\uff1a\u201c{text}\u201d"}
 
 
 # 흐리는 표현: 번역하면 '확정'처럼 읽히기 쉬운 말 (시연 화면 강조용. 판정은 LLM·규칙이 한다)
 HEDGE = re.compile(r"前向きに検討|検討(?:します|しておきます|させて)|善処します|考えておきます|また今度|機会があれば|行けたら行く"
                    r"|다음에 (?:밥|한번|봐요|보자)|언제 (?:밥|한번)|생각해 ?볼게|검토해 ?볼게|나중에 (?:얘기|보자|봐요)|가능하면|될 수도"
-                   r"|circle back|we'?ll see|let me think|maybe (?:later|next time)|i'?ll (?:consider|think about)|if i can", re.I)
+                   r"|circle back|we'?ll see|let me think|maybe (?:later|next time)|i'?ll (?:consider|think about)|if i can"
+                   r"|考虑(?:一下|考虑|看看)|研究(?:一下|研究)|再看看|再说吧|看情况|改天|有机会|尽量", re.I)
 # 번역 용어집: 대화 문맥으로도 못 고친 오역(뒤풀이 -> ブッフェ)을 고정한다
 GLOSSARY = {"ja": {"뒤풀이": "打ち上げ", "회식": "飲み会", "리허설": "リハーサル", "세미나실": "セミナー室", "발표 자료": "発表資料", "회비": "会費"},
-            "en": {"뒤풀이": "after-party", "회식": "team dinner", "리허설": "rehearsal", "세미나실": "seminar room", "발표 자료": "presentation slides", "회비": "fee"}}
+            "en": {"뒤풀이": "after-party", "회식": "team dinner", "리허설": "rehearsal", "세미나실": "seminar room", "발표 자료": "presentation slides", "회비": "fee"},
+            "zh": {"뒤풀이": "庆功宴", "회식": "聚餐", "리허설": "彩排", "세미나실": "研讨室", "발표 자료": "演示文稿", "회비": "会费"}}
 
 
 def hedge_phrases(text):
@@ -52,13 +55,19 @@ def hedge_phrases(text):
 
 
 # Patterns for status rules R4-R9. Label guide: tie=미결, only uncertain replies=미결, hedge reply=확인 필요, explicit postponement=보류, explicit acceptance=확정
-TIE = re.compile(r"(?<![\d:])(\d+)\s*[:\-–]\s*\1(?![\d:])|\btied?\b|동률|同数|引き分け", re.I)
-UNCERTAIN = re.compile(r"たぶん|多分|かも|\bmaybe\b|\bprobably\b|\bperhaps\b|\bI guess\b|아마", re.I)
-CONFIRM_WORD = re.compile(r"확정|confirmed|\bagreed\b|決定|確定|決まり", re.I)
-HEDGE_REPLY = re.compile(r"検討(?:します|しておきます|させて)|善処します|考えておきます|we'?ll see|let me think|i'?ll think about|생각해 ?볼게|검토해 ?볼게", re.I)
-POSTPONE = re.compile(r"circle back|(?:decide|talk|discuss)\w* (?:\w+ )?later|나중에 (?:정|얘기|다시)|다음에 다시|[월화수목금토일]요일에 다시|改めて|後で決め", re.I)
-SOCIAL = re.compile(r"밥|ご飯|飯|coffee|drinks?\b|lunch|dinner", re.I)  # social chit-chat ('let's grab a meal sometime') is not an item
-COMMIT = re.compile(r"\bI'?ll\b|\bI will\b|할게|하겠습니다|やります|まとめます|送ります|予約します|確認します|担当します", re.I)
+TIE = re.compile(r"(?<![\d:])(\d+)\s*[:\-–]\s*\1(?![\d:])|\btied?\b|동률|同数|引き分け|平票|打平", re.I)
+UNCERTAIN = re.compile(r"たぶん|多分|かも|\bmaybe\b|\bprobably\b|\bperhaps\b|\bI guess\b|아마|也许|大概|可能", re.I)
+# zh: bare 确定 also means 'are you sure?', so only the settled forms count
+CONFIRM_WORD = re.compile(r"확정|confirmed|\bagreed\b|決定|確定|決まり|确定了|定了|就这么定|决定了", re.I)
+# zh: 再说吧 after a time word (以后/回头/改天/下次/晚点再说吧) is a postponement, not a hedge
+HEDGE_REPLY = re.compile(r"検討(?:します|しておきます|させて)|善処します|考えておきます|we'?ll see|let me think|i'?ll think about|생각해 ?볼게|검토해 ?볼게"
+                         r"|考虑(?:一下|考虑|看看|的)|研究(?:一下|研究)|再看看|(?<![后头天次点])再说吧|看情况", re.I)
+POSTPONE = re.compile(r"circle back|(?:decide|talk|discuss)\w* (?:\w+ )?later|나중에 (?:정|얘기|다시)|다음에 다시|[월화수목금토일]요일에 다시|改めて|後で決め"
+                      r"|(?:以后|回头|改天|下次|晚点)再(?:说|定|决定|讨论|聊)|周[一二三四五六日天]再", re.I)
+SOCIAL = re.compile(r"밥|ご飯|飯|coffee|drinks?\b|lunch|dinner|吃饭|吃个饭|喝咖啡|喝一杯|喝酒", re.I)  # social chit-chat ('let's grab a meal sometime') is not an item
+# zh: 我来 but not 我来不了 (can't come); 我会 but not 我会考虑 (hedge)
+COMMIT = re.compile(r"\bI'?ll\b|\bI will\b|할게|하겠습니다|やります|まとめます|送ります|予約します|確認します|担当します"
+                    r"|我来(?!不)|我会(?!考虑)|交给我|我负责|没问题", re.I)
 
 
 def chit(t):
@@ -139,7 +148,10 @@ def detect_lang(text):
     h, k, c, l = len(HANGUL.findall(text)), len(KANA.findall(text)), len(KANJI.findall(text)), len(LATIN.findall(text))
     if h + k + c + l == 0:
         return None
-    return max((h, "ko"), (k + c, "ja"), (l * 0.5, "en"))[1]
+    # ponytail: Han without any kana counts as Chinese, so a kanji-only Japanese line ('了解') reads as zh;
+    # participants() takes each person's majority language, which absorbs the odd line
+    han = (k + c, "ja") if k else (c, "zh")
+    return max((h, "ko"), han, (l * 0.5, "en"))[1]
 
 
 def load_rows(db, group_id):
@@ -296,7 +308,7 @@ def translate(texts, lang, names=(), context=()):
         return texts, None
     n = len(texts)
     src, order = protect_names(texts, names)
-    system = (f"너는 번역기다. 주어진 한국어 문장 목록을 {LANG_NAME[lang]}로 번역한다. <0>, <1> 같은 표시는 사람 이름이니 그대로 둔다. 숫자, 금액과 통화 단위(원, ウォン, won)는 원문 그대로 둔다. "
+    system = (f"너는 번역기다. 주어진 한국어 문장 목록을 {LANG_NAME[lang]}로 번역한다. <0>, <1> 같은 표시는 사람 이름이니 그대로 둔다. 숫자, 금액과 통화 단위(원, ウォン, won, 韩元)는 원문 그대로 둔다. "
               "확정·보류·미결·확인 필요 같은 상태를 바꾸지 마라. 확정된 내용을 추측이나 완곡한 표현으로 바꾸지 마라. 같은 개수, 같은 순서로 번역문만 넣는다."
               " 다음 단어는 반드시 이렇게 번역한다: " + ", ".join(f"{k} -> {v}" for k, v in GLOSSARY[lang].items()) + ".")
     payload = src
