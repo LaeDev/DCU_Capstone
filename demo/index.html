@@ -88,6 +88,7 @@ function drawSteps() {
 document.getElementById("clear").onclick = () => { done = {}; try { localStorage.removeItem(KEY); } catch (e) {} drawSteps(); };
 drawSteps();
 
+let lastTunnel = null;
 function tile(title, state, value, note) {
  return el("section", {class: "panel tile"}, el("h2", {}, el("span", {class: "dot " + state}), title), el("div", {class: "v"}, value), el("div", {class: "muted"}, note));
 }
@@ -109,13 +110,20 @@ async function refresh() {
        {idle: "아직 안 만듦", running: "만드는 중", done: "준비됨", error: "오류"}[s.demo.status], (s.demo.progress || "") + ` · 카드 연 기록 ${s.card_opens}개`),
  );
  const urls = document.getElementById("urls");
- if (!tun) urls.replaceChildren("tunnel.log 에서 터널 주소를 찾지 못했습니다. start_poc_server.ps1 -TunnelOnly 로 켜세요.");
+ const sig = tun ? tun.url + tun.log_modified : "";
+ if (sig === lastTunnel) { /* 그대로: 복사 버튼을 누르는 중에 다시 그리지 않는다 */ }
+ else if ((lastTunnel = sig, !tun)) urls.replaceChildren("tunnel.log 에서 터널 주소를 찾지 못했습니다. start_poc_server.ps1 -TunnelOnly 로 켜세요.");
  else {
   const rows = [["Webhook URL", tun.url + "/callback"], ["LIFF 라이브 카드", tun.url + "/liff/live.html"], ["LIFF 쇼케이스", tun.url + "/liff/card.html"], ["LIFF WebGPU", tun.url + "/liff/webgpu.html"]];
   urls.replaceChildren(...rows.map(([k, v]) => {
    const b = el("button", {class: "btn", type: "button", style: "padding:3px 10px;font-size:13px"}, "복사");
-   b.onclick = async () => { try { await navigator.clipboard.writeText(v); b.textContent = "복사됨"; } catch (e) { b.textContent = "직접 선택"; } setTimeout(() => b.textContent = "복사", 1500); };
-   return el("div", {class: "copy"}, el("span", {}, k), el("code", {}, v), b);
+   const code = el("code", {}, v);
+   b.onclick = async () => {
+    try { await navigator.clipboard.writeText(v); b.textContent = "복사됨"; }
+    catch (e) { getSelection().selectAllChildren(code); b.textContent = "Ctrl+C"; }  // 클립보드가 막히면 글자를 선택해 둔다
+    setTimeout(() => b.textContent = "복사", 2000);
+   };
+   return el("div", {class: "copy"}, el("span", {}, k), code, b);
   }), el("div", {class: "muted", style: "margin-top:6px"}, `tunnel.log 수정 ${ago(tun.log_modified * 1000)} — 터널을 다시 켰다면 주소가 바뀌었는지 확인`));
  }
  const rec = document.getElementById("recent");

@@ -219,6 +219,9 @@ async def demo_local_only(request: Request, call_next):
         host = request.client.host if request.client else ""
         if host not in LOCAL_HOSTS or "cf-connecting-ip" in request.headers or "x-forwarded-for" in request.headers:
             return JSONResponse({"detail": "시연 화면은 서버 컴퓨터에서만 열 수 있습니다"}, status_code=403)
+        resp = await call_next(request)
+        resp.headers["Cache-Control"] = "no-cache"  # 서버를 다시 켠 뒤 옛 화면이 캐시에서 나오지 않게
+        return resp
     return await call_next(request)
 
 
