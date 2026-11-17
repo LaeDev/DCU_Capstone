@@ -1,4 +1,4 @@
-"""시나리오 100개의 작성자(33/33/34)와 교차 정답 표시자(작성자가 아닌 2명)를 배정한다.
+"""시나리오 120개의 작성자(40/40/40)와 교차 정답 표시자(작성자가 아닌 2명)를 배정한다.
 
 실행: python eval_tools/assign.py            -> eval_data/assignments.csv
 """
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import MEMBERS, paths  # noqa: E402
 
 
-def assignments(n=100, members=MEMBERS):
+def assignments(n=120, members=MEMBERS):
     base, extra = divmod(n, len(members))
     counts = [base + (1 if i >= len(members) - extra else 0) for i in range(len(members))]  # 33, 33, 34
     rows, k = [], 1
@@ -26,7 +26,7 @@ def assignments(n=100, members=MEMBERS):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--n", type=int, default=120)
     ap.add_argument("--root", default=None)
     a = ap.parse_args()
     rows = assignments(a.n)
