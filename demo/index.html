@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE 진행자 콘솔</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+.tile .v{font-size:22px;font-weight:700;margin:2px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:var(--sub);vertical-align:1px}
+.dot.ok{background:var(--accent)}.dot.bad{background:var(--check)}.dot.warn{background:#e0a100}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.copy{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.copy:first-of-type{border-top:0}
+.copy code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;background:var(--bg);padding:4px 8px;border-radius:6px}
+.copy span{width:118px;flex:none;color:var(--sub)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.steps label{flex:1;cursor:pointer}
+.steps .when{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-ink);min-width:62px}
+.steps input:checked + label{color:var(--sub);text-decoration:line-through}
+#log{font-size:14px;margin-top:8px;min-height:20px}
+</style>
+</head>
+<body>
+<main>
+ <h1>진행자 콘솔</h1>
+ <p class="lead">시연 전에 이 화면에서 상태를 확인하세요. 5초마다 새로 고칩니다. 이 화면은 서버 컴퓨터에서만 열립니다.</p>
+ <div class="top" id="tiles"></div>
+ <div class="cols">
+  <div class="grid">
+   <section class="panel">
+    <h2>LINE Developers 콘솔에 붙여 넣을 주소</h2>
+    <div id="urls" class="muted">터널 주소를 찾는 중…</div>
+   </section>
+   <section class="panel">
+    <h2>준비 작업</h2>
+    <div class="actions">
+     <button class="btn primary" id="warm" type="button">카드 미리 만들기</button>
+     <button class="btn" id="reset" type="button">리허설 기록 초기화</button>
+     <a class="btn" href="cards.html">사람별 카드 보기 →</a>
+    </div>
+    <div id="log" class="muted"></div>
+   </section>
+   <section class="panel">
+    <h2>최근 받은 메시지 (최신 그룹)</h2>
+    <div id="recent" class="muted">-</div>
+   </section>
+  </div>
+  <section class="panel">
+   <h2>시연 순서 <button class="btn" id="clear" type="button" style="float:right;padding:3px 10px;font-size:13px">체크 지우기</button></h2>
+   <ol class="steps" id="steps"></ol>
+  </section>
+ </div>
+</main>
+<script src="common.js"></script>
+<script>
+nav("index.html");
+const STEPS = [
+ ["T-60", "터널은 한 번만 켜기. 왼쪽 주소 4개를 LINE 콘솔에 붙여 넣고 Webhook의 Verify 누르기"],
+ ["T-60", "새 셸에서 시크릿·LIFF ID 환경변수를 넣고 8000번 서버 재시작 (터널은 그대로)"],
+ ["T-45", "위 상태가 모두 초록인지 확인 (Ollama·모델 로드·환경변수·터널)"],
+ ["T-30", "리허설 기록 초기화 (또는 새 그룹방에 봇 초대)"],
+ ["T-15", "그룹방에 시연 대본 메시지 보내기 → 최근 메시지에 들어오는지 확인"],
+ ["T-10", "카드 미리 만들기 → 사람별 카드 화면 확인"],
+ ["T-5", "휴대폰에서 LIFF 카드를 한 번 열어 보기 (로그인 확인)"],
+ ["시연", "① 그룹방 대화 → ② 휴대폰 LIFF 카드 → ③ 사람별 카드 비교"],
+ ["시연", "④ 흐리는 표현이 '확정'으로 바뀌지 않는 것 → ⑤ 평가 결과"],
+];
+const KEY = "core-demo-steps";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
+function drawSteps() {
+ const ol = document.getElementById("steps"); ol.replaceChildren();
+ STEPS.forEach(([when, text], i) => {
+  const id = "s" + i;
+  const box = el("input", {type: "checkbox", id});
+  box.checked = !!done[i];
+  box.onchange = () => { done[i] = box.checked; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+  ol.append(el("li", {}, box, el("label", {for: id}, el("span", {class: "when"}, when), text)));
+ });
+}
+document.getElementById("clear").onclick = () => { done = {}; try { localStorage.removeItem(KEY); } catch (e) {} drawSteps(); };
+drawSteps();
+
+function tile(title, state, value, note) {
+ return el("section", {class: "panel tile"}, el("h2", {}, el("span", {class: "dot " + state}), title), el("div", {class: "v"}, value), el("div", {class: "muted"}, note));
+}
+
+async function refresh() {
+ let s;
+ try { s = await api("/api/demo/status"); }
+ catch (e) { document.getElementById("tiles").replaceChildren(tile("서버", "bad", "응답 없음", e.message)); return; }
+ const o = s.ollama, loaded = (o.loaded || []).find(m => m.name === s.model);
+ const envOk = Object.values(s.env).every(Boolean), missing = Object.entries(s.env).filter(([, v]) => !v).map(([k]) => k);
+ const g = s.groups[0];
+ const tun = s.tunnel;
+ document.getElementById("tiles").replaceChildren(
+  tile("Ollama", !o.up ? "bad" : loaded ? "ok" : "warn", !o.up ? "꺼짐" : loaded ? "모델 올라옴" : "켜짐 · 모델 대기",
+       !o.up ? "start_ollama.ps1 실행" : loaded ? `${s.model} · VRAM ${loaded.vram_mb.toLocaleString()} MB` : `${s.model} — '카드 미리 만들기'로 올리기`),
+  tile("LINE 설정", envOk ? "ok" : "bad", envOk ? "환경변수 4개 있음" : `${missing.length}개 없음`, envOk ? (s.prefix_mode ? "시험 모드 켬 (이름: 내용)" : "시험 모드 끔") : missing.join(", ")),
+  tile("메시지", g ? "ok" : "warn", g ? `${g.count.toLocaleString()}개` : "0개", g ? `마지막 수신 ${ago(g.last_ts)} · 그룹 ${s.groups.length}개` : "그룹방에 메시지를 보내 보세요"),
+  tile("카드", s.demo.status === "done" ? "ok" : s.demo.status === "running" ? "warn" : s.demo.status === "error" ? "bad" : "",
+       {idle: "아직 안 만듦", running: "만드는 중", done: "준비됨", error: "오류"}[s.demo.status], (s.demo.progress || "") + ` · 카드 연 기록 ${s.card_opens}개`),
+ );
+ const urls = document.getElementById("urls");
+ if (!tun) urls.replaceChildren("tunnel.log 에서 터널 주소를 찾지 못했습니다. start_poc_server.ps1 -TunnelOnly 로 켜세요.");
+ else {
+  const rows = [["Webhook URL", tun.url + "/callback"], ["LIFF 라이브 카드", tun.url + "/liff/live.html"], ["LIFF 쇼케이스", tun.url + "/liff/card.html"], ["LIFF WebGPU", tun.url + "/liff/webgpu.html"]];
+  urls.replaceChildren(...rows.map(([k, v]) => {
+   const b = el("button", {class: "btn", type: "button", style: "padding:3px 10px;font-size:13px"}, "복사");
+   b.onclick = async () => { try { await navigator.clipboard.writeText(v); b.textContent = "복사됨"; } catch (e) { b.textContent = "직접 선택"; } setTimeout(() => b.textContent = "복사", 1500); };
+   return el("div", {class: "copy"}, el("span", {}, k), el("code", {}, v), b);
+  }), el("div", {class: "muted", style: "margin-top:6px"}, `tunnel.log 수정 ${ago(tun.log_modified * 1000)} — 터널을 다시 켰다면 주소가 바뀌었는지 확인`));
+ }
+ const rec = document.getElementById("recent");
+ rec.replaceChildren(...(s.recent.length ? s.recent.map(m => el("div", {class: "msg"}, langChip(m.lang), el("span", {class: "who"}, m.user), highlight(m.text, m.hedges), el("span", {class: "muted"}, "  " + ago(m.ts)))) : ["아직 없음"]));
+ document.getElementById("warm").disabled = s.demo.status === "running";
+}
+
+document.getElementById("warm").onclick = async () => {
+ const log = document.getElementById("log");
+ try { await api("/api/demo/warm", {method: "POST"}); log.textContent = "시작했습니다. 참여자 수 × 약 10초 걸립니다."; }
+ catch (e) { log.textContent = "실패: " + e.message; }
+ refresh();
+};
+document.getElementById("reset").onclick = async () => {
+ if (!confirm("두 DB를 logs/backup_* 에 백업한 뒤, '카드를 연 시각' 기록과 미리 만든 카드를 지웁니다. 메시지는 지우지 않습니다. 계속할까요?")) return;
+ const log = document.getElementById("log");
+ try { const r = await api("/api/demo/reset", {method: "POST"}); log.textContent = `초기화했습니다. 카드 연 기록 ${r.card_opens_cleared}개 삭제 · 백업 ${r.backup}`; }
+ catch (e) { log.textContent = "실패: " + e.message; }
+ refresh();
+};
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

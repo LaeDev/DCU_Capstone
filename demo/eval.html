@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE 평가 결과</title>
+<link rel="stylesheet" href="demo.css">
+<style>
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px}
+.big{font-size:30px;font-weight:800;margin:2px 0}
+.big small{font-size:16px;color:var(--sub);font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+.chart h2 small{font-weight:400}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.br .track{height:18px;background:var(--bar2);border-radius:4px;overflow:hidden}
+.br .fill{height:100%;background:var(--bar);border-radius:4px}
+.br .fill.rule-off{background:var(--sub)}
+.br .num{text-align:right;font-variant-numeric:tabular-nums}
+.br .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sep{height:8px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--sub);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.caveat{margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+ <h1>평가 결과: 규칙·다수결·temperature 비교</h1>
+ <p class="lead"><label for="run">실행 </label><select id="run" class="btn" style="padding:4px 8px;font-size:14px"></select> <span id="lead">불러오는 중…</span></p>
+ <div class="heads" id="heads"></div>
+ <div class="charts" id="charts"></div>
+ <section class="panel caveat"><h2>주의</h2>
+  <div class="muted">PoC 대화 2개(정답 18개)로 잰 값이라 결론이 아닙니다. 팀이 쓰는 평가 시나리오 100개가 모이면 같은 도구로 다시 재고, 평가용 30개는 최종 평가(14·15주)에 한 번만 엽니다.
+  같은 temperature 안의 조건은 모두 같은 LLM 출력을 쓰므로, 규칙 켬/끔 차이는 규칙 효과만 보여 줍니다.</div></section>
+</main>
+<script src="common.js"></script>
+<script>
+nav("eval.html");
+const METRICS = [
+ ["status_acc", "상태 정확도", "높을수록 좋음", 1, v => v.toFixed(2)],
+ ["critical_mislabel", "치명적 오표시 (대화당)", "낮을수록 좋음 · 확정이 아닌 것을 확정으로", null, v => v.toFixed(2)],
+ ["person_acc", "담당자·대상 정확도", "높을수록 좋음", 1, v => v.toFixed(2)],
+ ["seconds", "걸린 시간 (초)", "다수결은 seed 3번 합", null, v => v.toFixed(0)],
+];
+const label = r => `T ${r.temperature} · ${r.vote ? "다수결" : "단일"} · 규칙 ${r.use_rule ? "켬" : "끔"}`;
+const m = (r, k) => r.overall[k] && r.overall[k].mean;
+const sel = document.getElementById("run");
+sel.onchange = () => load(sel.value);
+async function load(run) {
+ let d;
+ try { d = await api("/api/demo/eval" + (run ? "?run=" + encodeURIComponent(run) : "")); } catch (e) { document.getElementById("lead").textContent = e.message; return; }
+ sel.replaceChildren(...d.runs.map(r => { const o = el("option", {value: r.name}, `${r.name} (조건 ${r.rows}개)`); o.selected = r.name === d.run; return o; }));
+ const rows = d.rows;
+ document.getElementById("lead").textContent = `모델 ${d.meta.model} · seed ${d.meta.seeds.join(",")} · 파일 ${d.meta.files.length}개 · LLM 호출 ${d.meta.llm_calls}번 · ${d.path}`;
+ const tMax = Math.max(...rows.map(r => r.temperature));
+ const on = rows.find(r => r.temperature === tMax && !r.vote && r.use_rule), off = rows.find(r => r.temperature === tMax && !r.vote && !r.use_rule);
+ const heads = document.getElementById("heads"); heads.replaceChildren();
+ if (on && off) {
+  const d1 = m(on, "status_acc") - m(off, "status_acc"), d2 = m(on, "person_acc") - m(off, "person_acc");
+  heads.append(
+   el("section", {class: "panel"}, el("h2", {}, `미답 질문 규칙 효과 · 상태 정확도 (T ${tMax})`), el("div", {class: "big"}, `${m(off, "status_acc").toFixed(2)} → ${m(on, "status_acc").toFixed(2)} `, el("small", {}, `${d1 >= 0 ? "+" : ""}${d1.toFixed(2)}`))),
+   el("section", {class: "panel"}, el("h2", {}, `미답 질문 규칙 효과 · 담당자·대상 (T ${tMax})`), el("div", {class: "big"}, `${m(off, "person_acc").toFixed(2)} → ${m(on, "person_acc").toFixed(2)} `, el("small", {}, `${d2 >= 0 ? "+" : ""}${d2.toFixed(2)}`))),
+   el("section", {class: "panel"}, el("h2", {}, "흐리는 표현 → 확정 (대화당)"), el("div", {class: "big"}, `${m(on, "hedge_confirmed").toFixed(2)} `, el("small", {}, "0이 목표"))));
+ }
+ const charts = document.getElementById("charts"); charts.replaceChildren();
+ for (const [k, name, hint, max, f] of METRICS) {
+  const top = max || Math.max(...rows.map(r => m(r, k) || 0)) || 1;
+  const box = el("section", {class: "panel chart"}, el("h2", {}, name + " ", el("small", {}, "· " + hint)));
+  let lastT = null;
+  for (const r of rows) {
+   if (lastT !== null && r.temperature !== lastT) box.append(el("div", {class: "sep"}));
+   lastT = r.temperature;
+   const v = m(r, k), sd = r.overall[k] && r.overall[k].sd;
+   box.append(el("div", {class: "br"}, el("span", {class: "lab", title: label(r)}, label(r)),
+    el("div", {class: "track"}, el("div", {class: "fill" + (r.use_rule ? "" : " rule-off"), style: `width:${v == null ? 0 : Math.max(1, v / top * 100)}%`})),
+    el("span", {class: "num"}, v == null ? "-" : f(v) + (sd ? ` ±${f(sd)}` : ""))));
+  }
+  box.append(el("div", {class: "legend"}, el("span", {}, el("i", {style: "background:var(--bar)"}), "규칙 켬"), el("span", {}, el("i", {style: "background:var(--sub)"}), "규칙 끔")));
+  charts.append(box);
+ }
+}
+load();
+</script>
+</body>
+</html>

@@ -20,7 +20,8 @@ from poc2_extract import Item, build_prompt
 from poc2_v2 import SYSTEM_V3, Result3, apply_rules, call_ollama
 
 MODEL = os.environ.get("CARD_MODEL", "qwen3:8b")
-HOST = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+# localhost 로 쓰면 Windows가 IPv6(::1)부터 시도해 요청마다 약 2초를 기다린다 (Ollama는 127.0.0.1 에서만 받음)
+HOST = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MAX_MESSAGES = 60
 RECENT = 40
 

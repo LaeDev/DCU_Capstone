@@ -337,13 +337,17 @@ def demo_reset():
 
 
 @app.get("/api/demo/eval")
-def demo_eval():
-    runs = glob.glob(os.path.join(HERE, "eval_runs", "*", "compare.json"))
+def demo_eval(run: str | None = None):
+    """run 을 안 주면 조건이 가장 많은 실행(같으면 최신)을 보여 준다."""
+    runs = {}
+    for p in glob.glob(os.path.join(HERE, "eval_runs", "*", "compare.json")):
+        with open(p, encoding="utf-8") as f:
+            runs[os.path.basename(os.path.dirname(p))] = (json.load(f), os.path.getmtime(p))
     if not runs:
         raise HTTPException(404, "eval_runs 에 compare.json 이 없습니다 (run_eval.py --compare 먼저)")
-    path = max(runs, key=os.path.getmtime)
-    with open(path, encoding="utf-8") as f:
-        return {"path": os.path.relpath(path, HERE), **json.load(f)}
+    name = run if run in runs else max(runs, key=lambda k: (len(runs[k][0]["rows"]), runs[k][1]))
+    listing = [{"name": k, "rows": len(v[0]["rows"]), "modified": v[1]} for k, v in sorted(runs.items(), key=lambda kv: -kv[1][1])]
+    return {"run": name, "runs": listing, "path": f"eval_runs/{name}/compare.json", **runs[name][0]}
 
 
 app.mount("/demo", StaticFiles(directory=os.path.join(HERE, "demo"), html=True), name="demo")
