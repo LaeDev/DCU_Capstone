@@ -1,0 +1,50 @@
+{
+  "scenario_id": "S049",
+  "creator": "김기범",
+  "topic": "다국적 마케팅팀이 신제품 런칭 캠페인과 SNS 일정을 준비하는 방",
+  "participants": {"다은": "ko", "Lucas": "en", "陽菜": "ja", "周杰": "zh", "吴婷": "zh"},
+  "messages": [
+    {"id": 1, "user": "다은", "text": "런칭 슬로건 후보 A: 'Made for Every Desk' / B: 'Work, Unbound' 투표해 주세요!"},
+    {"id": 2, "user": "Lucas", "text": "A for sure", "reply_to": 1},
+    {"id": 3, "user": "陽菜", "text": "Aがいいです", "reply_to": 1},
+    {"id": 4, "user": "周杰", "text": "我投B", "reply_to": 1},
+    {"id": 5, "user": "吴婷", "text": "A比较好翻译"},
+    {"id": 6, "user": "다은", "text": "A 3표 B 1표, 슬로건 A로 갑니다! 투표 종료 🙌"},
+    {"id": 7, "user": "다은", "text": "陽菜さん, 일본용 해시태그 몇 개 만들어 줄 수 있어요?", "mentions": ["陽菜"]},
+    {"id": 8, "user": "陽菜", "text": "はい、やっておきます！明日までに5個くらい", "reply_to": 7},
+    {"id": 9, "user": "周杰", "text": "Lucas，网红合作的预算批下来了吗？", "mentions": ["Lucas"]},
+    {"id": 10, "user": "Lucas", "text": "maybe next quarter? honestly not sure, finance is being weird about it", "reply_to": 9},
+    {"id": 11, "user": "吴婷", "text": "品牌手册的最新版谁有？发我一下"},
+    {"id": 12, "user": "周杰", "text": "微博发帖时间要定一下，晚上8点还是中午12点"},
+    {"id": 13, "user": "다은", "text": "중국 쪽은 周杰님이 제일 잘 아시니까.."},
+    {"id": 14, "user": "周杰", "text": "这个下周再定吧，我想先看一下上次campaign的数据", "reply_to": 12},
+    {"id": 15, "user": "다은", "text": "넵 다음 주에 다시 봐요"},
+    {"id": 16, "user": "Lucas", "text": "다은, how many ad creatives are we making total?", "mentions": ["다은"]},
+    {"id": 17, "user": "다은", "text": "아마 10개? 디자인팀 확인해 볼게요", "reply_to": 16},
+    {"id": 18, "user": "陽菜", "text": "オフラインのローンチイベントもやりますか？"},
+    {"id": 19, "user": "Lucas", "text": "I think online only is enough", "reply_to": 18},
+    {"id": 20, "user": "周杰", "text": "上海那边可以办一场线下的", "reply_to": 18},
+    {"id": 21, "user": "陽菜", "text": "うーん、どうでしょう"},
+    {"id": 22, "user": "다은", "text": "디자인팀 확인했어요! 광고 소재 12개로 확정입니다", "reply_to": 16},
+    {"id": 23, "user": "Lucas", "text": "perfect 👌"},
+    {"id": 24, "user": "吴婷", "text": "好的"},
+    {"id": 25, "user": "陽菜", "text": "了解です！"},
+    {"id": 26, "user": "周杰", "text": "改天请大家喝奶茶🧋"},
+    {"id": 27, "user": "다은", "text": "오 콜 ㅋㅋ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 6], "description": "런칭 슬로건(A/B)"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "일본용 해시태그 제작"},
+    {"gid": "I3", "anchor_ids": [9, 10], "description": "인플루언서 협업 예산에 대한 Lucas의 답"},
+    {"gid": "I4", "anchor_ids": [12, 14, 15], "description": "웨이보 게시 시간대"},
+    {"gid": "I5", "anchor_ids": [16, 17, 22], "description": "Lucas가 다은에게 물은 광고 소재 총 개수"},
+    {"gid": "I6", "anchor_ids": [11], "description": "최신 브랜드 가이드 파일에 대한 吴婷의 요청"},
+    {"gid": "I7", "anchor_ids": [18, 19, 20, 21], "description": "오프라인 런칭 이벤트 개최"}
+  ],
+  "hedges": [
+    {"message_id": 10, "expression": "maybe next quarter? honestly not sure", "note": "추측에 '잘 모르겠다'까지 붙은 답"},
+    {"message_id": 17, "expression": "아마 10개?", "note": "추측성 답. 디자인팀에 확인해 보겠다고 덧붙임"},
+    {"message_id": 21, "expression": "うーん、どうでしょう", "note": "찬반을 밝히지 않는 일본식 얼버무림"},
+    {"message_id": 26, "expression": "改天请大家喝奶茶", "note": "사교적 빈말. 항목 아님"}
+  ]
+}

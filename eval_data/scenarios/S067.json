@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S067",
+  "creator": "김기범",
+  "topic": "서울 아파트 위층 욕실 누수를 두고 아래층 부부·위층 일본인 세입자·외국인 집주인이 의논하는 방",
+  "participants": {"은지": "ko", "상우": "ko", "佐藤": "ja", "Daniel": "en"},
+  "messages": [
+    {"id": 1, "user": "은지", "text": "佐藤さん、안녕하세요 아래층 802호예요. 오늘 아침에 욕실 천장에서 물이 뚝뚝 떨어져요 😰", "mentions": ["佐藤"]},
+    {"id": 2, "user": "佐藤", "text": "えっ、本当ですか！すみません…うちのお風呂からかもしれません"},
+    {"id": 3, "user": "상우", "text": "사진 찍어놨는데 천장 벽지가 다 부풀었어요"},
+    {"id": 4, "user": "Daniel", "text": "Hi all, I'm the owner of 902 (Sato's unit). Sorry about this. I'll get a plumber out asap"},
+    {"id": 5, "user": "Daniel", "text": "Plumber can come Thursday 2pm. Does that work for both units?"},
+    {"id": 6, "user": "은지", "text": "佐藤さん、혹시 화재보험이나 일상생활배상책임보험 들어 있으세요? 그걸로 처리될 수도 있대요", "mentions": ["佐藤"]},
+    {"id": 7, "user": "佐藤", "text": "木曜2時、大丈夫です。家にいます", "reply_to": 5},
+    {"id": 8, "user": "은지", "text": "저희도 목요일 2시 괜찮아요. 제가 집에 있을게요", "reply_to": 5},
+    {"id": 9, "user": "Daniel", "text": "great, Thursday 2pm it is 👍"},
+    {"id": 10, "user": "상우", "text": "사진이랑 영상은 제가 날짜별로 정리해서 여기 올릴게요. 보험 청구할 때 필요할 거예요"},
+    {"id": 11, "user": "은지", "text": "天井の壁紙の張り替え費用なんですが、半分ずつ負担でいかがですか？견적은 30만 원 정도 나왔어요", "mentions": ["佐藤"]},
+    {"id": 12, "user": "佐藤", "text": "そうですね…検討します", "reply_to": 11},
+    {"id": 13, "user": "은지", "text": "그리고 Daniel, 수리 기간 동안 maintenance fee 조금 discount 가능할까요? 욕실 못 쓰는 날도 있을 것 같아서요", "mentions": ["Daniel"]},
+    {"id": 14, "user": "Daniel", "text": "Let me think about it, I'd need to check with the management office", "reply_to": 13},
+    {"id": 15, "user": "상우", "text": "공사 크게 하면 저희 며칠 나가 있어야 하나요?"},
+    {"id": 16, "user": "Daniel", "text": "let's decide that after the plumber's diagnosis on Thursday. no point guessing now", "reply_to": 15},
+    {"id": 17, "user": "은지", "text": "네 목요일 이후에 다시 정해요"},
+    {"id": 18, "user": "상우", "text": "근데 자재 들여올 때 엘리베이터 사용 신청은 누가 해요? 관리실에 미리 해야 하던데"},
+    {"id": 19, "user": "Daniel", "text": "@佐藤 also do you have your insurance policy number? the plumber's company asked for it", "mentions": ["佐藤"]},
+    {"id": 20, "user": "佐藤", "text": "あ、すみません、さっきの質問に返事してなかったですね。はい、個人賠償責任保険に入ってます。証券番号は今夜送ります！", "reply_to": 19},
+    {"id": 21, "user": "은지", "text": "다행이다 감사해요!"},
+    {"id": 22, "user": "Daniel", "text": "perfect, thanks"},
+    {"id": 23, "user": "佐藤", "text": "本当にご迷惑をおかけしてすみません🙇 落ち着いたら今度お茶でもごちそうさせてください"},
+    {"id": 24, "user": "은지", "text": "아니에요~ 괜찮아요 ㅎㅎ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [5, 7, 8, 9], "description": "배관공 방문 일정"},
+    {"gid": "I2", "anchor_ids": [6, 19, 20], "description": "사토에게 한 배상책임보험 가입 질문"},
+    {"gid": "I3", "anchor_ids": [3, 10], "description": "누수 사진·영상 정리"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "천장 도배 비용 반반 분담 제안에 대한 사토의 답"},
+    {"gid": "I5", "anchor_ids": [13, 14], "description": "수리 기간 관리비 감면 요청에 대한 Daniel의 답"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17], "description": "공사 기간 동안 802호가 집을 비워야 하는지"},
+    {"gid": "I7", "anchor_ids": [18], "description": "자재 반입용 엘리베이터 사용 신청"}
+  ],
+  "hedges": [
+    {"message_id": 2, "expression": "うちのお風呂からかもしれません", "note": "원인 추측. 확인된 사실 아님"},
+    {"message_id": 12, "expression": "そうですね…検討します", "note": "일본식 완곡 표현. 수락처럼 보이지만 거절에 가까울 수 있음."},
+    {"message_id": 14, "expression": "Let me think about it", "note": "관리사무소 확인을 이유로 답을 미룸."},
+    {"message_id": 23, "expression": "今度お茶でもごちそうさせてください", "note": "사과 겸 인사성 표현. 항목 아님"}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S032",
+  "creator": "한형빈",
+  "topic": "밴드 동아리가 대학 축제 공연 셋리스트와 합주를 준비하는 방",
+  "participants": {"준호": "ko", "다은": "ko", "凛": "ja", "悠真": "ja", "Chris": "en"},
+  "messages": [
+    {"id": 1, "user": "준호", "text": "축제 공연 30분 받았어요!! 🎸 셋리스트 5곡 정도 생각 중"},
+    {"id": 2, "user": "다은", "text": "5곡 좋아요! 1곡은 일본 노래 넣어요 凛 있으니까", "reply_to": 1},
+    {"id": 3, "user": "凛", "text": "えっいいの？！じゃあ「マリーゴールド」やりたい", "reply_to": 2},
+    {"id": 4, "user": "Chris", "text": "love that song, I'm in"},
+    {"id": 5, "user": "다은", "text": "저도 찬성 ㅎㅎ"},
+    {"id": 6, "user": "준호", "text": "그럼 마리골드 포함 5곡 확정! 나머지 4곡은 지난번 리스트대로", "reply_to": 3},
+    {"id": 7, "user": "준호", "text": "Chris 이번 토요일 오후 2시 합주 올 수 있어? 드럼 세팅 맞춰봐야 해서", "mentions": ["Chris"]},
+    {"id": 8, "user": "Chris", "text": "I'll try to make it, might have a shift at the café tho", "reply_to": 7},
+    {"id": 9, "user": "다은", "text": "합주실은 제가 예약할게요! 토요일 2~5시로"},
+    {"id": 10, "user": "준호", "text": "고마워 다은아", "reply_to": 9},
+    {"id": 11, "user": "준호", "text": "凛 혹시 마리골드 키 반음 낮출 수 있어? 원키는 코러스가 너무 힘들어서", "mentions": ["凛"]},
+    {"id": 12, "user": "凛", "text": "うーん、前向きに考えます…原キーでずっと練習しちゃったから", "reply_to": 11},
+    {"id": 13, "user": "悠真", "text": "アンプのレンタル代っていくら？学祭実行委員会から借りられるのかな"},
+    {"id": 14, "user": "다은", "text": "의상 다 같이 맞출까요? 검정 티셔츠 같은 거"},
+    {"id": 15, "user": "Chris", "text": "black tees sound cool", "reply_to": 14},
+    {"id": 16, "user": "悠真", "text": "衣装はまだ早くない？"},
+    {"id": 17, "user": "준호", "text": "의상은 다음 합주 때 다시 얘기해요"},
+    {"id": 18, "user": "다은", "text": "넵넵"},
+    {"id": 19, "user": "Chris", "text": "update - swapped my shift, I'll be there Saturday 2pm for sure 🥁", "reply_to": 7},
+    {"id": 20, "user": "준호", "text": "굿굿", "reply_to": 19},
+    {"id": 21, "user": "凛", "text": "悠真くん 토요일 몇 시에 와?", "mentions": ["悠真"]},
+    {"id": 22, "user": "悠真", "text": "2時ちょうどに行くよ", "reply_to": 21},
+    {"id": 23, "user": "다은", "text": "축제 끝나고 뒤풀이 가요!!"},
+    {"id": 24, "user": "Chris", "text": "after party 🍻"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 3, 4, 5, 6], "description": "축제 공연 셋리스트"},
+    {"gid": "I2", "anchor_ids": [7, 8, 19, 20], "description": "크리스에게 한 토요일 합주 참석 질문"},
+    {"gid": "I3", "anchor_ids": [9, 10], "description": "토요일 합주실 예약"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "린에게 한 곡 키 변경 요청"},
+    {"gid": "I5", "anchor_ids": [13], "description": "앰프 대여 비용과 대여처"},
+    {"gid": "I6", "anchor_ids": [14, 15, 16, 17], "description": "공연 의상 통일"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "I'll try to make it, might…", "note": "근무 일정 때문에 조건부로 답함"},
+    {"message_id": 12, "expression": "前向きに考えます", "note": "직역은 긍정적이지만 원키로 연습했다는 이유를 붙여 거절에 가까움"}
+  ]
+}

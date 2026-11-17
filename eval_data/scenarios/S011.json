@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S011",
+  "creator": "한형빈",
+  "topic": "한국·영어권·일본 친구 4명이 친구 소피의 깜짝 생일파티를 준비하는 방",
+  "participants": {"현우": "ko", "민지": "ko", "Emily": "en", "拓海": "ja"},
+  "messages": [
+    {"id": 1, "user": "민지", "text": "소피 생일 다음 주 토요일이죠? 서프라이즈 파티 우리 집에서 해요! 거실 넓음 ㅋㅋ"},
+    {"id": 2, "user": "Emily", "text": "yes!! Minji's place is perfect", "reply_to": 1},
+    {"id": 3, "user": "현우", "text": "민지네 집 좋아요 👍"},
+    {"id": 4, "user": "민지", "text": "그럼 장소는 우리 집으로 확정!"},
+    {"id": 5, "user": "현우", "text": "@拓海 拓海도 올 수 있죠? 토요일 저녁 7시", "mentions": ["拓海"]},
+    {"id": 6, "user": "拓海", "text": "バイトのシフト次第かな…行けたら行く！", "reply_to": 5},
+    {"id": 7, "user": "Emily", "text": "I'll pick up the cake on saturday afternoon, I already know the bakery Sophie likes 🎂"},
+    {"id": 8, "user": "민지", "text": "Emily 최고 ㅠㅠ", "reply_to": 7},
+    {"id": 9, "user": "현우", "text": "선물은 뭐로 해요? 에어팟 vs 향수"},
+    {"id": 10, "user": "Emily", "text": "perfume feels more personal imo"},
+    {"id": 11, "user": "민지", "text": "에어팟 잃어버렸다고 했던 것 같은데... 실용적인 게 낫지 않아요?"},
+    {"id": 12, "user": "拓海", "text": "どっちもいいと思う！"},
+    {"id": 13, "user": "현우", "text": "흠 갈리네 🤔"},
+    {"id": 14, "user": "민지", "text": "@拓海 風船とか飾り付け、拓海くんにお願いしてもいい? 손재주 좋잖아요", "mentions": ["拓海"]},
+    {"id": 15, "user": "拓海", "text": "飾り付けか〜、前向きに考えます😅", "reply_to": 14},
+    {"id": 16, "user": "Emily", "text": "@현우 do you know Sophie's schedule that day? we need her to NOT come home early lol", "mentions": ["현우"]},
+    {"id": 17, "user": "민지", "text": "파티 끝나고 2차 갈래요? 노래방이나 바"},
+    {"id": 18, "user": "현우", "text": "그건 당일 분위기 보고 나중에 다시 얘기해요 ㅋㅋ 소피 컨디션도 봐야 하고", "reply_to": 17},
+    {"id": 19, "user": "Emily", "text": "ok let's decide that later"},
+    {"id": 20, "user": "민지", "text": "ㅇㅋ"},
+    {"id": 21, "user": "拓海", "text": "店長にシフト代わってもらえた！土曜は絶対行く🙌", "reply_to": 6},
+    {"id": 22, "user": "현우", "text": "오 拓海 나이스!!"},
+    {"id": 23, "user": "Emily", "text": "yay full squad 🎉"},
+    {"id": 24, "user": "민지", "text": "아 그리고 다들 6시 반까지 와 주세요. 소피는 7시에 도착 예정"},
+    {"id": 25, "user": "Emily", "text": "got it 👍"},
+    {"id": 26, "user": "현우", "text": "파티 끝나면 언제 우리끼리도 한잔해요 ㅎㅎ"},
+    {"id": 27, "user": "拓海", "text": "今度飲みに行こう〜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4], "description": "파티 장소"},
+    {"gid": "I2", "anchor_ids": [5, 6, 21], "description": "拓海의 파티 참석 여부"},
+    {"gid": "I3", "anchor_ids": [7, 8], "description": "생일 케이크 픽업"},
+    {"gid": "I4", "anchor_ids": [9, 10, 11, 12, 13], "description": "생일 선물(에어팟 또는 향수)"},
+    {"gid": "I5", "anchor_ids": [14, 15], "description": "풍선·장식 준비에 대한 拓海의 답"},
+    {"gid": "I6", "anchor_ids": [16], "description": "현우에게 한 소피의 당일 일정 질문"},
+    {"gid": "I7", "anchor_ids": [17, 18, 19, 20], "description": "파티 후 2차 여부"}
+  ],
+  "hedges": [
+    {"message_id": 6, "expression": "行けたら行く", "note": "흐리는 표현"},
+    {"message_id": 12, "expression": "どっちもいいと思う", "note": "선물 선택에서 입장을 밝히지 않아 의견이 갈린 채 남음"},
+    {"message_id": 15, "expression": "前向きに考えます", "note": "긍정적으로 들리지만 일본어 관용상 확답이 아님."}
+  ]
+}

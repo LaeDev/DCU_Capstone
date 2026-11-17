@@ -1,0 +1,40 @@
+{
+  "scenario_id": "S100",
+  "creator": "정서현",
+  "topic": "한·영·일 클라이밍 크루가 야외 암벽 원정을 준비하는 방",
+  "participants": {"민서": "ko", "건우": "ko", "Sophie": "en", "Jack": "en", "千尋": "ja"},
+  "messages": [
+    {"id": 1, "user": "민서", "text": "이번 달 야외 원정 어디로 갈까요? 간현암 vs 인수봉"},
+    {"id": 2, "user": "Jack", "text": "인수봉!! multi-pitch let's go", "reply_to": 1},
+    {"id": 3, "user": "千尋", "text": "初心者もいるので간현암の方がいいと思います"},
+    {"id": 4, "user": "Sophie", "text": "agree with 千尋, 간현암 is more beginner friendly", "reply_to": 3},
+    {"id": 5, "user": "건우", "text": "저는 인수봉 ㅋㅋ view가 미쳤잖아요"},
+    {"id": 6, "user": "민서", "text": "음 2대2…"},
+    {"id": 7, "user": "Jack", "text": "@건우 can we borrow the club rope? mine is fraying", "mentions": ["건우"]},
+    {"id": 8, "user": "건우", "text": "음 될 수도 있고요… 동아리방 열쇠가 누구한테 있는지 모르겠어서", "reply_to": 7},
+    {"id": 9, "user": "千尋", "text": "Sophieさん、ビレイの資格ってどこで取れますか？", "mentions": ["Sophie"]},
+    {"id": 10, "user": "Sophie", "text": "when are we going btw? the 29th?"},
+    {"id": 11, "user": "Jack", "text": "weather looks rainy that weekend"},
+    {"id": 12, "user": "Sophie", "text": "let's circle back after we see the forecast next week"},
+    {"id": 13, "user": "민서", "text": "네 날짜는 다음 주에 다시 정해요", "reply_to": 12},
+    {"id": 14, "user": "千尋", "text": "了解です"},
+    {"id": 15, "user": "민서", "text": "장비 대여 현황 시트는 제가 만들게요, 누가 뭐 빌렸는지 헷갈려서"},
+    {"id": 16, "user": "Sophie", "text": "lifesaver 🙏", "reply_to": 15},
+    {"id": 17, "user": "건우", "text": "아 그리고 근처 실내 암장 단체 회원권 할인 있대요, 10명 넘으면 20%"},
+    {"id": 18, "user": "Sophie", "text": "nice"},
+    {"id": 19, "user": "Jack", "text": "let's grab dinner after the next session"},
+    {"id": 20, "user": "민서", "text": "콜 ㅋㅋ 다음에 고기 먹어요"},
+    {"id": 21, "user": "千尋", "text": "いいですね〜"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "야외 원정지(간현암/인수봉)"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "잭이 건우에게 부탁한 동아리 로프 대여"},
+    {"gid": "I3", "anchor_ids": [9], "description": "치히로가 소피에게 물은 빌레이 자격 취득처"},
+    {"gid": "I4", "anchor_ids": [10, 11, 12, 13], "description": "원정 날짜"},
+    {"gid": "I5", "anchor_ids": [15, 16], "description": "장비 대여 현황 시트 작성"},
+    {"gid": "I6", "anchor_ids": [17, 18], "description": "실내 암장 단체 회원권 가입"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "될 수도 있고요…", "note": "열쇠 핑계로 가능 여부를 흐림"}
+  ]
+}

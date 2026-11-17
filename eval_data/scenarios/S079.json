@@ -1,0 +1,50 @@
+{
+  "scenario_id": "S079",
+  "creator": "김기범",
+  "topic": "상하이에서 서울로 귀임 이사하는 한국인 부부가 주재원 이웃들과 이삿짐·가구 나눔을 의논하는 방",
+  "participants": {"정우": "ko", "수아": "ko", "小田": "ja", "吴昊": "zh", "Lisa": "en"},
+  "messages": [
+    {"id": 1, "user": "정우", "text": "여러분 저희 드디어 다음 달 20일에 서울로 돌아가요 😭 이삿짐 업체 추천 좀..."},
+    {"id": 2, "user": "吴昊", "text": "我之前用过中外运，挺靠谱的", "reply_to": 1},
+    {"id": 3, "user": "Lisa", "text": "we used Crown when we moved from HK, pricey but good", "reply_to": 1},
+    {"id": 4, "user": "수아", "text": "오빠 그럼 그냥 中外运으로 하자, 아는 사람이 추천했으니까"},
+    {"id": 5, "user": "정우", "text": "ㅇㅋ 中外运으로 가자"},
+    {"id": 6, "user": "小田", "text": "引っ越し大変ですね…手伝えることあったら言ってください"},
+    {"id": 7, "user": "정우", "text": "小田さん、ありがとうございます！"},
+    {"id": 8, "user": "정우", "text": "가구 정리해야 하는데, 소파랑 책장 필요하신 분? 무료예요"},
+    {"id": 9, "user": "Lisa", "text": "I'll take the sofa!! our old one is falling apart 😂 I'll pick it up on the 15th with my husband", "reply_to": 8},
+    {"id": 10, "user": "정우", "text": "오 좋아요 Lisa, 15일 오케이!", "reply_to": 9},
+    {"id": 11, "user": "吴昊", "text": "정우，洗衣机打算怎么处理？"},
+    {"id": 12, "user": "정우", "text": "吴昊씨 혹시 闲鱼에 대신 좀 올려 줄 수 있어요? 저희 중국어가 약해서 ㅠ", "mentions": ["吴昊"]},
+    {"id": 13, "user": "吴昊", "text": "再说吧，最近工作有点忙", "reply_to": 12},
+    {"id": 14, "user": "수아", "text": "小田さん、今のインター校の在学証明書、どこで発行してもらいました？서울 학교에 내야 해서", "mentions": ["小田"]},
+    {"id": 15, "user": "Lisa", "text": "btw we need a farewell party for you guys! when? 🥲"},
+    {"id": 16, "user": "吴昊", "text": "必须的！"},
+    {"id": 17, "user": "수아", "text": "아직 짐 정리 때문에 정신없어서... 송별회 날짜는 다음 주에 다시 정해요", "reply_to": 15},
+    {"id": 18, "user": "Lisa", "text": "ok next week then!"},
+    {"id": 19, "user": "정우", "text": "아 그리고 中外运 견적 받았는데 생각보다 너무 비싸요 ㅠ 4만 위안... Crown은 3만 2천이래요"},
+    {"id": 20, "user": "수아", "text": "헐 그럼 Crown으로 바꾸자", "reply_to": 19},
+    {"id": 21, "user": "정우", "text": "ㅇㅇ Crown으로 최종. Lisa 담당자 연락처 좀 주실 수 있어요?", "mentions": ["Lisa"]},
+    {"id": 22, "user": "Lisa", "text": "sure, sending it via WeChat now 📲", "reply_to": 21},
+    {"id": 23, "user": "수아", "text": "냉장고에 김치랑 고추장 남은 거 필요하신 분 가져가세요~"},
+    {"id": 24, "user": "小田", "text": "あ、キムチ欲しいかも"},
+    {"id": 25, "user": "吴昊", "text": "一路顺风啊，以后去首尔找你们玩！"},
+    {"id": 26, "user": "정우", "text": "꼭 오세요!! 서울 오면 제가 쏠게요 🍻"},
+    {"id": 27, "user": "수아", "text": "ㅋㅋㅋ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 19, 20, 21], "description": "이삿짐 업체"},
+    {"gid": "I2", "anchor_ids": [8, 9, 10], "description": "소파 나눔과 가져갈 날짜"},
+    {"gid": "I3", "anchor_ids": [11, 12, 13], "description": "세탁기를 중고 앱에 대신 올려 달라는 부탁에 대한 우하오의 답"},
+    {"gid": "I4", "anchor_ids": [14], "description": "오다에게 한 국제학교 재학증명서 발급처 질문"},
+    {"gid": "I5", "anchor_ids": [15, 16, 17, 18], "description": "송별회 날짜"},
+    {"gid": "I6", "anchor_ids": [23, 24], "description": "남은 김치·고추장 나눔"},
+    {"gid": "I7", "anchor_ids": [21, 22], "description": "이삿짐 업체 담당자 연락처 요청"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "再说吧", "note": "바쁘다며 시점 없이 미룸. 사실상 거절일 수 있음."},
+    {"message_id": 24, "expression": "キムチ欲しいかも", "note": "'~일지도'."},
+    {"message_id": 25, "expression": "以后去首尔找你们玩", "note": "작별 인사성 표현. 항목 아님"},
+    {"message_id": 26, "expression": "서울 오면 제가 쏠게요", "note": "인사성 약속. 항목 아님"}
+  ]
+}

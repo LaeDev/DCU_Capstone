@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S012",
+  "creator": "한형빈",
+  "topic": "일본·영어권·중국 동료 5명이 홍콩 주말여행을 계획하는 방",
+  "participants": {"翔太": "ja", "Emma": "en", "Noah": "en", "王芳": "zh", "家豪": "zh"},
+  "messages": [
+    {"id": 1, "user": "家豪", "text": "香港周末行，要不要顺便去澳门一天？投个票吧，今晚12点截止"},
+    {"id": 2, "user": "Emma", "text": "Macau yes! egg tarts 🥧", "reply_to": 1},
+    {"id": 3, "user": "王芳", "text": "我投去"},
+    {"id": 4, "user": "翔太", "text": "マカオ行きたいです！"},
+    {"id": 5, "user": "Noah", "text": "I'm ok either way, but sure"},
+    {"id": 6, "user": "家豪", "text": "时间到，4票去，澳门一日游定了✅"},
+    {"id": 7, "user": "Emma", "text": "who's getting the ferry tickets?"},
+    {"id": 8, "user": "家豪", "text": "船票我来订，我有本地的app，周六早上9点那班", "reply_to": 7},
+    {"id": 9, "user": "Noah", "text": "nice, thanks Ho 🙏"},
+    {"id": 10, "user": "王芳", "text": "@翔太 周日早上去吃早茶点心，你来吗？", "mentions": ["翔太"]},
+    {"id": 11, "user": "翔太", "text": "飲茶いいですね〜。前の晩次第なので、行けたら行きます", "reply_to": 10},
+    {"id": 12, "user": "Emma", "text": "Victoria Peak at night would be so pretty ✨ day is boring imo"},
+    {"id": 13, "user": "家豪", "text": "👍", "reply_to": 12},
+    {"id": 14, "user": "王芳", "text": "@Noah 你能帮大家先买八达通(Octopus)吗？机场就有", "mentions": ["Noah"]},
+    {"id": 15, "user": "Noah", "text": "uh we'll see, not sure I land before everyone", "reply_to": 14},
+    {"id": 16, "user": "Emma", "text": "also shopping — Mong Kok or Causeway Bay? or skip shopping entirely lol"},
+    {"id": 17, "user": "翔太", "text": "買い物はまだ決めなくてもいいかも"},
+    {"id": 18, "user": "Noah", "text": "yeah let's circle back Monday on shopping, I need to check my budget first", "reply_to": 16},
+    {"id": 19, "user": "Emma", "text": "fair, Monday then"},
+    {"id": 20, "user": "家豪", "text": "OK星期一再说"},
+    {"id": 21, "user": "翔太", "text": "王芳さん、両替は香港の空港でした方がいいですか？それとも街中？", "mentions": ["王芳"]},
+    {"id": 22, "user": "Emma", "text": "omg I just found a rooftop bar with a harbour view, adding to the list 🍸"},
+    {"id": 23, "user": "家豪", "text": "哈哈你们来了我带你们去吃烧鹅"},
+    {"id": 24, "user": "Noah", "text": "sounds amazing"},
+    {"id": 25, "user": "王芳", "text": "回来以后改天一起吃个饭吧😊"},
+    {"id": 26, "user": "翔太", "text": "ぜひ！"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "마카오 당일치기 포함 여부"},
+    {"gid": "I2", "anchor_ids": [7, 8, 9], "description": "마카오 페리 표 예매"},
+    {"gid": "I3", "anchor_ids": [10, 11], "description": "일요일 아침 얌차 참석에 대한 翔太의 답"},
+    {"gid": "I4", "anchor_ids": [12, 13], "description": "빅토리아 피크 방문 시간대"},
+    {"gid": "I5", "anchor_ids": [14, 15], "description": "옥토퍼스 카드 일괄 구매에 대한 Noah의 답"},
+    {"gid": "I6", "anchor_ids": [16, 17, 18, 19, 20], "description": "쇼핑 지역과 쇼핑 여부"},
+    {"gid": "I7", "anchor_ids": [21], "description": "王芳에게 한 환전 장소 질문"}
+  ],
+  "hedges": [
+    {"message_id": 5, "expression": "I'm ok either way, but sure", "note": "중립에 가까운 동의. 표결 결과에는 영향 없음"},
+    {"message_id": 11, "expression": "行けたら行きます", "note": "전날 밤 상황에 따른다는 완곡한 답."},
+    {"message_id": 15, "expression": "we'll see", "note": "도착 시간을 핑계로 한 모호한 답. 사실상 거절일 수 있음"}
+  ]
+}

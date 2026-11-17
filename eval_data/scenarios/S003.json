@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S003",
+  "creator": "한형빈",
+  "topic": "일본·미국·중국 대학원생 4명이 2월 홋카이도 스키 여행을 계획하는 방",
+  "participants": {"健太": "ja", "さくら": "ja", "Mike": "en", "刘洋": "zh"},
+  "messages": [
+    {"id": 1, "user": "健太", "text": "2月の北海道スキー、場所決めよう！ニセコかルスツ"},
+    {"id": 2, "user": "Mike", "text": "Niseko for sure, heard the powder is insane", "reply_to": 1},
+    {"id": 3, "user": "刘洋", "text": "我觉得ルスツ更便宜，而且人少一点", "reply_to": 1},
+    {"id": 4, "user": "さくら", "text": "うーん、私もルスツ派かな。ニセコ高すぎ💸"},
+    {"id": 5, "user": "健太", "text": "俺はニセコかなー。2対2だね😂"},
+    {"id": 6, "user": "Mike", "text": "lol deadlock"},
+    {"id": 7, "user": "刘洋", "text": "那怎么办🤔"},
+    {"id": 8, "user": "健太", "text": "移動はどうする？東京から飛行機か、新幹線＋特急か"},
+    {"id": 9, "user": "Mike", "text": "flight is way faster, let's just fly", "reply_to": 8},
+    {"id": 10, "user": "さくら", "text": "飛行機に一票✈️"},
+    {"id": 11, "user": "刘洋", "text": "坐飞机吧，新干线太久了"},
+    {"id": 12, "user": "健太", "text": "じゃあ飛行機で決定！"},
+    {"id": 13, "user": "健太", "text": "初日の札幌のホテル、誰か予約してくれない？"},
+    {"id": 14, "user": "刘洋", "text": "札幌那一晚的酒店我来订吧，今天就订", "reply_to": 13},
+    {"id": 15, "user": "さくら", "text": "ありがとう〜！🙏"},
+    {"id": 16, "user": "刘洋", "text": "@健太 JR pass 值得买吗？我们在北海道要坐很多次火车吗？", "mentions": ["健太"]},
+    {"id": 17, "user": "さくら", "text": "スキーウェアのレンタル、みんなまとめて予約する？"},
+    {"id": 18, "user": "健太", "text": "それは週末に改めて決めよう、人数まだ確定じゃないし", "reply_to": 17},
+    {"id": 19, "user": "さくら", "text": "Mike、初めてならスクール入る？beginner クラスは予約いるかも", "mentions": ["Mike"]},
+    {"id": 20, "user": "Mike", "text": "hmm we'll see, maybe if it's not too pricey", "reply_to": 19},
+    {"id": 21, "user": "健太", "text": "@刘洋 ごめん見逃してた！JR passは今回いらないと思う、レンタカーの方が安いよ", "reply_to": 16, "mentions": ["刘洋"]},
+    {"id": 22, "user": "刘洋", "text": "明白了 谢谢😊"},
+    {"id": 23, "user": "さくら", "text": "帰ったらみんなで今度飲みに行こう🍻"},
+    {"id": 24, "user": "Mike", "text": "count me in"},
+    {"id": 25, "user": "刘洋", "text": "哈哈好啊"},
+    {"id": 26, "user": "刘洋", "text": "@さくら 你的滑雪板能借我吗？我不想再租了", "mentions": ["さくら"]},
+    {"id": 27, "user": "Mike", "text": "anyway gotta run, night all 👋"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "스키장 선택(니세코 또는 루스쓰)"},
+    {"gid": "I2", "anchor_ids": [8, 9, 10, 11, 12], "description": "도쿄에서 홋카이도까지 이동 수단"},
+    {"gid": "I3", "anchor_ids": [13, 14], "description": "첫날 삿포로 호텔 예약"},
+    {"gid": "I4", "anchor_ids": [16, 21], "description": "JR 패스 구매에 대한 健太에게 한 질문"},
+    {"gid": "I5", "anchor_ids": [17, 18], "description": "스키복 단체 렌탈 예약"},
+    {"gid": "I6", "anchor_ids": [19, 20], "description": "스키 스쿨 수강에 대한 Mike의 답"},
+    {"gid": "I7", "anchor_ids": [26], "description": "さくら에게 한 스노보드 대여 부탁"}
+  ],
+  "hedges": [
+    {"message_id": 20, "expression": "we'll see, maybe if it's not too pricey", "note": "가격 조건을 붙인 모호한 답."}
+  ]
+}

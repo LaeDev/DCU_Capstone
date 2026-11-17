@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S016",
+  "creator": "한형빈",
+  "topic": "한·일·미·중 대학원 연구실 동료 6명이 다낭 워크숍 뒤 여행을 짜는 방",
+  "participants": {"하준": "ko", "서윤": "ko", "大輔": "ja", "Grace": "en", "刘婷": "zh", "陈浩": "zh"},
+  "messages": [
+    {"id": 1, "user": "하준", "text": "워크숍 끝나고 호이안 1박 할지 투표해요. 내일 점심까지 받을게요"},
+    {"id": 2, "user": "Grace", "text": "yes to Hoi An! lantern night 🏮", "reply_to": 1},
+    {"id": 3, "user": "刘婷", "text": "我投赞成"},
+    {"id": 4, "user": "서윤", "text": "찬성이요"},
+    {"id": 5, "user": "大輔", "text": "ホイアン、賛成です"},
+    {"id": 6, "user": "陈浩", "text": "我也去"},
+    {"id": 7, "user": "하준", "text": "점심 지났으니 마감! 호이안 1박 확정입니다 ✅"},
+    {"id": 8, "user": "Grace", "text": "can someone book an airport pickup van? 6 people + luggage"},
+    {"id": 9, "user": "陈浩", "text": "我来订，我用Grab预约一辆7座的", "reply_to": 8},
+    {"id": 10, "user": "서윤", "text": "陈浩 감사해요 🙏"},
+    {"id": 11, "user": "刘婷", "text": "@서윤 你换越南盾了吗？在哪儿换的汇率好？", "mentions": ["서윤"]},
+    {"id": 12, "user": "하준", "text": "@大輔 바나힐 같이 가요? 케이블카 타고 골든브릿지 ㄱㄱ", "mentions": ["大輔"]},
+    {"id": 13, "user": "大輔", "text": "バナヒルですか…検討しますね", "reply_to": 12},
+    {"id": 14, "user": "Grace", "text": "hotel in Da Nang: beach resort or a city hotel near Han market?"},
+    {"id": 15, "user": "刘婷", "text": "海边度假村！"},
+    {"id": 16, "user": "서윤", "text": "시내가 이동은 편한데... 한시장도 가깝고"},
+    {"id": 17, "user": "陈浩", "text": "我也觉得市区方便"},
+    {"id": 18, "user": "Grace", "text": "resort for me tho 🏖️ so 2 vs 2 lol"},
+    {"id": 19, "user": "서윤", "text": "@Grace 스노클링 투어 같이 할래요? 호이안 가기 전날!", "mentions": ["Grace"]},
+    {"id": 20, "user": "Grace", "text": "ooh we'll see, I get seasick sometimes 😅", "reply_to": 19},
+    {"id": 21, "user": "大輔", "text": "ベトナム料理のクッキングクラスも気になります"},
+    {"id": 22, "user": "刘婷", "text": "cooking class不错！但是时间够吗？"},
+    {"id": 23, "user": "하준", "text": "쿠킹클래스는 일정 다 짜고 週末に改めて 정해요 ㅋㅋ", "reply_to": 21},
+    {"id": 24, "user": "大輔", "text": "了解です😄"},
+    {"id": 25, "user": "서윤", "text": "@刘婷 아 늦게 봤어요! 환전은 한국에서 달러로 바꿔 가서 현지 금은방에서 동으로 바꾸는 게 제일 좋대요", "reply_to": 11, "mentions": ["刘婷"]},
+    {"id": 26, "user": "刘婷", "text": "原来如此，谢谢！"},
+    {"id": 27, "user": "陈浩", "text": "回国以后改天请大家吃越南粉🍜"},
+    {"id": 28, "user": "Grace", "text": "deal!"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6, 7], "description": "호이안 1박 여부"},
+    {"gid": "I2", "anchor_ids": [8, 9, 10], "description": "공항 픽업 차량 예약"},
+    {"gid": "I3", "anchor_ids": [11, 25], "description": "서윤에게 한 베트남 동 환전 질문"},
+    {"gid": "I4", "anchor_ids": [12, 13], "description": "바나힐 동행에 대한 大輔의 답"},
+    {"gid": "I5", "anchor_ids": [14, 15, 16, 17, 18], "description": "다낭 숙소(해변 리조트 또는 시내 호텔)"},
+    {"gid": "I6", "anchor_ids": [19, 20], "description": "스노클링 투어 동행에 대한 Grace의 답"},
+    {"gid": "I7", "anchor_ids": [21, 22, 23, 24], "description": "베트남 쿠킹클래스 참가 여부"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "検討しますね", "note": "일본어 관용상 완곡한 거절에 가까움."},
+    {"message_id": 20, "expression": "we'll see", "note": "뱃멀미 이야기를 덧붙인 모호한 답. 거절 쪽으로 기움"}
+  ]
+}

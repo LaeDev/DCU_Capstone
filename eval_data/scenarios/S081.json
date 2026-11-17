@@ -1,0 +1,50 @@
+{
+  "scenario_id": "S081",
+  "creator": "정서현",
+  "topic": "한·일·미·중 유학생 풋살팀이 새 시즌 정기전과 유니폼을 정하는 방",
+  "participants": {"민재": "ko", "태호": "ko", "Kenta": "ja", "Ryan": "en", "王磊": "zh"},
+  "messages": [
+    {"id": 1, "user": "민재", "text": "다들 이번 시즌 정기전 요일 정해야 해요. 토요일 오전 vs 일요일 오후, 어느 쪽이 좋아요?"},
+    {"id": 2, "user": "Ryan", "text": "Saturday morning works best for me 👍", "reply_to": 1},
+    {"id": 3, "user": "王磊", "text": "周六上午我要打工…周日下午比较好", "reply_to": 1},
+    {"id": 4, "user": "태호", "text": "저는 일요일 오후 ㅇㅇ"},
+    {"id": 5, "user": "Kenta", "text": "僕は土曜がいいかな〜"},
+    {"id": 6, "user": "민재", "text": "2대2네 ㅋㅋㅋ 저는 둘 다 괜찮아서 애매하다"},
+    {"id": 7, "user": "태호", "text": "그리고 유니폼 새로 맞추는 거, 업체 연락할 사람?"},
+    {"id": 8, "user": "태호", "text": "아 그냥 제가 할게요. 사이즈 이번 주 금요일까지 단톡에 올려주세요"},
+    {"id": 9, "user": "Ryan", "text": "Thx 태호! I'm L"},
+    {"id": 10, "user": "王磊", "text": "我XL，谢谢"},
+    {"id": 11, "user": "Kenta", "text": "Mサイズでお願いします🙏"},
+    {"id": 12, "user": "민재", "text": "@Kenta 혹시 이번 시즌 골키퍼 해줄 수 있어요? 작년에 잘했잖아 ㅋㅋ", "mentions": ["Kenta"]},
+    {"id": 13, "user": "Kenta", "text": "うーん、考えときます😅", "reply_to": 12},
+    {"id": 14, "user": "Ryan", "text": "btw 민재, how much is the season fee this year? same as last year?", "mentions": ["민재"]},
+    {"id": 15, "user": "王磊", "text": "对了，隔壁大学的队想约我们踢友谊赛"},
+    {"id": 16, "user": "王磊", "text": "他们问十二月第一周还是第二周"},
+    {"id": 17, "user": "태호", "text": "12월이면 기말고사라… 시간표 봐야 할 듯"},
+    {"id": 18, "user": "Ryan", "text": "Let's circle back on the friendly match after the finals schedule comes out, next week?"},
+    {"id": 19, "user": "민재", "text": "ㅇㅋ 친선전은 다음 주에 다시 얘기해요", "reply_to": 18},
+    {"id": 20, "user": "王磊", "text": "好的 那我先跟他们说下周回复"},
+    {"id": 21, "user": "태호", "text": "유니폼 업체 견적 받았어요, 장당 28,000원이래요"},
+    {"id": 22, "user": "민재", "text": "오 생각보다 괜찮네요"},
+    {"id": 23, "user": "Kenta", "text": "安い！"},
+    {"id": 24, "user": "태호", "text": "그럼 이걸로 주문 넣을게요"},
+    {"id": 25, "user": "Ryan", "text": "👍👍"},
+    {"id": 26, "user": "王磊", "text": "下次踢完一起吃烤肉吧哈哈"},
+    {"id": 27, "user": "태호", "text": "끝나고 치맥 한번 해요 ㅋㅋㅋ"},
+    {"id": 28, "user": "민재", "text": "요일은 아직 2대2라 다른 멤버들 투표 더 기다려볼게요"},
+    {"id": 29, "user": "민재", "text": "구장 예약은 누가 해요? 학교 체육관 예약 시스템 열렸대요"},
+    {"id": 30, "user": "王磊", "text": "我来订！我有账号 OK", "reply_to": 29},
+    {"id": 31, "user": "민재", "text": "감사감사 🙏"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 28], "description": "정기전 요일(토요일 오전/일요일 오후)"},
+    {"gid": "I2", "anchor_ids": [7, 8, 21, 24], "description": "유니폼 업체 연락과 주문"},
+    {"gid": "I3", "anchor_ids": [12, 13], "description": "켄타에게 한 골키퍼 요청"},
+    {"gid": "I4", "anchor_ids": [14], "description": "라이언이 민재에게 물은 시즌 회비 금액"},
+    {"gid": "I5", "anchor_ids": [15, 16, 18, 19], "description": "옆 대학 팀과의 친선전 일정"},
+    {"gid": "I6", "anchor_ids": [29, 30], "description": "학교 체육관 구장 예약"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "考えときます", "note": "흐리는 표현"}
+  ]
+}

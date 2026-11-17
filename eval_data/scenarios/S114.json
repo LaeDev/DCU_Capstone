@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S114",
+  "creator": "정서현",
+  "topic": "중국계·영어권 친구 넷이 운영하는 Etsy 차 도구 온라인숍 방",
+  "participants": {"周宁": "zh", "何俊": "zh", "Lily": "en", "Ben": "en"},
+  "messages": [
+    {"id": 1, "user": "周宁", "text": "Holiday bundle 定价多少？我觉得$39.9"},
+    {"id": 2, "user": "Lily", "text": "$39.9 feels right"},
+    {"id": 3, "user": "Ben", "text": "agreed, 39.9"},
+    {"id": 4, "user": "何俊", "text": "包装纸用红色还是金色？"},
+    {"id": 5, "user": "Lily", "text": "gold definately looks more premium imo"},
+    {"id": 6, "user": "周宁", "text": "红色更有节日感吧"},
+    {"id": 7, "user": "Ben", "text": "idk, either"},
+    {"id": 8, "user": "Ben", "text": "Lily can you update the product photos on Etsy this week?", "mentions": ["Lily"]},
+    {"id": 9, "user": "Lily", "text": "on it, will be done by Thursday", "reply_to": 8},
+    {"id": 10, "user": "何俊", "text": "我们要不要试试TikTok Shop？"},
+    {"id": 11, "user": "周宁", "text": "这个下个月再说吧，现在人手不够", "reply_to": 10},
+    {"id": 12, "user": "Ben", "text": "makes sense"},
+    {"id": 13, "user": "Lily", "text": "何俊, could you handle customer emails while I'm away next week?", "mentions": ["何俊"]},
+    {"id": 14, "user": "何俊", "text": "嗯…我那周要考试，我再想想", "reply_to": 13},
+    {"id": 15, "user": "Ben", "text": "also the supplier raised prices by 10%. do we switch suppliers?"},
+    {"id": 16, "user": "周宁", "text": "换供应商风险很大"},
+    {"id": 17, "user": "Lily", "text": "but 10% eats our whole margin"},
+    {"id": 18, "user": "Ben", "text": "let's revisit this after we see December sales", "reply_to": 15},
+    {"id": 19, "user": "Lily", "text": "👍"},
+    {"id": 20, "user": "周宁", "text": "Ben，上个月的账你对完了吗？", "mentions": ["Ben"]},
+    {"id": 21, "user": "Lily", "text": "anyone know how to set up a Christmas discount code on Etsy?"},
+    {"id": 22, "user": "何俊", "text": "我也不会😂"},
+    {"id": 23, "user": "周宁", "text": "好啦今天先这样，下次线下在聚一下吃火锅"},
+    {"id": 24, "user": "Lily", "text": "hotpot!! 🙌"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3], "description": "홀리데이 세트 가격"},
+    {"gid": "I2", "anchor_ids": [4, 5, 6, 7], "description": "포장지 색(빨강/금색)"},
+    {"gid": "I3", "anchor_ids": [8, 9], "description": "Etsy 상품 사진 업데이트"},
+    {"gid": "I4", "anchor_ids": [10, 11, 12], "description": "TikTok Shop 입점"},
+    {"gid": "I5", "anchor_ids": [13, 14], "description": "何俊에게 부탁한 고객 이메일 응대"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17, 18, 19], "description": "공급업체 교체"},
+    {"gid": "I7", "anchor_ids": [20], "description": "Ben에게 한 지난달 장부 대조 질문"},
+    {"gid": "I8", "anchor_ids": [21, 22], "description": "Etsy 크리스마스 할인 코드 설정 방법"}
+  ],
+  "hedges": [
+    {"message_id": 14, "expression": "我再想想", "note": "시험을 이유로 깔고 답을 미룸, 거절에 가까움"}
+  ]
+}

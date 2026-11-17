@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S085",
+  "creator": "정서현",
+  "topic": "한·영어권 학생들이 대학 축제 핸드메이드 액세서리 부스를 준비하는 방",
+  "participants": {"은비": "ko", "준호": "ko", "현우": "ko", "Olivia": "en", "Daniel": "en"},
+  "messages": [
+    {"id": 1, "user": "은비", "text": "축제 부스 위치 신청 이번 주 마감이에요! 정문 쪽 vs 중앙광장 어디로 할까요?"},
+    {"id": 2, "user": "준호", "text": "정문이 유동인구 많아요"},
+    {"id": 3, "user": "Olivia", "text": "I'd say central plaza, more space for the display"},
+    {"id": 4, "user": "현우", "text": "저도 중앙광장"},
+    {"id": 5, "user": "Daniel", "text": "main gate imo, people pass by there first"},
+    {"id": 6, "user": "은비", "text": "2대2… 저는 진짜 모르겠다 ㅋㅋㅋ"},
+    {"id": 7, "user": "현우", "text": "의견 하나 더 받아봐야 할 듯"},
+    {"id": 8, "user": "Olivia", "text": "@준호 can you print the price tags? your printer does color right?", "mentions": ["준호"]},
+    {"id": 9, "user": "준호", "text": "아 일단 보고요 ㅎㅎ 잉크가 남았는지 모르겠어서", "reply_to": 8},
+    {"id": 10, "user": "Daniel", "text": "what about card payments? lots of students don't carry cash"},
+    {"id": 11, "user": "은비", "text": "주최 측에서 카드 단말기 대여해준다는 얘기가 있던데 아직 공지가 없어요"},
+    {"id": 12, "user": "현우", "text": "결제 방식은 공지 나오면 그때 다시 정해요"},
+    {"id": 13, "user": "Daniel", "text": "ok let's revisit when they announce", "reply_to": 12},
+    {"id": 14, "user": "현우", "text": "텐트는 누가 빌려와요? 학생회에서 빌려준대요"},
+    {"id": 15, "user": "은비", "text": "@Daniel 인스타 홍보 영어 문구 써줄 수 있어? 외국인 학생들도 보게", "mentions": ["Daniel"]},
+    {"id": 16, "user": "Olivia", "text": "btw selling hours — 10 to 5?"},
+    {"id": 17, "user": "준호", "text": "10-5 좋아요"},
+    {"id": 18, "user": "은비", "text": "ㅇㅋ 10시~5시"},
+    {"id": 19, "user": "현우", "text": "아 근데 오전엔 수업 있는 사람 많아서 12시~6시로 바꾸는 게 어때요?"},
+    {"id": 20, "user": "Olivia", "text": "true, 12-6 is better", "reply_to": 19},
+    {"id": 21, "user": "준호", "text": "저도 12-6 찬성"},
+    {"id": 22, "user": "은비", "text": "그럼 판매 시간은 12시~6시로 변경!"},
+    {"id": 23, "user": "Daniel", "text": "👍 noted"},
+    {"id": 24, "user": "준호", "text": "부스 이름도 정해야 하지 않아요? 아직 가칭이잖아요"},
+    {"id": 25, "user": "은비", "text": "부스 이름은 월요일 회의 때 다시 얘기해요, 오늘은 너무 늦었다 😴", "reply_to": 24},
+    {"id": 26, "user": "Olivia", "text": "sure, Monday"},
+    {"id": 27, "user": "현우", "text": "축제 끝나고 다 같이 밥 한번 먹어요"},
+    {"id": 28, "user": "Daniel", "text": "definitely lol"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "부스 위치(정문/중앙광장)"},
+    {"gid": "I2", "anchor_ids": [8, 9], "description": "올리비아가 준호에게 부탁한 가격표 인쇄"},
+    {"gid": "I3", "anchor_ids": [10, 11, 12, 13], "description": "카드 결제 방식"},
+    {"gid": "I4", "anchor_ids": [14], "description": "학생회 텐트 대여"},
+    {"gid": "I5", "anchor_ids": [15], "description": "은비가 다니엘에게 부탁한 인스타그램 영어 홍보 문구"},
+    {"gid": "I6", "anchor_ids": [16, 19, 20, 21, 22], "description": "부스 판매 시간"},
+    {"gid": "I7", "anchor_ids": [24, 25, 26], "description": "부스 이름"}
+  ],
+  "hedges": [
+    {"message_id": 9, "expression": "일단 보고요", "note": "잉크 확인을 핑계로 답을 미룸"}
+  ]
+}

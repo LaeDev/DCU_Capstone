@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S089",
+  "creator": "정서현",
+  "topic": "미·중·일 유학생 보드게임 클럽이 정기 모임과 토너먼트를 준비하는 방",
+  "participants": {"Tom": "en", "Priya": "en", "李娜": "zh", "周杰": "zh", "真由": "ja"},
+  "messages": [
+    {"id": 1, "user": "Tom", "text": "Hey all, should we move game night to the new cafe on 3rd street? bigger tables"},
+    {"id": 2, "user": "真由", "text": "いいかも〜", "reply_to": 1},
+    {"id": 3, "user": "Priya", "text": "btw @李娜 could you bring your Catan expansion on Friday?", "mentions": ["李娜"]},
+    {"id": 4, "user": "李娜", "text": "看情况，我室友借走了还没还😅", "reply_to": 3},
+    {"id": 5, "user": "周杰", "text": "下个月比赛的奖品我来买！预算多少？"},
+    {"id": 6, "user": "Tom", "text": "thanks 周杰! ~$50 total is fine", "reply_to": 5},
+    {"id": 7, "user": "周杰", "text": "OK没问题 我这周末去买"},
+    {"id": 8, "user": "真由", "text": "Tomさん、トーナメントの参加費っていくらですか？", "mentions": ["Tom"]},
+    {"id": 9, "user": "Tom", "text": "hmm maybe 5 bucks? not sure yet tbh", "reply_to": 8},
+    {"id": 10, "user": "Priya", "text": "what format are we doing — swiss or knockout?"},
+    {"id": 11, "user": "周杰", "text": "knockout比较刺激"},
+    {"id": 12, "user": "Priya", "text": "swiss is fairer though"},
+    {"id": 13, "user": "Tom", "text": "let's circle back on the format Monday, I need to check how many signed up"},
+    {"id": 14, "user": "Priya", "text": "ok Monday"},
+    {"id": 15, "user": "李娜", "text": "好，周一再说"},
+    {"id": 16, "user": "Tom", "text": "Also Friday start time — 7pm as usual?"},
+    {"id": 17, "user": "Priya", "text": "7 works"},
+    {"id": 18, "user": "真由", "text": "7時OKです"},
+    {"id": 19, "user": "李娜", "text": "等一下，现在那家咖啡店周五9点就关门，7点开始玩不完", "reply_to": 16},
+    {"id": 20, "user": "Tom", "text": "oh true. 6:30 then?"},
+    {"id": 21, "user": "Priya", "text": "6:30 fine"},
+    {"id": 22, "user": "周杰", "text": "6点半可以"},
+    {"id": 23, "user": "真由", "text": "了解です、6時半！"},
+    {"id": 24, "user": "Tom", "text": "ok Friday 6:30 pm it is"},
+    {"id": 25, "user": "周杰", "text": "谁带零食？上次都吃完了哈哈"},
+    {"id": 26, "user": "Priya", "text": "lol"},
+    {"id": 27, "user": "李娜", "text": "下次我们一起去吃麻辣烫吧"},
+    {"id": 28, "user": "真由", "text": "いいね〜行きたい！"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2], "description": "모임 장소를 새 카페로 옮길지"},
+    {"gid": "I2", "anchor_ids": [3, 4], "description": "프리야가 리나에게 부탁한 카탄 확장판"},
+    {"gid": "I3", "anchor_ids": [5, 6, 7], "description": "토너먼트 경품 구매"},
+    {"gid": "I4", "anchor_ids": [8, 9], "description": "마유가 톰에게 물은 토너먼트 참가비"},
+    {"gid": "I5", "anchor_ids": [10, 11, 12, 13, 14, 15], "description": "토너먼트 진행 방식"},
+    {"gid": "I6", "anchor_ids": [16, 19, 20, 21, 22, 24], "description": "금요일 모임 시작 시간"},
+    {"gid": "I7", "anchor_ids": [25], "description": "간식 가져올 사람"}
+  ],
+  "hedges": [
+    {"message_id": 4, "expression": "看情况", "note": "룸메이트가 빌려 가서 가져올 수 있을지 불확실"},
+    {"message_id": 9, "expression": "maybe 5 bucks? not sure yet", "note": "금액을 추측으로만 말함"}
+  ]
+}

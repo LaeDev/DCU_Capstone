@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S047",
+  "creator": "김기범",
+  "topic": "런던 본사·도쿄·상하이 지사가 B2B 고객사 제안서(RFP)에 대응하는 방",
+  "participants": {"Emma": "en", "James": "en", "大輔": "ja", "王芳": "zh"},
+  "messages": [
+    {"id": 1, "user": "Emma", "text": "Hi team, client sent the RFP last night. They want the proposal by end of next week"},
+    {"id": 2, "user": "James", "text": "ugh tight. can we target Thursday so we have buffer?", "reply_to": 1},
+    {"id": 3, "user": "大輔", "text": "木曜でOKです", "reply_to": 2},
+    {"id": 4, "user": "王芳", "text": "周四可以 👍", "reply_to": 2},
+    {"id": 5, "user": "Emma", "text": "Thursday it is then. internal deadline Thu 5pm London time"},
+    {"id": 6, "user": "Emma", "text": "王芳, could you prepare the pricing table in Chinese? their procurement team is in Shenzhen", "mentions": ["王芳"]},
+    {"id": 7, "user": "王芳", "text": "嗯…我考虑一下，现在手上事情太多了", "reply_to": 6},
+    {"id": 8, "user": "James", "text": "who's got the NDA? did legal send it back yet?"},
+    {"id": 9, "user": "大輔", "text": "そういえば東京オフィスの会議室、来週改装工事らしいです"},
+    {"id": 10, "user": "Emma", "text": "oh no, again? lol"},
+    {"id": 11, "user": "Emma", "text": "大輔, can you join the client meeting on the 20th in Tokyo?", "mentions": ["大輔"]},
+    {"id": 12, "user": "大輔", "text": "行けたら行きます！ちょっと別件と被ってて", "reply_to": 11},
+    {"id": 13, "user": "James", "text": "discount — 10% or 15%? they're pushing hard on price"},
+    {"id": 14, "user": "王芳", "text": "我觉得15%太多了，10%吧", "reply_to": 13},
+    {"id": 15, "user": "Emma", "text": "hmm I'd go 15 to close it fast"},
+    {"id": 16, "user": "James", "text": "let's circle back Monday on discount, I want to see their budget numbers first", "reply_to": 13},
+    {"id": 17, "user": "王芳", "text": "OK"},
+    {"id": 18, "user": "大輔", "text": "了解です"},
+    {"id": 19, "user": "James", "text": "also we need case study slides. the fintech one from last year would be perfect"},
+    {"id": 20, "user": "Emma", "text": "I'll put them together, should be done by Tue", "reply_to": 19},
+    {"id": 21, "user": "James", "text": "legend 🙌"},
+    {"id": 22, "user": "王芳", "text": "辛苦啦"},
+    {"id": 23, "user": "大輔", "text": "来月ロンドン行くので、その時ご飯行きましょう！"},
+    {"id": 24, "user": "Emma", "text": "yes!! let's do it"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [2, 3, 4, 5], "description": "제안서 내부 마감일"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "중국어 가격표 작성 요청에 대한 王芳의 답"},
+    {"gid": "I3", "anchor_ids": [8], "description": "NDA 회신 여부에 대한 James의 질문"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "20일 도쿄 고객 미팅에 대한 大輔의 참석"},
+    {"gid": "I5", "anchor_ids": [13, 14, 15, 16], "description": "할인율(10%/15%)"},
+    {"gid": "I6", "anchor_ids": [19, 20], "description": "사례 연구 슬라이드 작성"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "我考虑一下", "note": "바쁘다는 말과 함께 '생각해 보겠다'로 답함. 거절에 가까울 수 있음"},
+    {"message_id": 12, "expression": "行けたら行きます", "note": "'갈 수 있으면 간다'는 일본식 완곡 표현으로 불참 가능성이 큼"},
+    {"message_id": 23, "expression": "その時ご飯行きましょう", "note": "사교적 제안. 업무 항목 아님"}
+  ]
+}

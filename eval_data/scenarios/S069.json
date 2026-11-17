@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S069",
+  "creator": "김기범",
+  "topic": "도쿄 셰어하우스 4명이 쓰레기 분리배출 당번·밥솥·손님 숙박을 의논하는 방",
+  "participants": {"拓也": "ja", "美咲": "ja", "张敏": "zh", "Ryan": "en"},
+  "messages": [
+    {"id": 1, "user": "美咲", "text": "みんな、隣の人からまたゴミの分別ができてないって言われちゃった😢"},
+    {"id": 2, "user": "Ryan", "text": "oops sorry that might've been me… the plastic vs burnable thing still confuses me lol"},
+    {"id": 3, "user": "张敏", "text": "日本的垃圾分类太难了 😂"},
+    {"id": 4, "user": "美咲", "text": "当番表を作りませんか？月曜は燃える、水曜はプラ、金曜は資源ごみで、週ごとに担当交代"},
+    {"id": 5, "user": "拓也", "text": "賛成！", "reply_to": 4},
+    {"id": 6, "user": "Ryan", "text": "yes pls, I'll follow the chart 🙏", "reply_to": 4},
+    {"id": 7, "user": "张敏", "text": "好的，我同意 👍"},
+    {"id": 8, "user": "美咲", "text": "じゃあ今夜表を作って冷蔵庫に貼ります！"},
+    {"id": 9, "user": "拓也", "text": "张敏さん、管理会社にもゴミの件で一回電話してくれない？中国語できるスタッフいるらしいから", "mentions": ["张敏"]},
+    {"id": 10, "user": "张敏", "text": "嗯…我考虑一下，我怕说不清楚", "reply_to": 9},
+    {"id": 11, "user": "张敏", "text": "对了，电饭煲坏了，要不要一起买个新的？象印的大概一万五日元，四个人平摊"},
+    {"id": 12, "user": "拓也", "text": "いいね"},
+    {"id": 13, "user": "Ryan", "text": "maybe? do we really need a new one tho, the old one still kinda works if you jiggle the button"},
+    {"id": 14, "user": "Ryan", "text": "also my friend from Sydney wants to crash here for 2 weeks in Dec, is that ok? he'd sleep on the sofa"},
+    {"id": 15, "user": "美咲", "text": "2週間はちょっと長いかも…来週のハウスミーティングで決めよう", "reply_to": 14},
+    {"id": 16, "user": "拓也", "text": "うん、来週のミーティングで話そう"},
+    {"id": 17, "user": "张敏", "text": "OK"},
+    {"id": 18, "user": "拓也", "text": "あとWi-Fiまた切れてるんだけど、ルーター替えたほうがいいかも"},
+    {"id": 19, "user": "美咲", "text": "それは週末に改めて相談しましょう、値段も調べたいし", "reply_to": 18},
+    {"id": 20, "user": "Ryan", "text": "sure"},
+    {"id": 21, "user": "张敏", "text": "Ryan，这个月的rent你转了吗？房东问我了", "mentions": ["Ryan"]},
+    {"id": 22, "user": "美咲", "text": "当番表できました📋 冷蔵庫に貼ってあります！"},
+    {"id": 23, "user": "拓也", "text": "さすが！ありがとう"},
+    {"id": 24, "user": "Ryan", "text": "legend 🙌"},
+    {"id": 25, "user": "美咲", "text": "今度みんなで鍋パしようよ〜🍲"},
+    {"id": 26, "user": "张敏", "text": "好啊好啊"},
+    {"id": 27, "user": "Ryan", "text": "hotpot party!! someday 😆"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [4, 5, 6, 7, 8, 22], "description": "쓰레기 배출 당번표"},
+    {"gid": "I2", "anchor_ids": [9, 10], "description": "관리회사에 쓰레기 문제로 전화해 달라는 부탁에 대한 장민의 답"},
+    {"gid": "I3", "anchor_ids": [11, 12, 13], "description": "새 전기밥솥 공동 구매"},
+    {"gid": "I4", "anchor_ids": [14, 15, 16, 17], "description": "Ryan 친구의 12월 2주 숙박"},
+    {"gid": "I5", "anchor_ids": [18, 19, 20], "description": "와이파이 공유기 교체"},
+    {"gid": "I6", "anchor_ids": [21], "description": "Ryan에게 한 이번 달 집세 송금 질문"}
+  ],
+  "hedges": [
+    {"message_id": 10, "expression": "我考虑一下", "note": "말이 잘 안 통할까 걱정하며 답을 미룸. 사실상 거절일 수 있음."},
+    {"message_id": 13, "expression": "maybe? do we really need a new one tho", "note": "maybe로 시작하지만 필요성에 의문을 제기. 찬성으로 보기 어려움"},
+    {"message_id": 25, "expression": "今度みんなで鍋パしようよ", "note": "사교적 제안. 날짜 없음, 항목 아님"},
+    {"message_id": 27, "expression": "someday", "note": "맞장구. 약속 아님"}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S013",
+  "creator": "한형빈",
+  "topic": "다국적 사진 동아리 5명이 강릉 1박 2일 MT를 준비하는 방",
+  "participants": {"재민": "ko", "하린": "ko", "美優": "ja", "Tom": "en", "张敏": "zh"},
+  "messages": [
+    {"id": 1, "user": "재민", "text": "강릉 MT 숙소 경포대 펜션으로 잡을까요? 바베큐장 있음"},
+    {"id": 2, "user": "하린", "text": "펜션 좋아요!", "reply_to": 1},
+    {"id": 3, "user": "张敏", "text": "펜션可以👍"},
+    {"id": 4, "user": "하린", "text": "장보기 리스트는 제가 정리할게요. 먹고 싶은 거 오늘까지 말해 주세요"},
+    {"id": 5, "user": "美優", "text": "ありがとう！お菓子多めでお願い🍫", "reply_to": 4},
+    {"id": 6, "user": "Tom", "text": "chips and soju please lol"},
+    {"id": 7, "user": "재민", "text": "출발은 토요일 아침 7시 vs 9시? 일출 찍으려면 일찍 가야 하긴 함"},
+    {"id": 8, "user": "美優", "text": "7時は早すぎる…9時がいい😭"},
+    {"id": 9, "user": "Tom", "text": "7am for the sunrise shots, that's the whole point of a photo club trip", "reply_to": 7},
+    {"id": 10, "user": "张敏", "text": "我都行，看大家"},
+    {"id": 11, "user": "美優", "text": "张敏さん、車借りられるって言ってたよね？運転お願いできる？", "mentions": ["张敏"]},
+    {"id": 12, "user": "张敏", "text": "大概可以吧，我问一下我朋友车那天用不用", "reply_to": 11},
+    {"id": 13, "user": "하린", "text": "@Tom 저녁 레크리에이션 진행 Tom이 해 줄 수 있어요? 영어 게임 하면 재밌을 듯", "mentions": ["Tom"]},
+    {"id": 14, "user": "Tom", "text": "maybe... I'm not great at hosting stuff lol", "reply_to": 13},
+    {"id": 15, "user": "재민", "text": "아 잠깐 방금 펜션 사장님한테 연락 왔는데 그날 바베큐장 공사한대요 ㅠㅠ"},
+    {"id": 16, "user": "하린", "text": "헐 그럼 바베큐 못 하는 거예요?"},
+    {"id": 17, "user": "재민", "text": "네.. 그래서 그냥 바로 옆 리조트로 바꾸는 게 나을 듯. 바베큐 테라스 있음"},
+    {"id": 18, "user": "美優", "text": "リゾートに変更、賛成です！"},
+    {"id": 19, "user": "张敏", "text": "同意换度假村"},
+    {"id": 20, "user": "Tom", "text": "resort works 👍"},
+    {"id": 21, "user": "재민", "text": "숙소 리조트로 최종 변경할게요 ✅"},
+    {"id": 22, "user": "하린", "text": "회비는 얼마로 해요? 1인 7만 원?"},
+    {"id": 23, "user": "재민", "text": "회비는 인원 확정되고 나중에 다시 얘기해요. 아직 신입 몇 명 올지 몰라서", "reply_to": 22},
+    {"id": 24, "user": "하린", "text": "넵"},
+    {"id": 25, "user": "美優", "text": "@재민 カメラの三脚、部室のやつ借りてもいい？", "mentions": ["재민"]},
+    {"id": 26, "user": "Tom", "text": "after MT let's grab dinner sometime, just the 5 of us"},
+    {"id": 27, "user": "하린", "text": "좋아요 언제 한번 ㅎㅎ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 15, 17, 18, 19, 20, 21], "description": "MT 숙소(펜션 또는 리조트)"},
+    {"gid": "I2", "anchor_ids": [4, 5, 6], "description": "장보기 리스트 정리"},
+    {"gid": "I3", "anchor_ids": [7, 8, 9, 10], "description": "토요일 출발 시간(7시 또는 9시)"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "차량 운전 부탁에 대한 张敏의 답"},
+    {"gid": "I5", "anchor_ids": [13, 14], "description": "저녁 레크리에이션 진행에 대한 Tom의 답"},
+    {"gid": "I6", "anchor_ids": [22, 23, 24], "description": "MT 1인 회비"},
+    {"gid": "I7", "anchor_ids": [25], "description": "재민에게 한 동아리방 삼각대 대여 질문"}
+  ],
+  "hedges": [
+    {"message_id": 10, "expression": "我都行，看大家", "note": "결정을 남에게 넘겨 출발 시간 대립이 그대로 남음"},
+    {"message_id": 12, "expression": "大概可以吧", "note": "흐리는 표현"},
+    {"message_id": 14, "expression": "maybe... I'm not great at hosting", "note": "자신 없음을 내세운 완곡한 거절에 가까움."}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S091",
+  "creator": "정서현",
+  "topic": "한·영·중 배드민턴 클럽이 구민 대회 출전과 운영을 정하는 방",
+  "participants": {"지훈": "ko", "수아": "ko", "Ethan": "en", "吴静": "zh", "马超": "zh"},
+  "messages": [
+    {"id": 1, "user": "지훈", "text": "12월 구민 대회 혼합복식 나갈 사람! Ethan이랑 吴静 페어 어때요?", "mentions": ["Ethan", "吴静"]},
+    {"id": 2, "user": "吴静", "text": "我可以啊！😆", "reply_to": 1},
+    {"id": 3, "user": "Ethan", "text": "maybe, depends on my work schedule that week", "reply_to": 1},
+    {"id": 4, "user": "马超", "text": "羽毛球快用完了，要买新的"},
+    {"id": 5, "user": "지훈", "text": "马超가 사줄 수 있어? 영수증 주면 회비로 정산할게", "mentions": ["马超"]},
+    {"id": 6, "user": "马超", "text": "我考虑一下买哪个牌子，Yonex有点贵", "reply_to": 5},
+    {"id": 7, "user": "수아", "text": "그리고 코트 시간 수요일에서 목요일로 바꾸면 어때요? 수요일에 수업이 생겨서"},
+    {"id": 8, "user": "Ethan", "text": "thursday sounds ok", "reply_to": 7},
+    {"id": 9, "user": "吴静", "text": "지훈，比赛报名截止是哪天？", "mentions": ["지훈"]},
+    {"id": 10, "user": "지훈", "text": "회비도 다음 시즌부터 좀 올려야 할 것 같은데…"},
+    {"id": 11, "user": "수아", "text": "회비는 나중에 다시 얘기해요, 다들 지금 정신없잖아요 ㅋㅋ", "reply_to": 10},
+    {"id": 12, "user": "지훈", "text": "ㅇㅋ 나중에"},
+    {"id": 13, "user": "Ethan", "text": "@수아 could you coach the beginners on Saturdays? you're the best at footwork", "mentions": ["수아"]},
+    {"id": 14, "user": "수아", "text": "I'll try… 아 근데 토요일에 시간이 되려나 ㅎㅎ 일단 보고요", "reply_to": 13},
+    {"id": 15, "user": "马超", "text": "刚才那个，我来买吧，就买Yonex AS-30，质量好", "reply_to": 5},
+    {"id": 16, "user": "지훈", "text": "굿굿 고마워 马超!"},
+    {"id": 17, "user": "吴静", "text": "好的~"},
+    {"id": 18, "user": "수아", "text": "대회 신청은 어디서 해요? 구청 홈페이지?"},
+    {"id": 19, "user": "지훈", "text": "네 구청 홈페이지요! 吴静 마감은 이번 주 금요일이에요", "reply_to": 18},
+    {"id": 20, "user": "吴静", "text": "收到 谢谢！"},
+    {"id": 21, "user": "Ethan", "text": "after the tournament let's grab some beers lol"},
+    {"id": 22, "user": "马超", "text": "好啊 改天一起喝"},
+    {"id": 23, "user": "수아", "text": "좋아요 ㅋㅋ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3], "description": "구민 대회 혼합복식 이선-우징 페어 출전"},
+    {"gid": "I2", "anchor_ids": [4, 5, 6, 15, 16], "description": "셔틀콕 구매"},
+    {"gid": "I3", "anchor_ids": [7, 8], "description": "코트 요일 변경(수요일→목요일)"},
+    {"gid": "I4", "anchor_ids": [9, 18, 19, 20], "description": "우징이 지훈에게 물은 대회 신청 마감일"},
+    {"gid": "I5", "anchor_ids": [10, 11, 12], "description": "다음 시즌 회비 인상"},
+    {"gid": "I6", "anchor_ids": [13, 14], "description": "이선이 수아에게 부탁한 토요일 초보자 코칭"}
+  ],
+  "hedges": [
+    {"message_id": 3, "expression": "maybe, depends on my work schedule", "note": "일정 핑계로 출전 여부를 확답하지 않음"},
+    {"message_id": 6, "expression": "我考虑一下", "note": "흐리는 표현"},
+    {"message_id": 14, "expression": "I'll try… 일단 보고요", "note": "해 보겠다면서 바로 시간 문제를 들어 유보"}
+  ]
+}

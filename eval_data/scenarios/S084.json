@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S084",
+  "creator": "정서현",
+  "topic": "한·일·미·중 참가자가 한강 플로깅 봉사활동을 준비하는 방",
+  "participants": {"지수": "ko", "도윤": "ko", "Aoi": "ja", "Sarah": "en", "刘洋": "zh"},
+  "messages": [
+    {"id": 1, "user": "지수", "text": "이번 달 플로깅 11월 29일 토요일 오전 10시 어때요?"},
+    {"id": 2, "user": "Sarah", "text": "29th works for me!", "reply_to": 1},
+    {"id": 3, "user": "刘洋", "text": "可以，我那天有空"},
+    {"id": 4, "user": "도윤", "text": "저도 ㅇㅋ"},
+    {"id": 5, "user": "지수", "text": "그럼 29일 토요일 10시로 확정할게요 🌿"},
+    {"id": 6, "user": "지수", "text": "@Aoi 아오이도 와요?", "mentions": ["Aoi"]},
+    {"id": 7, "user": "Aoi", "text": "うーん、行けたら行く〜🙏 バイトのシフトまだ出てなくて", "reply_to": 6},
+    {"id": 8, "user": "Sarah", "text": "btw will we get a volunteer hours certificate? I need it for my visa stuff"},
+    {"id": 9, "user": "刘洋", "text": "夹子和手套谁去借？去年是区政府借的"},
+    {"id": 10, "user": "지수", "text": "도윤아 구청에서 집게랑 장갑 대여 가능해?", "mentions": ["도윤"]},
+    {"id": 11, "user": "도윤", "text": "아마 될걸요? 작년엔 됐었는데 ㅋㅋ", "reply_to": 10},
+    {"id": 12, "user": "刘洋", "text": "拍照的话我来拍吧，我有相机📷"},
+    {"id": 13, "user": "지수", "text": "오 고마워요 刘洋!"},
+    {"id": 14, "user": "Sarah", "text": "Should we make matching t-shirts? would look cute in photos"},
+    {"id": 15, "user": "Aoi", "text": "いいね〜"},
+    {"id": 16, "user": "도윤", "text": "근데 집합 장소는 어디예요?"},
+    {"id": 17, "user": "지수", "text": "뚝섬유원지역 2번 출구요! 그리고 Sarah, 1365 포털에 가입하면 외국인도 certificate 받을 수 있어요", "reply_to": 16},
+    {"id": 18, "user": "Sarah", "text": "perfect, thanks 지수!"},
+    {"id": 19, "user": "刘洋", "text": "下个月去哪儿捡？北汉山怎么样"},
+    {"id": 20, "user": "도윤", "text": "다음 달 장소는 이번 거 끝나고 다시 얘기해요", "reply_to": 19},
+    {"id": 21, "user": "지수", "text": "ㅇㅇ 그건 나중에 정해요"},
+    {"id": 22, "user": "Sarah", "text": "끝나고 brunch 먹으러 가요 lol"},
+    {"id": 23, "user": "刘洋", "text": "好呀 改天我请你们喝奶茶"},
+    {"id": 24, "user": "Aoi", "text": "楽しみ〜"},
+    {"id": 25, "user": "지수", "text": "쓰레기봉투는 제가 챙겨 갈게요"},
+    {"id": 26, "user": "Sarah", "text": "👍"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "플로깅 날짜와 시간"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "아오이의 참석 여부"},
+    {"gid": "I3", "anchor_ids": [8, 17, 18], "description": "사라가 물은 봉사시간 인증서 발급"},
+    {"gid": "I4", "anchor_ids": [9, 10, 11], "description": "구청 집게·장갑 대여"},
+    {"gid": "I5", "anchor_ids": [12, 13], "description": "활동 사진 촬영"},
+    {"gid": "I6", "anchor_ids": [14, 15], "description": "단체 티셔츠 제작"},
+    {"gid": "I7", "anchor_ids": [19, 20, 21], "description": "다음 달 플로깅 장소"},
+    {"gid": "I8", "anchor_ids": [25, 26], "description": "쓰레기봉투 준비"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "行けたら行く", "note": "'갈 수 있으면 갈게'는 일본어에서 불참에 가까운 관용 표현"},
+    {"message_id": 11, "expression": "아마 될걸요?", "note": "작년 경험에 기댄 추측일 뿐 실제 확인이나 신청은 하지 않음"}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S019",
+  "creator": "한형빈",
+  "topic": "한·일·미·중 공동연구 학생 5명이 싱가포르 학회 출장과 관광을 준비하는 방",
+  "participants": {"도윤": "ko", "陽菜": "ja", "Ben": "en", "何静": "zh", "宋杰": "zh"},
+  "messages": [
+    {"id": 1, "user": "도윤", "text": "포스터 인쇄 한국에서 해 갈까요 아니면 싱가포르 현지 업체?"},
+    {"id": 2, "user": "Ben", "text": "printing at home is safer, local shops might be booked during the conference", "reply_to": 1},
+    {"id": 3, "user": "何静", "text": "同意，在韩国印好带过去"},
+    {"id": 4, "user": "陽菜", "text": "賛成です。ポスターケースは私が持ってます"},
+    {"id": 5, "user": "도윤", "text": "그럼 한국에서 인쇄로 확정. 인쇄는 제가 맡을게요, 학교 앞 인쇄소에 금요일까지 맡기겠습니다"},
+    {"id": 6, "user": "宋杰", "text": "辛苦了도윤👍", "reply_to": 5},
+    {"id": 7, "user": "何静", "text": "@Ben 发表前我们能一起排练一次吗？你英语最好，帮我们看看", "mentions": ["Ben"]},
+    {"id": 8, "user": "Ben", "text": "sure, maybe thursday? not 100% sure about my schedule yet", "reply_to": 7},
+    {"id": 9, "user": "도윤", "text": "@陽菜 호텔 방 같이 쓸래요? 何静이랑 3인실 잡으면 싸대요", "mentions": ["陽菜"]},
+    {"id": 10, "user": "陽菜", "text": "ルームシェアですか…前向きに考えます", "reply_to": 9},
+    {"id": 11, "user": "宋杰", "text": "学会最后一天下午空着，去Gardens by the Bay还是圣淘沙？"},
+    {"id": 12, "user": "Ben", "text": "Sentosa! beach after a week of talks 🏖️"},
+    {"id": 13, "user": "陽菜", "text": "ガーデンズ・バイ・ザ・ベイの夜のショー見たいです"},
+    {"id": 14, "user": "도윤", "text": "그건 학회 끝나고 현지에서 컨디션 보고 다시 정해요", "reply_to": 11},
+    {"id": 15, "user": "宋杰", "text": "好，到时候再说"},
+    {"id": 16, "user": "Ben", "text": "fine by me"},
+    {"id": 17, "user": "何静", "text": "去机场的时候大家一起走吗？还是各自去？"},
+    {"id": 18, "user": "宋杰", "text": "一起走吧", "reply_to": 17},
+    {"id": 19, "user": "도윤", "text": "@何静 학회 등록비 영수증 받았어요? 학과에 정산 서류 내야 해서요", "mentions": ["何静"]},
+    {"id": 20, "user": "陽菜", "text": "そういえばシンガポールってガム持ち込みダメって本当？😂"},
+    {"id": 21, "user": "Ben", "text": "lol yes, leave your gum at home"},
+    {"id": 22, "user": "宋杰", "text": "哈哈哈"},
+    {"id": 23, "user": "陽菜", "text": "帰国したらみんなでお疲れ様会しましょう🍻"},
+    {"id": 24, "user": "도윤", "text": "좋아요 끝나고 맛있는 거 먹어요 ㅎㅎ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "포스터 인쇄 장소(한국 또는 현지)"},
+    {"gid": "I2", "anchor_ids": [5, 6], "description": "포스터 인쇄 맡기기"},
+    {"gid": "I3", "anchor_ids": [7, 8], "description": "발표 리허설에 대한 Ben의 답"},
+    {"gid": "I4", "anchor_ids": [9, 10], "description": "호텔 방 공유에 대한 陽菜의 답"},
+    {"gid": "I5", "anchor_ids": [11, 12, 13, 14, 15, 16], "description": "학회 마지막 날 오후 관광지"},
+    {"gid": "I6", "anchor_ids": [17, 18], "description": "공항까지 함께 이동할지 여부"},
+    {"gid": "I7", "anchor_ids": [19], "description": "何静에게 한 학회 등록비 영수증 질문"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "maybe thursday? not 100% sure", "note": "흐리는 표현"},
+    {"message_id": 10, "expression": "前向きに考えます", "note": "긍정처럼 들리지만 일본어 관용상 확답 회피."}
+  ]
+}

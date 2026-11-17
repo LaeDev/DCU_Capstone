@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S104",
+  "creator": "정서현",
+  "topic": "교내 해커톤에 나가는 한국인·유학생 혼합 팀 준비 방",
+  "participants": {"민준": "ko", "하린": "ko", "태호": "ko", "Jake": "en", "Priya": "en"},
+  "messages": [
+    {"id": 1, "user": "민준", "text": "해커톤 주제 떴어요!! \"지속가능한 캠퍼스\" 🌱 다음 주 토요일 9시 시작"},
+    {"id": 2, "user": "Jake", "text": "nice. idea: a food waste tracker for the cafeteria? you scan your tray and recieve points"},
+    {"id": 3, "user": "하린", "text": "오 ㅋㅋ 괜찮네요", "reply_to": 2},
+    {"id": 4, "user": "Priya", "text": "I can do the frontend in React. who's on backend?"},
+    {"id": 5, "user": "태호", "text": "백엔드는 제가 할게요. FastAPI로 갈게요", "reply_to": 4},
+    {"id": 6, "user": "Priya", "text": "👍 perfect"},
+    {"id": 7, "user": "민준", "text": "다들 토요일 몇시부터 와요? 저는 9시 정각에 가요"},
+    {"id": 8, "user": "하린", "text": "저 그날 오전에 알바라… 아마 1시쯤 합류할 것 같아요", "reply_to": 7},
+    {"id": 9, "user": "Jake", "text": "are we allowed to use UI templates or does it all have to be from scratch?"},
+    {"id": 10, "user": "Priya", "text": "also is there a max team size? my friend Leo wants to join"},
+    {"id": 11, "user": "민준", "text": "공지 보니까 템플릿은 오픈소스면 써도 된대요", "reply_to": 9},
+    {"id": 12, "user": "Jake", "text": "sweet"},
+    {"id": 13, "user": "민준", "text": "발표 자료는 하린 님이 맡아 주실 수 있어요? 디자인 잘하시잖아요", "mentions": ["하린"]},
+    {"id": 14, "user": "하린", "text": "음… 오후에 오니까 일단 보고요 😅", "reply_to": 13},
+    {"id": 15, "user": "태호", "text": "DB는 Firebase 쓸까요 Supabase 쓸까요?"},
+    {"id": 16, "user": "Jake", "text": "Supabase imo"},
+    {"id": 17, "user": "태호", "text": "그건 제가 월요일에 둘 다 테스트해 보고 다시 말할게요", "reply_to": 15},
+    {"id": 18, "user": "Priya", "text": "ok circle back Monday then"},
+    {"id": 19, "user": "민준", "text": "다들 노트북 충전기 꼭 챙기세요 ㅋㅋ 작년에 다 방전됨"},
+    {"id": 20, "user": "Jake", "text": "lol noted"},
+    {"id": 21, "user": "Priya", "text": "하린, after the hackathon let's grab 치맥 🍗", "mentions": ["하린"]},
+    {"id": 22, "user": "하린", "text": "좋아요 ㅋㅋ 다음에 꼭!"},
+    {"id": 23, "user": "Priya", "text": "wait so about Leo — can he join or not?", "reply_to": 10},
+    {"id": 24, "user": "태호", "text": "저 오늘 먼저 나갈게요 👋"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [2, 3], "description": "학식 음식물 쓰레기 트래커 아이디어"},
+    {"gid": "I2", "anchor_ids": [4, 5, 6], "description": "백엔드 담당"},
+    {"gid": "I3", "anchor_ids": [7, 8], "description": "하린의 토요일 합류 시간"},
+    {"gid": "I4", "anchor_ids": [9, 10, 11], "description": "Jake의 UI 템플릿 사용 가능 여부 질문"},
+    {"gid": "I5", "anchor_ids": [10, 23], "description": "Priya의 팀 인원(Leo 합류) 질문"},
+    {"gid": "I6", "anchor_ids": [13, 14], "description": "하린에게 부탁한 발표 자료"},
+    {"gid": "I7", "anchor_ids": [15, 16, 17, 18], "description": "DB 선택(Firebase/Supabase)"}
+  ],
+  "hedges": [
+    {"message_id": 8, "expression": "아마 ~것 같아요", "note": "추측으로만 답함, 정확한 시간은 확인되지 않음"},
+    {"message_id": 14, "expression": "일단 보고요", "note": "수락을 미루는 표현"}
+  ]
+}

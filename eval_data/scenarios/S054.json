@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S054",
+  "creator": "김기범",
+  "topic": "핀테크 스타트업 보안팀이 외부 보안 감사에 대비하는 방",
+  "participants": {"지수": "ko", "성호": "ko", "陈晨": "zh", "Mark": "en"},
+  "messages": [
+    {"id": 1, "user": "지수", "text": "보안 감사 2주 남았습니다 😇 체크리스트 공유했어요"},
+    {"id": 2, "user": "Mark", "text": "thanks. first thing, which pentest vendor are we going with?"},
+    {"id": 3, "user": "陈晨", "text": "我们之前用的那家报价涨了30%", "reply_to": 2},
+    {"id": 4, "user": "성호", "text": "다른 데 두 군데 견적 받는 중이에요"},
+    {"id": 5, "user": "陈晨", "text": "那这个下周再定吧，等报价都到齐", "reply_to": 2},
+    {"id": 6, "user": "Mark", "text": "ok, next week then"},
+    {"id": 7, "user": "지수", "text": "Mark, access control policy 문서 업데이트 해 줄 수 있어요? 작년 버전이라서", "mentions": ["Mark"]},
+    {"id": 8, "user": "Mark", "text": "yep I'll handle it, will send a draft by Wed", "reply_to": 7},
+    {"id": 9, "user": "陈晨", "text": "성호，SOC2的证据文件夹在哪里？我找不到", "mentions": ["성호"]},
+    {"id": 10, "user": "성호", "text": "아 근데 2FA 전사 강제 적용 언제 할까요?"},
+    {"id": 11, "user": "지수", "text": "이번 주 금요일에 바로 하죠", "reply_to": 10},
+    {"id": 12, "user": "Mark", "text": "Friday works"},
+    {"id": 13, "user": "성호", "text": "오케이 금요일"},
+    {"id": 14, "user": "지수", "text": "陈晨님, 감사 인터뷰에 같이 들어와 주실 수 있어요? 인프라 질문 나올 것 같아서", "mentions": ["陈晨"]},
+    {"id": 15, "user": "陈晨", "text": "看情况吧，那天我可能要出差", "reply_to": 14},
+    {"id": 16, "user": "Mark", "text": "hmm wait, Friday is the end-of-month close for finance. if 2FA breaks their logins we're dead"},
+    {"id": 17, "user": "지수", "text": "아 맞다.. 그럼 2FA는 1월 5일 월요일로 바꾸죠", "reply_to": 16},
+    {"id": 18, "user": "Mark", "text": "Jan 5 👍"},
+    {"id": 19, "user": "성호", "text": "넵 1월 5일로 공지할게요"},
+    {"id": 20, "user": "Mark", "text": "should we do daily standups for audit prep until the audit?"},
+    {"id": 21, "user": "성호", "text": "ㅇㅇ"},
+    {"id": 22, "user": "지수", "text": "어제 회식 사진 누가 올려 주세요 ㅋㅋ"},
+    {"id": 23, "user": "陈晨", "text": "哈哈我拍了好多，等下发"},
+    {"id": 24, "user": "Mark", "text": "lol"},
+    {"id": 25, "user": "지수", "text": "그럼 다들 화이팅!"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [2, 3, 5, 6], "description": "모의 해킹(pentest) 업체 선정"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "접근 통제 정책 문서 갱신"},
+    {"gid": "I3", "anchor_ids": [9], "description": "SOC2 증빙 폴더 위치에 대한 陈晨의 질문"},
+    {"gid": "I4", "anchor_ids": [10, 11, 17, 18], "description": "2FA 전사 강제 적용 시점"},
+    {"gid": "I5", "anchor_ids": [14, 15], "description": "감사 인터뷰 동석에 대한 陈晨의 답"},
+    {"gid": "I6", "anchor_ids": [20, 21], "description": "감사 전까지 매일 스탠드업 진행"}
+  ],
+  "hedges": [
+    {"message_id": 15, "expression": "看情况吧", "note": "출장 가능성을 들며 확답을 피함"}
+  ]
+}

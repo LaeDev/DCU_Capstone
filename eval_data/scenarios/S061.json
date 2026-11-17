@@ -1,0 +1,49 @@
+{
+  "scenario_id": "S061",
+  "creator": "김기범",
+  "topic": "서울 셰어하우스 4명이 가스비·세탁기 고장·청소 당번을 정하는 방",
+  "participants": {"민지": "ko", "王磊": "zh", "Chris": "en", "あおい": "ja"},
+  "messages": [
+    {"id": 1, "user": "민지", "text": "다들 이번 달 가스비 고지서 나왔어요 ㅠ 128,400원... 겨울이라 확 뛰었네요"},
+    {"id": 2, "user": "Chris", "text": "oof that's a lot 😂"},
+    {"id": 3, "user": "민지", "text": "그냥 4명이서 n분의 1 할까요? 1인 32,100원"},
+    {"id": 4, "user": "Chris", "text": "n分の1 is fair, I'm in", "reply_to": 3},
+    {"id": 5, "user": "王磊", "text": "同意，我没意见 👍", "reply_to": 3},
+    {"id": 6, "user": "あおい", "text": "私もそれでOKです！"},
+    {"id": 7, "user": "민지", "text": "ㅇㅋ 그럼 이번 주 금요일까지 제 계좌로 보내주세요~"},
+    {"id": 8, "user": "王磊", "text": "对了，洗衣机又坏了，脱水的时候一直响 😩"},
+    {"id": 9, "user": "Chris", "text": "yeah it was making that noise last night too lol"},
+    {"id": 10, "user": "민지", "text": "집주인님이 수리 기사 직접 부르라고 하셨는데 누가 전화 좀 해줄 수 있어요? 저 이번 주 시험이라..."},
+    {"id": 11, "user": "王磊", "text": "OK我来打电话吧，明天上午我没课", "reply_to": 10},
+    {"id": 12, "user": "민지", "text": "감사감사 🙏"},
+    {"id": 13, "user": "あおい", "text": "あと掃除当番のことなんですけど、毎週ローテーションより場所ごとに担当決めたほうがよくないですか？"},
+    {"id": 14, "user": "Chris", "text": "I kinda prefer weekly rotation tbh, zones get unfair. bathroom guy suffers lol", "reply_to": 13},
+    {"id": 15, "user": "민지", "text": "저는 あおい씨 의견에 찬성! 매주 바뀌면 까먹어요 ㅋㅋ"},
+    {"id": 16, "user": "王磊", "text": "我觉得每周轮换比较好，不然一直打扫厕所的人太惨了 😂"},
+    {"id": 17, "user": "Chris", "text": "lol so it's 2 vs 2... we're stuck"},
+    {"id": 18, "user": "민지", "text": "@Chris 근데 새로 들어오는 분 입주 날짜 정해졌어요? 방 청소 미리 해야 해서요", "mentions": ["Chris"]},
+    {"id": 19, "user": "Chris", "text": "maybe next week? landlord said something, we'll see", "reply_to": 18},
+    {"id": 20, "user": "王磊", "text": "客厅那个沙发也太旧了，要不要换一个？二手的也行"},
+    {"id": 21, "user": "민지", "text": "오 좋아요 근데 돈이 좀 들 것 같은데"},
+    {"id": 22, "user": "Chris", "text": "I'm down but money's tight this month"},
+    {"id": 23, "user": "王磊", "text": "那这个下周再定吧，等大家发工资"},
+    {"id": 24, "user": "민지", "text": "ㅇㅇ 소파는 다음 주에 다시 얘기해요"},
+    {"id": 25, "user": "あおい", "text": "すみません、明日の午後に荷物届くんですけど、誰か家にいたら受け取ってもらえますか？🙏"},
+    {"id": 26, "user": "Chris", "text": "btw anyone watching the game tonight? 🍺"},
+    {"id": 27, "user": "민지", "text": "ㅋㅋ 다음에 다같이 치맥 한번 해요"},
+    {"id": 28, "user": "王磊", "text": "好啊 改天一起吃饭"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [3, 4, 5, 6], "description": "이번 달 가스비 분담 방식"},
+    {"gid": "I2", "anchor_ids": [10, 11], "description": "세탁기 수리 기사에게 전화할 사람"},
+    {"gid": "I3", "anchor_ids": [13, 14, 15, 16, 17], "description": "청소 당번 운영 방식(주간 순환 또는 구역 담당)"},
+    {"gid": "I4", "anchor_ids": [18, 19], "description": "새 하우스메이트 입주 날짜에 대한 Chris의 답"},
+    {"gid": "I5", "anchor_ids": [20, 21, 22, 23, 24], "description": "거실 소파 교체"},
+    {"gid": "I6", "anchor_ids": [25], "description": "내일 오후 택배를 대신 받아 달라는 아오이의 부탁"}
+  ],
+  "hedges": [
+    {"message_id": 19, "expression": "maybe next week? ... we'll see", "note": "추측(maybe)과 얼버무림(we'll see)으로만 답하고 날짜를 확인해 주지 않음"},
+    {"message_id": 27, "expression": "다음에 다같이 치맥 한번 해요", "note": "인사성 제안. 실제 약속이 아님"},
+    {"message_id": 28, "expression": "改天一起吃饭", "note": "'언제 밥 한번' 류의 사교적 표현. 일정 없음"}
+  ]
+}

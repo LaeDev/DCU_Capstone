@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S007",
+  "creator": "한형빈",
+  "topic": "영어권·중국 러닝 동호회 5명이 상하이 마라톤 원정을 준비하는 방",
+  "participants": {"Jake": "en", "Hannah": "en", "赵磊": "zh", "孙悦": "zh", "周杰": "zh"},
+  "messages": [
+    {"id": 1, "user": "Jake", "text": "ok Shanghai marathon registration opens next week. are we all doing the half or is anyone brave enough for the full? 😅"},
+    {"id": 2, "user": "孙悦", "text": "半马吧，全马我肯定跑不完", "reply_to": 1},
+    {"id": 3, "user": "Hannah", "text": "half for me too"},
+    {"id": 4, "user": "周杰", "text": "我也半马"},
+    {"id": 5, "user": "赵磊", "text": "那就都报半马，没人反对就这么定了"},
+    {"id": 6, "user": "Jake", "text": "half it is 🏃"},
+    {"id": 7, "user": "赵磊", "text": "报名我来弄，你们把护照信息私发给我就行"},
+    {"id": 8, "user": "Hannah", "text": "thanks Lei!! sending now", "reply_to": 7},
+    {"id": 9, "user": "孙悦", "text": "@Hannah 周五去expo领号码布，你能一起去吗？我们可以帮你代领也行", "mentions": ["Hannah"]},
+    {"id": 10, "user": "Hannah", "text": "maybe? depends on whether I can leave work early friday", "reply_to": 9},
+    {"id": 11, "user": "Jake", "text": "@周杰 did you book the hotel near the start line yet? the Bund ones are filling up", "mentions": ["周杰"]},
+    {"id": 12, "user": "周杰", "text": "回头再说吧，最近有点忙", "reply_to": 11},
+    {"id": 13, "user": "孙悦", "text": "跑完去哪儿吃饭？我想吃小笼包"},
+    {"id": 14, "user": "Jake", "text": "lol I'll want literally anything. but let's circle back once we see the course map, depends where the finish is", "reply_to": 13},
+    {"id": 15, "user": "赵磊", "text": "对，终点出来再说"},
+    {"id": 16, "user": "Hannah", "text": "agreed"},
+    {"id": 17, "user": "周杰", "text": "从浦东机场到酒店，我们打车还是坐地铁？"},
+    {"id": 18, "user": "孙悦", "text": "地铁吧", "reply_to": 17},
+    {"id": 19, "user": "Jake", "text": "@孙悦 do you know if there's a bag drop at the start? I'll have a backpack", "mentions": ["孙悦"]},
+    {"id": 20, "user": "Hannah", "text": "omg I just saw the elevation chart, it's basically flat 🙌"},
+    {"id": 21, "user": "周杰", "text": "哈哈上海哪有山"},
+    {"id": 22, "user": "赵磊", "text": "报名表我已经填了一半了，明天前搞定"},
+    {"id": 23, "user": "Jake", "text": "🙏🙏"},
+    {"id": 24, "user": "Hannah", "text": "after the race we should do a proper team dinner back home too, been ages"},
+    {"id": 25, "user": "孙悦", "text": "好呀改天一起聚😋"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "참가 종목(하프 또는 풀)"},
+    {"gid": "I2", "anchor_ids": [7, 8, 22], "description": "단체 참가 신청"},
+    {"gid": "I3", "anchor_ids": [9, 10], "description": "금요일 엑스포 배번 수령 동행에 대한 Hannah의 답"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "출발선 근처 호텔 예약에 대한 周杰의 답"},
+    {"gid": "I5", "anchor_ids": [13, 14, 15, 16], "description": "완주 후 식사 장소"},
+    {"gid": "I6", "anchor_ids": [17, 18], "description": "푸둥공항에서 호텔까지 이동 방법"},
+    {"gid": "I7", "anchor_ids": [19], "description": "孙悦에게 한 출발 지점 짐 보관 질문"}
+  ],
+  "hedges": [
+    {"message_id": 10, "expression": "maybe? depends on whether I can leave work early", "note": "조건부 '아마도'."},
+    {"message_id": 12, "expression": "回头再说吧", "note": "'나중에 얘기하자'로 예약 여부를 피함. 기한 없는 회피라 연기보다는 모호한 답"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scenario_id": "S037",
+  "creator": "한형빈",
+  "topic": "마케팅원론 수업 팀이 소비자 설문조사를 설계하고 분담하는 방",
+  "participants": {"은지": "ko", "상우": "ko", "陽菜": "ja", "Ava": "en"},
+  "messages": [
+    {"id": 1, "user": "은지", "text": "마케팅 설문 플랫폼 구글폼으로 할까요 네이버폼으로 할까요?"},
+    {"id": 2, "user": "Ava", "text": "Google Forms! Naver needs a Korean login I think", "reply_to": 1},
+    {"id": 3, "user": "陽菜", "text": "Googleフォームがいいです、日本の友達も答えやすいし"},
+    {"id": 4, "user": "상우", "text": "구글폼 ㄱㄱ"},
+    {"id": 5, "user": "은지", "text": "구글폼 확정이요 👌"},
+    {"id": 6, "user": "은지", "text": "상우야 설문 문항 초안 좀 써줄 수 있어? 15문항 정도", "mentions": ["상우"]},
+    {"id": 7, "user": "상우", "text": "아 이번 주는 좀... 봐서요", "reply_to": 6},
+    {"id": 8, "user": "은지", "text": "陽菜 씨 일본인 응답자도 좀 모아줄 수 있어요? 한일 비교 분석하면 좋을 것 같아서", "mentions": ["陽菜"]},
+    {"id": 9, "user": "陽菜", "text": "やります！10人は集めます💪", "reply_to": 8},
+    {"id": 10, "user": "은지", "text": "감사해요 ㅠㅠ"},
+    {"id": 11, "user": "Ava", "text": "do we have budget for incentives? like starbucks gifticons for respondents?"},
+    {"id": 12, "user": "은지", "text": "Ava 혹시 영어 버전 번역해줄 수 있어요? 유학생 응답도 받게", "mentions": ["Ava"]},
+    {"id": 13, "user": "Ava", "text": "maybe, depends on how long the final survey is", "reply_to": 12},
+    {"id": 14, "user": "陽菜", "text": "分析ってSPSS使う？Excelでいける？"},
+    {"id": 15, "user": "상우", "text": "SPSS 라이선스 학교에서 주잖아", "reply_to": 14},
+    {"id": 16, "user": "Ava", "text": "never used SPSS tbh"},
+    {"id": 17, "user": "은지", "text": "분석 도구는 설문 다 모이고 나서 정해도 될 것 같아요"},
+    {"id": 18, "user": "陽菜", "text": "そうですね、来週改めて決めましょう", "reply_to": 17},
+    {"id": 19, "user": "상우", "text": "ㅇㅋ"},
+    {"id": 20, "user": "Ava", "text": "은지 your slides last time were sooo good btw"},
+    {"id": 21, "user": "은지", "text": "헐 감사합니다 ㅎㅎ"},
+    {"id": 22, "user": "陽菜", "text": "今度みんなでカフェ行きましょう〜☕"},
+    {"id": 23, "user": "Ava", "text": "yes plz"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "설문 플랫폼"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "상우에게 한 설문 문항 초안 요청"},
+    {"gid": "I3", "anchor_ids": [8, 9], "description": "일본인 응답자 모집"},
+    {"gid": "I4", "anchor_ids": [11], "description": "응답자 인센티브 예산"},
+    {"gid": "I5", "anchor_ids": [12, 13], "description": "에이바에게 한 영어 버전 번역 요청"},
+    {"gid": "I6", "anchor_ids": [14, 15, 16, 17, 18], "description": "분석 도구(SPSS 또는 엑셀)"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "이번 주는 좀... 봐서요", "note": "말끝을 흐리며 미룸"},
+    {"message_id": 13, "expression": "maybe, depends on", "note": "설문 길이에 달렸다는 조건부 답"}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S021",
+  "creator": "한형빈",
+  "topic": "국제교류 동아리 운영진이 신입생 환영회를 준비하는 방",
+  "participants": {"서연": "ko", "도윤": "ko", "李娜": "zh", "さくら": "ja", "Ethan": "en"},
+  "messages": [
+    {"id": 1, "user": "서연", "text": "얘들아 신입생 환영회 날짜 투표 올렸어! 3/14(금) vs 3/15(토) 오늘 밤 12시까지 투표해줘 🙏"},
+    {"id": 2, "user": "Ethan", "text": "Voted Friday 👍", "reply_to": 1},
+    {"id": 3, "user": "李娜", "text": "我投周五，周六我要打工", "reply_to": 1},
+    {"id": 4, "user": "さくら", "text": "金曜日に一票です〜", "reply_to": 1},
+    {"id": 5, "user": "도윤", "text": "나도 금욜. 근데 장소는 어디로 해? 학생회관 2층 세미나실 비어있나"},
+    {"id": 6, "user": "서연", "text": "학생회관 아마 될 거야. 도윤아 니가 예약 좀 해줄 수 있어?", "reply_to": 5, "mentions": ["도윤"]},
+    {"id": 7, "user": "도윤", "text": "ㅇㅋ 제가 예약할게요 내일 오전에 학생지원팀 가서 신청함", "reply_to": 6},
+    {"id": 8, "user": "서연", "text": "땡큐 👍"},
+    {"id": 9, "user": "서연", "text": "그리고 李娜 혹시 중국 간식 좀 준비해줄 수 있어? 유학생 신입들 반응 좋을 듯", "mentions": ["李娜"]},
+    {"id": 10, "user": "さくら", "text": "ポスターは私がやります！Canvaにいいテンプレあるし"},
+    {"id": 11, "user": "Ethan", "text": "nice, sakura's designs are always 🔥", "reply_to": 10},
+    {"id": 12, "user": "李娜", "text": "嗯…我考虑一下，最近有点忙", "reply_to": 9},
+    {"id": 13, "user": "서연", "text": "투표 마감! 금요일 4표, 토요일 0표 → 3/14 금요일로 확정이에요 🎉", "reply_to": 1},
+    {"id": 14, "user": "도윤", "text": "굿굿"},
+    {"id": 15, "user": "서연", "text": "@Ethan 사회 영어 파트 맡아줄 수 있어? 교환학생들 많이 올 거라", "mentions": ["Ethan"]},
+    {"id": 16, "user": "さくら", "text": "ポスター、たぶん金曜までにはできると思う"},
+    {"id": 17, "user": "도윤", "text": "회비는 얼마로 할까? 만원? 만오천원?"},
+    {"id": 18, "user": "李娜", "text": "一万韩元就够了吧", "reply_to": 17},
+    {"id": 19, "user": "서연", "text": "음 간식비 견적 나와봐야 알 것 같아.. 회비는 나중에 다시 얘기해요", "reply_to": 17},
+    {"id": 20, "user": "도윤", "text": "ㅇㅋ 견적 나오면 다시 ㄱㄱ"},
+    {"id": 21, "user": "Ethan", "text": "btw is the room big enough for like 40 ppl?"},
+    {"id": 22, "user": "도윤", "text": "세미나실 최대 50명이라 ㄱㅊ", "reply_to": 21},
+    {"id": 23, "user": "さくら", "text": "終わったらみんなでご飯行きたいね〜"},
+    {"id": 24, "user": "李娜", "text": "好啊，改天请你们吃火锅🍲", "reply_to": 23},
+    {"id": 25, "user": "서연", "text": "오 훠궈 ㅋㅋㅋ 콜"},
+    {"id": 26, "user": "Ethan", "text": "lol I'm in for hotpot anytime"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 13], "description": "신입생 환영회 날짜"},
+    {"gid": "I2", "anchor_ids": [5, 6, 7], "description": "학생회관 세미나실 예약"},
+    {"gid": "I3", "anchor_ids": [9, 12], "description": "리나에게 한 중국 간식 준비 요청"},
+    {"gid": "I4", "anchor_ids": [10, 11], "description": "환영회 포스터 제작"},
+    {"gid": "I5", "anchor_ids": [15], "description": "이선에게 한 영어 사회 요청"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19, 20], "description": "환영회 회비 금액"}
+  ],
+  "hedges": [
+    {"message_id": 12, "expression": "我考虑一下", "note": "바쁘다는 말과 함께 나와 사실상 거절일 수 있음"},
+    {"message_id": 16, "expression": "たぶん…と思う", "note": "완성 시점을 추정으로 흐림"}
+  ]
+}

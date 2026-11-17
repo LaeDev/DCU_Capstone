@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S001",
+  "creator": "한형빈",
+  "topic": "한·일·미·중 친구 5명이 제주도 졸업여행을 준비하는 방",
+  "participants": {"지훈": "ko", "서연": "ko", "Yuki": "ja", "Alex": "en", "李娜": "zh"},
+  "messages": [
+    {"id": 1, "user": "지훈", "text": "졸업여행 제주도로 가는 건 다들 오케이죠? 날짜만 정하면 됨! 12/20(토) 출발 vs 12/27(토) 출발 투표 ㄱㄱ"},
+    {"id": 2, "user": "서연", "text": "저는 20일이요 27일은 가족 모임 있어서 ㅠㅠ", "reply_to": 1},
+    {"id": 3, "user": "Yuki", "text": "20日がいいです！", "reply_to": 1},
+    {"id": 4, "user": "Alex", "text": "20th works for me 👍", "reply_to": 1},
+    {"id": 5, "user": "李娜", "text": "我两天都可以，那就20号吧", "reply_to": 1},
+    {"id": 6, "user": "지훈", "text": "ㅇㅋ 전원 20일 가능이니까 12/20 출발로 마감할게요 ✅"},
+    {"id": 7, "user": "지훈", "text": "렌터카는 제가 예약할게요. 7인승으로 알아볼게요"},
+    {"id": 8, "user": "서연", "text": "오 지훈 감사감사 🙏", "reply_to": 7},
+    {"id": 9, "user": "지훈", "text": "@Yuki 혹시 국제운전면허 있어요? 운전 나눠서 하면 좋을 것 같아서", "mentions": ["Yuki"]},
+    {"id": 10, "user": "Yuki", "text": "たぶんあると思う…期限がいつまでかはちょっと確認してみるね", "reply_to": 9},
+    {"id": 11, "user": "李娜", "text": "住的地方呢？我觉得민박比较有气氛"},
+    {"id": 12, "user": "Alex", "text": "honestly I'd prefer a hotel, shared bathrooms are rough lol", "reply_to": 11},
+    {"id": 13, "user": "서연", "text": "저도 게스트하우스 감성 좋은데... 근데 Alex 말도 make sense ㅋㅋ"},
+    {"id": 14, "user": "李娜", "text": "那两边都再看看吧🤔"},
+    {"id": 15, "user": "서연", "text": "@Alex 부산에서 비행기 타고 온다고 했죠? 몇 시 도착이에요? 공항 픽업 시간 맞추려고요", "mentions": ["Alex"]},
+    {"id": 16, "user": "Yuki", "text": "한라산登りたい人いる？🏔️"},
+    {"id": 17, "user": "지훈", "text": "한라산 좋죠 근데 12월이면 눈 와서 아이젠 같은 장비 필요할 수도. 그건 날씨 보고 나중에 다시 얘기해요", "reply_to": 16},
+    {"id": 18, "user": "Yuki", "text": "了解です！"},
+    {"id": 19, "user": "李娜", "text": "好的👌"},
+    {"id": 20, "user": "Alex", "text": "also who's handling the shared budget spreadsheet?"},
+    {"id": 21, "user": "李娜", "text": "我来做吧，今天晚上发给大家", "reply_to": 20},
+    {"id": 22, "user": "지훈", "text": "오 李娜 감사요!!"},
+    {"id": 23, "user": "Alex", "text": "legend 🙌"},
+    {"id": 24, "user": "서연", "text": "아 그리고 여행 끝나고 서울 오면 다 같이 밥 한번 먹어요 ㅋㅋ"},
+    {"id": 25, "user": "李娜", "text": "好啊 改天一起吃火锅🍲", "reply_to": 24},
+    {"id": 26, "user": "Yuki", "text": "いいね〜🍲"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "제주도 출발 날짜"},
+    {"gid": "I2", "anchor_ids": [7, 8], "description": "렌터카 예약"},
+    {"gid": "I3", "anchor_ids": [9, 10], "description": "Yuki의 국제운전면허 보유 여부"},
+    {"gid": "I4", "anchor_ids": [11, 12, 13, 14], "description": "숙소 형태(민박·게스트하우스 또는 호텔)"},
+    {"gid": "I5", "anchor_ids": [15], "description": "Alex의 제주 도착 시간"},
+    {"gid": "I6", "anchor_ids": [16, 17, 18, 19], "description": "한라산 등반 여부"},
+    {"gid": "I7", "anchor_ids": [20, 21], "description": "공동 예산 스프레드시트 작성"}
+  ],
+  "hedges": [
+    {"message_id": 10, "expression": "たぶんあると思う…確認してみるね", "note": "흐리는 표현"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S023",
+  "creator": "한형빈",
+  "topic": "기숙사 같은 층 교환학생들이 공용 주방 관리와 할로윈 파티를 정하는 방",
+  "participants": {"王伟": "zh", "陈静": "zh", "Olivia": "en", "Lucas": "en", "葵": "ja"},
+  "messages": [
+    {"id": 1, "user": "Olivia", "text": "Hey floor 4! the kitchen is getting kinda gross 😅 proposal: weekly cleaning rotation - Mon Wei, Tue Jing, Wed me, Thu Lucas, Fri Aoi?"},
+    {"id": 2, "user": "王伟", "text": "好的没问题，周一我来", "reply_to": 1},
+    {"id": 3, "user": "葵", "text": "賛成です！金曜日大丈夫です", "reply_to": 1},
+    {"id": 4, "user": "Lucas", "text": "works for me"},
+    {"id": 5, "user": "陈静", "text": "周二OK 👌"},
+    {"id": 6, "user": "Olivia", "text": "perfect, rotation starts next Monday then ✅"},
+    {"id": 7, "user": "葵", "text": "あと電子レンジ壊れてない？ボタン押しても動かない…"},
+    {"id": 8, "user": "Olivia", "text": "@Lucas you're the one who talks to the dorm office the most, can you report the microwave?", "reply_to": 7, "mentions": ["Lucas"]},
+    {"id": 9, "user": "Lucas", "text": "yeah I'll email the dorm office tonight 👍", "reply_to": 8},
+    {"id": 10, "user": "王伟", "text": "洗洁精和垃圾袋快没了，我们一起买吧？"},
+    {"id": 11, "user": "Olivia", "text": "sure! split evenly or based on who uses the kitchen more?", "reply_to": 10},
+    {"id": 12, "user": "王伟", "text": "AA吧，简单"},
+    {"id": 13, "user": "Lucas", "text": "idk, I barely cook tho lol"},
+    {"id": 14, "user": "陈静", "text": "对了 Halloween party 什么时候办？"},
+    {"id": 15, "user": "Olivia", "text": "either the 30th or the 31st? some ppl still have midterms", "reply_to": 14},
+    {"id": 16, "user": "Lucas", "text": "let's circle back Monday once everyone knows their exam schedule"},
+    {"id": 17, "user": "Olivia", "text": "ok Monday it is for the date", "reply_to": 16},
+    {"id": 18, "user": "Olivia", "text": "Jing, could you make dumplings for the party? everyone loved them last time 🥟", "mentions": ["陈静"]},
+    {"id": 19, "user": "陈静", "text": "看情况吧，那周我有两门考试", "reply_to": 18},
+    {"id": 20, "user": "王伟", "text": "OK我那天可以帮忙包"},
+    {"id": 21, "user": "Olivia", "text": "Aoi, could you put name labels on the fridge shelves? ppl keep taking other ppl's stuff", "mentions": ["葵"]},
+    {"id": 22, "user": "Lucas", "text": "wait who took my yogurt 😂"},
+    {"id": 23, "user": "王伟", "text": "不是我哈哈"},
+    {"id": 24, "user": "葵", "text": "私じゃないよ〜😂", "reply_to": 22},
+    {"id": 25, "user": "Olivia", "text": "lol mystery"},
+    {"id": 26, "user": "Lucas", "text": "Aoiさん thanks for noticing the microwave btw"},
+    {"id": 27, "user": "葵", "text": "いえいえ〜 今度みんなでご飯行こう！"},
+    {"id": 28, "user": "陈静", "text": "好呀，改天请你们吃饭"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 6], "description": "주방 청소 요일별 당번"},
+    {"gid": "I2", "anchor_ids": [7, 8, 9], "description": "전자레인지 고장 신고"},
+    {"gid": "I3", "anchor_ids": [10, 11, 12, 13], "description": "세제·쓰레기봉투 공동구매 비용 분담 방식"},
+    {"gid": "I4", "anchor_ids": [14, 15, 16, 17], "description": "할로윈 파티 날짜"},
+    {"gid": "I5", "anchor_ids": [18, 19], "description": "천징에게 한 파티용 만두 요청"},
+    {"gid": "I6", "anchor_ids": [21], "description": "아오이에게 한 냉장고 칸 이름표 요청"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "idk, I barely cook tho", "note": "균등 분담에 대한 우회적 이견, 찬반을 분명히 하지 않음"},
+    {"message_id": 19, "expression": "看情况吧", "note": "시험을 이유로 든 '상황 봐서'"}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "scenario_id": "S095",
+  "creator": "정서현",
+  "topic": "한·일·미·중 러닝 크루가 하프마라톤 출전과 크루 운영을 정하는 방",
+  "participants": {"준영": "ko", "서연": "ko", "涼介": "ja", "Noah": "en", "何静": "zh"},
+  "messages": [
+    {"id": 1, "user": "준영", "text": "3월 서울 하프마라톤 단체 신청할 사람? 단체로 하면 10% 할인이래요"},
+    {"id": 2, "user": "Noah", "text": "I'm in!! 🏃", "reply_to": 1},
+    {"id": 3, "user": "何静", "text": "我也想报，但是要看那周有没有考试"},
+    {"id": 4, "user": "서연", "text": "저도 하고 싶은데 아직 일정이…"},
+    {"id": 5, "user": "준영", "text": "그럼 단체 신청은 다음 주 월요일에 인원 다시 확인하고 정해요"},
+    {"id": 6, "user": "Noah", "text": "sounds good, Monday", "reply_to": 5},
+    {"id": 7, "user": "涼介", "text": "了解です"},
+    {"id": 8, "user": "서연", "text": "涼介さん, 이번 달부터 토요일 정기런 리더 맡아줄 수 있어요?", "mentions": ["涼介"]},
+    {"id": 9, "user": "涼介", "text": "うーん、ちょっと様子見ます…朝起きられるか自信なくて😅", "reply_to": 8},
+    {"id": 10, "user": "준영", "text": "Noah, 대회 날 2시간 페이스메이커 해줄 수 있어요?", "mentions": ["Noah"]},
+    {"id": 11, "user": "Noah", "text": "maybe? haven't done pacing before lol", "reply_to": 10},
+    {"id": 12, "user": "何静", "text": "서연，周三的夜跑能不能从汉江改到奥林匹克公园？离我家近", "mentions": ["서연"]},
+    {"id": 13, "user": "서연", "text": "크루 티셔츠 색 투표해요! 네온 그린 vs 블랙"},
+    {"id": 14, "user": "Noah", "text": "neon green, visible at night"},
+    {"id": 15, "user": "준영", "text": "블랙이 깔끔하죠"},
+    {"id": 16, "user": "何静", "text": "黑色！"},
+    {"id": 17, "user": "涼介", "text": "ネオングリーンで"},
+    {"id": 18, "user": "서연", "text": "아 2대2 ㅋㅋ 저까지 고민 중"},
+    {"id": 19, "user": "서연", "text": "何静, Strava 클럽 만들어 줄 수 있어요? 기록 같이 보게", "mentions": ["何静"]},
+    {"id": 20, "user": "何静", "text": "回头再说吧，我最近手机内存满了😂", "reply_to": 19},
+    {"id": 21, "user": "Noah", "text": "re pacing — ok I thought about it, I'll do the 2-hour pace group 💪", "reply_to": 10},
+    {"id": 22, "user": "준영", "text": "Noah 최고 👏"},
+    {"id": 23, "user": "서연", "text": "감사해요!!"},
+    {"id": 24, "user": "준영", "text": "지난번 뒤풀이 비용은 제가 정산해서 계좌 올릴게요"},
+    {"id": 25, "user": "涼介", "text": "お願いします🙏"},
+    {"id": 26, "user": "何静", "text": "下次跑完一起去吃早午餐吧"},
+    {"id": 27, "user": "Noah", "text": "brunch after long run = best"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "3월 하프마라톤 단체 신청"},
+    {"gid": "I2", "anchor_ids": [8, 9], "description": "서연이 료스케에게 부탁한 토요일 정기런 리더"},
+    {"gid": "I3", "anchor_ids": [10, 11, 21, 22], "description": "대회 날 2시간 페이스메이커"},
+    {"gid": "I4", "anchor_ids": [12], "description": "허징이 서연에게 물은 수요일 야간런 코스 변경"},
+    {"gid": "I5", "anchor_ids": [13, 14, 15, 16, 17, 18], "description": "크루 티셔츠 색"},
+    {"gid": "I6", "anchor_ids": [19, 20], "description": "서연이 허징에게 부탁한 Strava 클럽 개설"},
+    {"gid": "I7", "anchor_ids": [24, 25], "description": "지난 뒤풀이 비용 정산"}
+  ],
+  "hedges": [
+    {"message_id": 3, "expression": "要看那周有没有考试", "note": "참가 의사는 있으나 시험 일정에 달렸다는 조건부 답"},
+    {"message_id": 4, "expression": "아직 일정이…", "note": "말끝을 흐려 참가 여부를 밝히지 않음"},
+    {"message_id": 9, "expression": "ちょっと様子見ます", "note": "'좀 지켜볼게요'로 확답을 피함"},
+    {"message_id": 11, "expression": "maybe?", "note": "흐리는 표현"},
+    {"message_id": 20, "expression": "回头再说吧", "note": "핑계를 대며 미룸"}
+  ]
+}

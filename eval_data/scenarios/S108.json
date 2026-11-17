@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S108",
+  "creator": "정서현",
+  "topic": "K-pop 팬 디스코드 서버(온라인 커뮤니티) 운영진 방",
+  "participants": {"Ryan": "en", "Mia": "en", "黄静": "zh", "吴凯": "zh", "지훈": "ko"},
+  "messages": [
+    {"id": 1, "user": "Ryan", "text": "mods, we need a new rule for spoiler posts. A: spoiler tag required, B: separate channel. vote pls"},
+    {"id": 2, "user": "黄静", "text": "B，单独开一个频道比较清楚"},
+    {"id": 3, "user": "지훈", "text": "저도 B요"},
+    {"id": 4, "user": "Mia", "text": "A tbh, we have too many channels already"},
+    {"id": 5, "user": "吴凯", "text": "B"},
+    {"id": 6, "user": "Ryan", "text": "ok B wins 4-1, spoiler channel it is 🎉", "reply_to": 1},
+    {"id": 7, "user": "Mia", "text": "for the 1st anniversary event, are we doing Dec 20?"},
+    {"id": 8, "user": "吴凯", "text": "20号可以"},
+    {"id": 9, "user": "지훈", "text": "저 20일에 콘서트 가요 ㅠㅠ 21일은 어때요?", "reply_to": 7},
+    {"id": 10, "user": "Mia", "text": "21 works for me too"},
+    {"id": 11, "user": "黄静", "text": "那就21号吧"},
+    {"id": 12, "user": "吴凯", "text": "行，改21"},
+    {"id": 13, "user": "지훈", "text": "이벤트 상품 굿즈는 누가 주문해요?"},
+    {"id": 14, "user": "Mia", "text": "I can maybe do it if the budget gets approved? not sure about shipping to Korea tho", "reply_to": 13},
+    {"id": 15, "user": "Ryan", "text": "speaking of budget, should we open a donation link? some members asked"},
+    {"id": 16, "user": "黄静", "text": "我觉得捐款容易出问题，这个下周再讨论吧", "reply_to": 15},
+    {"id": 17, "user": "Ryan", "text": "fair, next week then"},
+    {"id": 18, "user": "吴凯", "text": "지훈，你上次说的韩语字幕组招募公告写好了吗？", "mentions": ["지훈"]},
+    {"id": 19, "user": "지훈", "text": "아 거의 다 했어요! 내일까지 올릴게요", "reply_to": 18},
+    {"id": 20, "user": "Mia", "text": "also someone reported a user called xx_bot for spam, can anyone check the logs?"},
+    {"id": 21, "user": "黄静", "text": "周末的直播活动谁来主持？我英文不太行😂"},
+    {"id": 22, "user": "Ryan", "text": "lol not me, I'm traveling that weekend"},
+    {"id": 23, "user": "지훈", "text": "저 한국어 파트는 할 수 있는데 영어는 좀…"},
+    {"id": 24, "user": "Mia", "text": "same, I can do english but not chinese lol"},
+    {"id": 25, "user": "黄静", "text": "😂😂"},
+    {"id": 26, "user": "Ryan", "text": "gg everyone, let's call it a day"},
+    {"id": 27, "user": "지훈", "text": "수고하셨습니다~"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6], "description": "스포일러 게시물 규칙 투표"},
+    {"gid": "I2", "anchor_ids": [7, 8, 9, 10, 11, 12], "description": "1주년 이벤트 날짜"},
+    {"gid": "I3", "anchor_ids": [13, 14], "description": "이벤트 굿즈 주문 담당"},
+    {"gid": "I4", "anchor_ids": [15, 16, 17], "description": "후원 링크 개설 여부"},
+    {"gid": "I5", "anchor_ids": [18, 19], "description": "한국어 자막팀 모집 공고"},
+    {"gid": "I6", "anchor_ids": [20], "description": "스팸 신고 계정 로그 확인 요청"},
+    {"gid": "I7", "anchor_ids": [21, 22, 23, 24], "description": "주말 라이브 방송 진행자"}
+  ],
+  "hedges": [
+    {"message_id": 14, "expression": "I can maybe do it … not sure", "note": "조건을 달고 maybe로 흐림"}
+  ]
+}

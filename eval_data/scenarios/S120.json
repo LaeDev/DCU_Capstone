@@ -1,0 +1,47 @@
+{
+  "scenario_id": "S120",
+  "creator": "정서현",
+  "topic": "서울 국제학교 졸업 10주년 동창회를 준비하는 방",
+  "participants": {"민호": "ko", "서윤": "ko", "Kenji": "ja", "Ethan": "en", "周琳": "zh"},
+  "messages": [
+    {"id": 1, "user": "민호", "text": "국제학교 졸업 10주년 동창회 해요!! 다들 1월 중에 서울 올 수 있어?"},
+    {"id": 2, "user": "Ethan", "text": "Jan is tough, I'm in Boston now. I'll see what I can do", "reply_to": 1},
+    {"id": 3, "user": "Kenji", "text": "1月なら行けます！三連休がいいな"},
+    {"id": 4, "user": "周琳", "text": "我1月回国过年前比较忙，不一定哦", "reply_to": 1},
+    {"id": 5, "user": "서윤", "text": "날짜는 일단 1월 둘째 주 토요일 어때요?"},
+    {"id": 6, "user": "Kenji", "text": "1月10日ね、OK！", "reply_to": 5},
+    {"id": 7, "user": "민호", "text": "좋아 10일로 가자"},
+    {"id": 8, "user": "서윤", "text": "장소는 학교 근처 고깃집 vs 호텔 연회장?"},
+    {"id": 9, "user": "Kenji", "text": "焼肉！"},
+    {"id": 10, "user": "민호", "text": "연회장은 너무 비싸지 않아?"},
+    {"id": 11, "user": "Ethan", "text": "if more people fly in, a hotel might be easier for them"},
+    {"id": 12, "user": "서윤", "text": "장소는 인원 파악되고 나서 다음 주에 정하자", "reply_to": 8},
+    {"id": 13, "user": "민호", "text": "ㅇㅋ"},
+    {"id": 14, "user": "周琳", "text": "民浩，要不要请以前的老师？Mr. Brown还在学校", "mentions": ["민호"]},
+    {"id": 15, "user": "민호", "text": "오 좋다 ㅋㅋ", "reply_to": 14},
+    {"id": 16, "user": "Kenji", "text": "서윤さん、参加者リストをスプレッドシートで作ってもらえますか？", "mentions": ["서윤"]},
+    {"id": 17, "user": "서윤", "text": "넵 오늘 밤에 만들어서 링크 올릴게요", "reply_to": 16},
+    {"id": 18, "user": "Ethan", "text": "also should we make a slideshow of old photos? I have a ton"},
+    {"id": 19, "user": "周琳", "text": "哈哈👀"},
+    {"id": 20, "user": "민호", "text": "회비는 1인 얼마로 할지… 이것도 장소 정해지면 그때 얘기해요"},
+    {"id": 21, "user": "Kenji", "text": "了解！"},
+    {"id": 22, "user": "周琳", "text": "好久没见大家了，到时候一起去唱K吧🎤"},
+    {"id": 23, "user": "Ethan", "text": "haha we'll see 😂"},
+    {"id": 24, "user": "민호", "text": "ㅋㅋㅋ 다들 보고 싶다"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2], "description": "Ethan의 동창회 참석 여부"},
+    {"gid": "I2", "anchor_ids": [1, 4], "description": "周琳의 동창회 참석 여부"},
+    {"gid": "I3", "anchor_ids": [5, 6, 7], "description": "동창회 날짜"},
+    {"gid": "I4", "anchor_ids": [8, 9, 10, 11, 12, 13], "description": "동창회 장소"},
+    {"gid": "I5", "anchor_ids": [14, 15], "description": "은사 Mr. Brown 초대"},
+    {"gid": "I6", "anchor_ids": [16, 17], "description": "참석자 명단 스프레드시트"},
+    {"gid": "I7", "anchor_ids": [18, 19], "description": "옛날 사진 슬라이드쇼"},
+    {"gid": "I8", "anchor_ids": [20, 21], "description": "1인 회비"}
+  ],
+  "hedges": [
+    {"message_id": 2, "expression": "I'll see what I can do", "note": "어렵다는 말 뒤에 붙인 완곡 표현"},
+    {"message_id": 4, "expression": "不一定哦", "note": "바쁘다는 이유와 함께 확답을 피함"},
+    {"message_id": 23, "expression": "we'll see", "note": "노래방 잡담에 대한 반응, 카드 항목이 아님"}
+  ]
+}

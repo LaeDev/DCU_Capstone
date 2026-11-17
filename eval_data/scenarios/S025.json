@@ -1,0 +1,48 @@
+{
+  "scenario_id": "S025",
+  "creator": "한형빈",
+  "topic": "통계학 중간고사를 같이 준비하는 다국적 스터디 방",
+  "participants": {"예린": "ko", "太一": "ja", "赵磊": "zh", "Grace": "en"},
+  "messages": [
+    {"id": 1, "user": "예린", "text": "통계 중간고사 3주 남았다 😇 스터디 매주 수요일 저녁 7시 어때요?"},
+    {"id": 2, "user": "Grace", "text": "Wed 7pm works for me!", "reply_to": 1},
+    {"id": 3, "user": "赵磊", "text": "可以，周三我没课", "reply_to": 1},
+    {"id": 4, "user": "太一", "text": "大丈夫です！水曜日7時ですね", "reply_to": 1},
+    {"id": 5, "user": "예린", "text": "굿 그럼 매주 수 7시 확정 ✨"},
+    {"id": 6, "user": "Grace", "text": "Taichi, didn't you say your senpai took this class last year? any chance you could get the past exams?", "mentions": ["太一"]},
+    {"id": 7, "user": "太一", "text": "先輩に聞いてみます…もらえたら共有しますね", "reply_to": 6},
+    {"id": 8, "user": "赵磊", "text": "第七章假设检验好难😭 我来整理第七章的笔记吧，周二发群里"},
+    {"id": 9, "user": "예린", "text": "헐 대박 고마워 赵磊", "reply_to": 8},
+    {"id": 10, "user": "Grace", "text": "lifesaver 🙏"},
+    {"id": 11, "user": "예린", "text": "근데 스터디룸 누가 예약해요? 중도 3층 그룹스터디룸 2시간 단위래요"},
+    {"id": 12, "user": "Grace", "text": "is the exam open book? anyone know?"},
+    {"id": 13, "user": "赵磊", "text": "不是，闭卷。只能带计算器", "reply_to": 12},
+    {"id": 14, "user": "太一", "text": "計算器って関数電卓もOK？", "reply_to": 13},
+    {"id": 15, "user": "赵磊", "text": "大概可以吧，去年好像可以", "reply_to": 14},
+    {"id": 16, "user": "太一", "text": "了解です"},
+    {"id": 17, "user": "예린", "text": "그리고 시험 전 주에 모의고사 한 번 풀까요?"},
+    {"id": 18, "user": "太一", "text": "いいですね、でも範囲がまだ確定してないから週末に改めて決めませんか？", "reply_to": 17},
+    {"id": 19, "user": "Grace", "text": "agreed, let's decide on the weekend"},
+    {"id": 20, "user": "예린", "text": "오케이 주말에 다시!"},
+    {"id": 21, "user": "Grace", "text": "also, should we use R or Excel for the practice problems?"},
+    {"id": 22, "user": "赵磊", "text": "R吧"},
+    {"id": 23, "user": "예린", "text": "저 R 진짜 못하는데ㅠㅠ 엑셀은 안 될까요"},
+    {"id": 24, "user": "Grace", "text": "hmm"},
+    {"id": 25, "user": "太一", "text": "テスト終わったら 다같이 한잔 해요 ㅋㅋ"},
+    {"id": 26, "user": "예린", "text": "ㅋㅋㅋ 太一 한국어 늘었다", "reply_to": 25},
+    {"id": 27, "user": "Grace", "text": "🍻"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "정기 스터디 요일과 시간"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "타이치에게 한 작년 기출 요청"},
+    {"gid": "I3", "anchor_ids": [8, 9], "description": "7장 가설검정 노트 정리"},
+    {"gid": "I4", "anchor_ids": [11], "description": "도서관 그룹스터디룸 예약"},
+    {"gid": "I5", "anchor_ids": [14, 15], "description": "공학용 계산기 반입 가능 여부"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19, 20], "description": "시험 전 모의고사 진행 여부"},
+    {"gid": "I7", "anchor_ids": [21, 22, 23, 24], "description": "연습문제 풀이 도구(R 또는 엑셀)"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "聞いてみます…もらえたら", "note": "받을 수 있으면 공유하겠다는 조건부 답"},
+    {"message_id": 15, "expression": "大概可以吧，…好像", "note": "작년 기억에 기댄 추측, 확인된 정보 아님"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "scenario_id": "S045",
+  "creator": "김기범",
+  "topic": "다국적 팀이 연말 오프사이트 워크숍 장소·날짜·준비를 정하는 방",
+  "participants": {"은지": "ko", "태호": "ko", "美咲": "ja", "Chris": "en", "赵敏": "zh", "林涛": "zh"},
+  "messages": [
+    {"id": 1, "user": "은지", "text": "연말 오프사이트 장소 투표 시작합니다! 제주 vs 오키나와 🌴"},
+    {"id": 2, "user": "태호", "text": "제주요", "reply_to": 1},
+    {"id": 3, "user": "美咲", "text": "沖縄行きたい〜！", "reply_to": 1},
+    {"id": 4, "user": "赵敏", "text": "我选济州岛！听说很漂亮", "reply_to": 1},
+    {"id": 5, "user": "林涛", "text": "我也选济州"},
+    {"id": 6, "user": "Chris", "text": "Jeju for me"},
+    {"id": 7, "user": "은지", "text": "제주 4표, 오키나와 1표! 투표 마감, 제주로 갑니다 🎉"},
+    {"id": 8, "user": "美咲", "text": "残念〜でも済州も楽しみ！"},
+    {"id": 9, "user": "은지", "text": "날짜는 12월 5~6일 어때요?"},
+    {"id": 10, "user": "태호", "text": "좋아요"},
+    {"id": 11, "user": "林涛", "text": "OK我那天可以"},
+    {"id": 12, "user": "美咲", "text": "大丈夫です"},
+    {"id": 13, "user": "赵敏", "text": "은지，机票公司报销吗？还是我们先垫付？", "mentions": ["은지"]},
+    {"id": 14, "user": "美咲", "text": "태호さん、一人あたりの予算っていくらぐらいですか？", "mentions": ["태호"]},
+    {"id": 15, "user": "태호", "text": "음 일단 보고요, 재무팀이랑 얘기해 봐야 해서", "reply_to": 14},
+    {"id": 16, "user": "은지", "text": "숙소 예약은 누가 해 줄 수 있어요?"},
+    {"id": 17, "user": "林涛", "text": "我来订吧，我有个朋友在济州开民宿", "reply_to": 16},
+    {"id": 18, "user": "은지", "text": "오 대박 감사해요!!"},
+    {"id": 19, "user": "은지", "text": "Chris는 참석 가능해요?", "mentions": ["Chris"]},
+    {"id": 20, "user": "Chris", "text": "not sure tbh, my visa renewal is around then. I'll try to make it, no promises", "reply_to": 19},
+    {"id": 21, "user": "은지", "text": "아 잠깐만요, 12월 5일에 전사 타운홀 잡혔대요 😭 12월 12~13일로 옮겨야 할 것 같아요"},
+    {"id": 22, "user": "태호", "text": "12일 OK", "reply_to": 21},
+    {"id": 23, "user": "赵敏", "text": "12号可以"},
+    {"id": 24, "user": "美咲", "text": "12日なら大丈夫です！"},
+    {"id": 25, "user": "林涛", "text": "好，那我按12号订", "reply_to": 21},
+    {"id": 26, "user": "은지", "text": "넵 최종 12월 12~13일입니다!"},
+    {"id": 27, "user": "美咲", "text": "アクティビティは何にします？ハイキングとかクッキング教室とか"},
+    {"id": 28, "user": "태호", "text": "둘 다 괜찮은데요"},
+    {"id": 29, "user": "美咲", "text": "じゃあ週末に改めて決めましょうか、候補もっと集めて"},
+    {"id": 30, "user": "은지", "text": "좋아요 주말에 다시 정해요"},
+    {"id": 31, "user": "赵敏", "text": "好的👌"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 4, 7], "description": "오프사이트 장소(제주/오키나와)"},
+    {"gid": "I2", "anchor_ids": [9, 21, 22, 26], "description": "오프사이트 날짜"},
+    {"gid": "I3", "anchor_ids": [13], "description": "항공권 비용 처리에 대한 赵敏의 질문"},
+    {"gid": "I4", "anchor_ids": [14, 15], "description": "1인당 예산에 대한 태호의 답"},
+    {"gid": "I5", "anchor_ids": [16, 17, 25], "description": "숙소 예약"},
+    {"gid": "I6", "anchor_ids": [19, 20], "description": "Chris의 오프사이트 참석 여부"},
+    {"gid": "I7", "anchor_ids": [27, 29, 30], "description": "팀빌딩 액티비티 종류"}
+  ],
+  "hedges": [
+    {"message_id": 15, "expression": "일단 보고요", "note": "금액을 말하지 않고 재무팀 확인이 필요하다며 넘김"},
+    {"message_id": 20, "expression": "I'll try to make it, no promises", "note": "'가능하면 갈게'에 가까운 표현으로 불참일 수도 있음"},
+    {"message_id": 28, "expression": "둘 다 괜찮은데요", "note": "선택하지 않는 무난한 답"}
+  ]
+}

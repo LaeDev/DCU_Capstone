@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S093",
+  "creator": "정서현",
+  "topic": "한·일·영어권 단원이 시민 합창단 크리스마스 공연을 준비하는 방",
+  "participants": {"유진": "ko", "승현": "ko", "真理子": "ja", "Grace": "en", "Liam": "en"},
+  "messages": [
+    {"id": 1, "user": "유진", "text": "크리스마스 공연 O Holy Night 솔로, Grace가 해줄 수 있어요?", "mentions": ["Grace"]},
+    {"id": 2, "user": "Grace", "text": "aww thank you! we'll see… I've been sick this week 🤧", "reply_to": 1},
+    {"id": 3, "user": "승현", "text": "공연 전에 추가 연습 한 번 더 해야 할 것 같아요. 토요일 오후 2시 어때요?"},
+    {"id": 4, "user": "真理子", "text": "土曜2時、大丈夫です", "reply_to": 3},
+    {"id": 5, "user": "Liam", "text": "Saturday 2pm works"},
+    {"id": 6, "user": "유진", "text": "저도 OK! 그럼 토요일 2시 추가 연습 확정이에요"},
+    {"id": 7, "user": "승현", "text": "악보는 제가 출력해 올게요, 30 copies면 되죠?"},
+    {"id": 8, "user": "유진", "text": "넵 30부!", "reply_to": 7},
+    {"id": 9, "user": "Grace", "text": "costumes — red or white?"},
+    {"id": 10, "user": "Liam", "text": "red is more christmassy"},
+    {"id": 11, "user": "真理子", "text": "白の方が上品だと思います"},
+    {"id": 12, "user": "승현", "text": "저는 빨강…?"},
+    {"id": 13, "user": "유진", "text": "저는 하양이요 ㅋㅋ 2대2네"},
+    {"id": 14, "user": "真理子", "text": "Liamさん、英語の歌詞の発音、今度教えてもらえますか？特にNoelのところ", "mentions": ["Liam"]},
+    {"id": 15, "user": "승현", "text": "공연 수익금 기부처도 정해야 하는데"},
+    {"id": 16, "user": "유진", "text": "그건 공연 끝나고 다시 얘기해요, 지금은 연습이 먼저", "reply_to": 15},
+    {"id": 17, "user": "Grace", "text": "agreed, after the concert"},
+    {"id": 18, "user": "Liam", "text": "@유진 how many tickets do we have for friends and family?", "mentions": ["유진"]},
+    {"id": 19, "user": "유진", "text": "아마 50장 정도? 정확한 건 모르겠어요", "reply_to": 18},
+    {"id": 20, "user": "Liam", "text": "ok"},
+    {"id": 21, "user": "승현", "text": "연습 끝나고 따뜻한 거 한 잔 해요 ☕"},
+    {"id": 22, "user": "真理子", "text": "いいですね〜ホットチョコ飲みたい"},
+    {"id": 23, "user": "Grace", "text": "yesss"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2], "description": "유진이 그레이스에게 부탁한 솔로 파트"},
+    {"gid": "I2", "anchor_ids": [3, 4, 5, 6], "description": "공연 전 추가 연습 일시"},
+    {"gid": "I3", "anchor_ids": [7, 8], "description": "악보 30부 출력"},
+    {"gid": "I4", "anchor_ids": [9, 10, 11, 12, 13], "description": "공연 의상 색(빨강/하양)"},
+    {"gid": "I5", "anchor_ids": [14], "description": "마리코가 리암에게 부탁한 영어 가사 발음 지도"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17], "description": "공연 수익금 기부처"},
+    {"gid": "I7", "anchor_ids": [18, 19, 20], "description": "리암이 유진에게 물은 지인용 티켓 수"}
+  ],
+  "hedges": [
+    {"message_id": 2, "expression": "we'll see", "note": "고마워하면서도 아프다는 이유로 확답을 피함"},
+    {"message_id": 19, "expression": "아마 50장 정도?", "note": "추측한 숫자이고 정확히 모른다고 스스로 밝힘"}
+  ]
+}

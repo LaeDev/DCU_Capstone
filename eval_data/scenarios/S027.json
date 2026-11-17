@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S027",
+  "creator": "한형빈",
+  "topic": "언어교환 동아리 운영진이 탠덤 세션과 다음 학기 운영을 정하는 방",
+  "participants": {"健太": "ja", "結衣": "ja", "孙悦": "zh", "黄浩": "zh", "Mia": "en"},
+  "messages": [
+    {"id": 1, "user": "健太", "text": "来月からのタンデムセッション、場所どうする？国際館ラウンジか、正門前のカフェか"},
+    {"id": 2, "user": "孙悦", "text": "国际馆休息室吧，免费而且安静", "reply_to": 1},
+    {"id": 3, "user": "Mia", "text": "+1 for the lounge, the café gets way too loud"},
+    {"id": 4, "user": "結衣", "text": "ラウンジ賛成〜"},
+    {"id": 5, "user": "健太", "text": "じゃあラウンジで決定！毎週木曜18時ね", "reply_to": 1},
+    {"id": 6, "user": "孙悦", "text": "好的👌"},
+    {"id": 7, "user": "結衣", "text": "そういえば前回のイベントのレシート、誰が持ってる？会計報告まだなんだよね"},
+    {"id": 8, "user": "Mia", "text": "oh we also need someone to post about the sessions on social media"},
+    {"id": 9, "user": "Mia", "text": "I'll post it on Insta tonight, can someone send me the poster file?"},
+    {"id": 10, "user": "健太", "text": "Miaありがとう！ポスターは今送るね", "reply_to": 9},
+    {"id": 11, "user": "孙悦", "text": "黄浩，下学期你来当会计怎么样？你数学最好了😂", "mentions": ["黄浩"]},
+    {"id": 12, "user": "黄浩", "text": "再说吧，下学期课很多", "reply_to": 11},
+    {"id": 13, "user": "健太", "text": "次回は中国語の早口言葉やってみない？「四是四，十是十」とか"},
+    {"id": 14, "user": "Mia", "text": "lol sounds fun", "reply_to": 13},
+    {"id": 15, "user": "結衣", "text": "次期会長はどうやって決める？投票？推薦？"},
+    {"id": 16, "user": "孙悦", "text": "投票比较公平吧", "reply_to": 15},
+    {"id": 17, "user": "健太", "text": "うーん、来週の定例会で改めて話そう。今日は人少ないし"},
+    {"id": 18, "user": "Mia", "text": "sure, next week's meeting then"},
+    {"id": 19, "user": "結衣", "text": "はーい"},
+    {"id": 20, "user": "黄浩", "text": "对了 lounge 晚上几点关门？"},
+    {"id": 21, "user": "健太", "text": "21時までだったはず、たぶん", "reply_to": 20},
+    {"id": 22, "user": "黄浩", "text": "OK"},
+    {"id": 23, "user": "孙悦", "text": "改天一起去吃麻辣烫吧！"},
+    {"id": 24, "user": "結衣", "text": "いいね〜行こう行こう"},
+    {"id": 25, "user": "Mia", "text": "I'm down 🌶️"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "탠덤 세션 장소와 시간"},
+    {"gid": "I2", "anchor_ids": [7], "description": "지난 행사 영수증 보관자"},
+    {"gid": "I3", "anchor_ids": [8, 9, 10], "description": "세션 SNS 홍보 게시"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "황하오에게 한 다음 학기 회계 제안"},
+    {"gid": "I5", "anchor_ids": [13, 14], "description": "다음 세션 중국어 잰말놀이 진행"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17, 18], "description": "차기 회장 선출 방식"},
+    {"gid": "I7", "anchor_ids": [20, 21], "description": "라운지 마감 시간"}
+  ],
+  "hedges": [
+    {"message_id": 12, "expression": "再说吧", "note": "수업이 많다는 이유와 함께 넘김"},
+    {"message_id": 21, "expression": "…はず、たぶん", "note": "기억에 기댄 추측, 확인되지 않은 정보"}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S110",
+  "creator": "정서현",
+  "topic": "교토의 대학 연구실이 여는 국제 연구 세미나 운영 방",
+  "participants": {"Tom": "en", "Olivia": "en", "佐藤": "ja", "美穂": "ja"},
+  "messages": [
+    {"id": 1, "user": "Tom", "text": "Next seminar is Dec 10. We still need a second presenter. Anyone?"},
+    {"id": 2, "user": "美穂", "text": "佐藤さん、この前の研究、発表できそうですか？", "mentions": ["佐藤"]},
+    {"id": 3, "user": "佐藤", "text": "うーん、データがまだ揃ってなくて…ちょっと考えさせてください", "reply_to": 2},
+    {"id": 4, "user": "Olivia", "text": "I could present my pilot study if no one else does, but only as a backup"},
+    {"id": 5, "user": "Tom", "text": "ok noted. let's decide the 2nd presenter on Friday then", "reply_to": 1},
+    {"id": 6, "user": "美穂", "text": "了解です、金曜日に改めて"},
+    {"id": 7, "user": "Olivia", "text": "Also, room 301 or the big lecture hall? Last time 301 was packed"},
+    {"id": 8, "user": "佐藤", "text": "大きいホールのほうがいいと思います"},
+    {"id": 9, "user": "美穂", "text": "でもホールは予約が面倒で…301で十分じゃないですか？"},
+    {"id": 10, "user": "Tom", "text": "hmm both have a point"},
+    {"id": 11, "user": "Olivia", "text": "Tom, can you send the reminder email to the mailing list this time? I did it the last 3 times lol", "mentions": ["Tom"]},
+    {"id": 12, "user": "Tom", "text": "haha fair. yes, I'll send it on Monday", "reply_to": 11},
+    {"id": 13, "user": "美穂", "text": "Zoomの同時配信もやりますか？海外の共同研究者が見たいって言ってて"},
+    {"id": 14, "user": "Olivia", "text": "ooh nice 👀"},
+    {"id": 15, "user": "佐藤", "text": "懇親会、今回はなしにしませんか？年末で皆さん忙しいので"},
+    {"id": 16, "user": "Tom", "text": "let's park that for now and talk about it next month", "reply_to": 15},
+    {"id": 17, "user": "美穂", "text": "賛成です"},
+    {"id": 18, "user": "Olivia", "text": "btw 美穂, your slides last time were super clean!", "mentions": ["美穂"]},
+    {"id": 19, "user": "美穂", "text": "ありがとうございます笑 自作です"},
+    {"id": 20, "user": "美穂", "text": "Olivia、当日のお菓子の買い出しお願いできますか？", "mentions": ["Olivia"]},
+    {"id": 21, "user": "Olivia", "text": "I'll try, depends on whether my morning class runs late", "reply_to": 20},
+    {"id": 22, "user": "Tom", "text": "alright, thanks all. let's grab a drink after the seminar sometime 🍺"},
+    {"id": 23, "user": "佐藤", "text": "ぜひぜひ"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 4, 5, 6], "description": "두 번째 발표자 선정"},
+    {"gid": "I2", "anchor_ids": [2, 3], "description": "佐藤의 발표 가능 여부"},
+    {"gid": "I3", "anchor_ids": [7, 8, 9, 10], "description": "세미나 장소(301호/대강당)"},
+    {"gid": "I4", "anchor_ids": [11, 12], "description": "메일링 리스트 리마인더 발송"},
+    {"gid": "I5", "anchor_ids": [13, 14], "description": "Zoom 동시 송출"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17], "description": "뒤풀이 개최 여부"},
+    {"gid": "I7", "anchor_ids": [20, 21], "description": "Olivia에게 부탁한 다과 구입"}
+  ],
+  "hedges": [
+    {"message_id": 3, "expression": "ちょっと考えさせてください", "note": "데이터 부족을 이유로 답을 미룸"},
+    {"message_id": 21, "expression": "I'll try, depends on …", "note": "조건부 약속"}
+  ]
+}

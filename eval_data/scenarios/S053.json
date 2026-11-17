@@ -1,0 +1,45 @@
+{
+  "scenario_id": "S053",
+  "creator": "김기범",
+  "topic": "원격 근무 프로덕트팀이 Q1 OKR을 세우는 방",
+  "participants": {"나연": "ko", "동현": "ko", "Hannah": "en", "拓也": "ja"},
+  "messages": [
+    {"id": 1, "user": "나연", "text": "Q1 OKR 초안 잡아 봐요! 북극성 지표 뭐로 할까요? WAU vs 유료 전환율"},
+    {"id": 2, "user": "Hannah", "text": "WAU imo. conversion is too laggy", "reply_to": 1},
+    {"id": 3, "user": "동현", "text": "저도 WAU요", "reply_to": 1},
+    {"id": 4, "user": "拓也", "text": "WAUに賛成です"},
+    {"id": 5, "user": "나연", "text": "좋아요 북극성 지표는 WAU로!"},
+    {"id": 6, "user": "Hannah", "text": "동현, can you pull last quarter's retention data? need it for the baseline", "mentions": ["동현"]},
+    {"id": 7, "user": "동현", "text": "아마 다음 주쯤 될 것 같아요.. 데이터팀 큐가 밀려서", "reply_to": 6},
+    {"id": 8, "user": "拓也", "text": "OKRのテンプレートって共有されてますか？去年のやつ使います？"},
+    {"id": 9, "user": "Hannah", "text": "lol my cat just walked across my keyboard"},
+    {"id": 10, "user": "나연", "text": "ㅋㅋㅋㅋ 사진 plz"},
+    {"id": 11, "user": "Hannah", "text": "🐈 here she is"},
+    {"id": 12, "user": "동현", "text": "귀엽다 ㅠㅠ"},
+    {"id": 13, "user": "나연", "text": "그리고 Q1에 채용 몇 명 요청할지도 얘기해야 하는데"},
+    {"id": 14, "user": "동현", "text": "그건 예산 회의 끝나고 나중에 다시 얘기해요", "reply_to": 13},
+    {"id": 15, "user": "나연", "text": "ㅇㅋ"},
+    {"id": 16, "user": "拓也", "text": "OKRレビューは毎月にしますか？隔週？"},
+    {"id": 17, "user": "Hannah", "text": "biweekly feels too much", "reply_to": 16},
+    {"id": 18, "user": "나연", "text": "저는 격주가 좋은데", "reply_to": 16},
+    {"id": 19, "user": "拓也", "text": "私も隔週派です… でも毎月でもいいかも"},
+    {"id": 20, "user": "Hannah", "text": "also we should pick an A/B testing tool at some point"},
+    {"id": 21, "user": "Hannah", "text": "actually let's circle back on that next sprint, too much on the table today", "reply_to": 20},
+    {"id": 22, "user": "동현", "text": "👍"},
+    {"id": 23, "user": "나연", "text": "넵!"},
+    {"id": 24, "user": "拓也", "text": "了解です"},
+    {"id": 25, "user": "나연", "text": "오늘 OKR 회의 끝! 수고했어요 🙌"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 5], "description": "Q1 북극성 지표(WAU/유료 전환율)"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "지난 분기 리텐션 데이터 추출에 대한 동현의 답"},
+    {"gid": "I3", "anchor_ids": [8], "description": "OKR 템플릿 공유에 대한 拓也의 질문"},
+    {"gid": "I4", "anchor_ids": [13, 14], "description": "Q1 채용 요청 인원"},
+    {"gid": "I5", "anchor_ids": [16, 17, 18, 19], "description": "OKR 리뷰 주기(매월/격주)"},
+    {"gid": "I6", "anchor_ids": [20, 21], "description": "A/B 테스트 도구 선정"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "아마 다음 주쯤 될 것 같아요", "note": "언제 줄지 추측만 하고 약속하지 않음"},
+    {"message_id": 19, "expression": "でも毎月でもいいかも", "note": "격주라고 했다가 바로 물러서는 표현이라 입장이 흐려짐"}
+  ]
+}

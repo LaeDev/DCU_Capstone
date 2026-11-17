@@ -1,0 +1,44 @@
+{
+  "scenario_id": "S029",
+  "creator": "한형빈",
+  "topic": "재료공학 연구실 대학원생들이 장비 예약·세미나·랩 운영을 챙기는 방",
+  "participants": {"정민": "ko", "윤아": "ko", "杨帆": "zh", "翔太": "ja", "Ryan": "en"},
+  "messages": [
+    {"id": 1, "user": "정민", "text": "다음 주 SEM 예약해야 하는데 누가 잡아줄 사람? 화요일 오후면 좋겠음"},
+    {"id": 2, "user": "杨帆", "text": "我来约，周二下午两点到五点可以吗？", "reply_to": 1},
+    {"id": 3, "user": "정민", "text": "완벽 👍", "reply_to": 2},
+    {"id": 4, "user": "杨帆", "text": "好，约好了 ✅ 预约号发群公告了"},
+    {"id": 5, "user": "정민", "text": "그리고 다음 주 랩세미나 翔太 차례인데 가능?", "mentions": ["翔太"]},
+    {"id": 6, "user": "翔太", "text": "多分大丈夫だと思いますけど…実験の結果次第なので確認します", "reply_to": 5},
+    {"id": 7, "user": "Ryan", "text": "Does anyone know where the MSDS files for the new reagents are? need them for the safety training"},
+    {"id": 8, "user": "윤아", "text": "아 그리고 데이터 백업용 외장하드 하나 더 사야 할 것 같아요. 4TB로"},
+    {"id": 9, "user": "정민", "text": "윤아가 주문해줄 수 있어? 연구비 카드로", "reply_to": 8, "mentions": ["윤아"]},
+    {"id": 10, "user": "윤아", "text": "넵 제가 주문할게요! 오늘 바로", "reply_to": 9},
+    {"id": 11, "user": "杨帆", "text": "外接硬盘 4TB 够吗？"},
+    {"id": 12, "user": "윤아", "text": "일단 4TB로 하고 부족하면 더 사요", "reply_to": 11},
+    {"id": 13, "user": "정민", "text": "랩 회식 이번 달에 한번 할까? 25일 금요일 어때"},
+    {"id": 14, "user": "Ryan", "text": "sounds good", "reply_to": 13},
+    {"id": 15, "user": "Ryan", "text": "also the cleaning rotation is kinda unfair rn, some ppl get it twice a month"},
+    {"id": 16, "user": "杨帆", "text": "确实，我这个月轮到三次了😅"},
+    {"id": 17, "user": "정민", "text": "음 이건 금요일 그룹미팅 때 다시 얘기하자"},
+    {"id": 18, "user": "Ryan", "text": "ok let's revisit it at Friday's group meeting", "reply_to": 17},
+    {"id": 19, "user": "윤아", "text": "넵"},
+    {"id": 20, "user": "翔太", "text": "杨帆さん、SEMの予約番号どこ？", "mentions": ["杨帆"]},
+    {"id": 21, "user": "杨帆", "text": "群公告里 😂", "reply_to": 20},
+    {"id": 22, "user": "翔太", "text": "あ、見つけた！ありがとう"},
+    {"id": 23, "user": "윤아", "text": "우리 언제 한번 다같이 등산 가요 ㅋㅋ"},
+    {"id": 24, "user": "Ryan", "text": "hiking lol I'm in"},
+    {"id": 25, "user": "杨帆", "text": "哈哈好啊"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4], "description": "다음 주 SEM 장비 예약"},
+    {"gid": "I2", "anchor_ids": [5, 6], "description": "쇼타에게 한 다음 주 랩세미나 발표 가능 여부 질문"},
+    {"gid": "I3", "anchor_ids": [7], "description": "새 시약 MSDS 파일 위치"},
+    {"gid": "I4", "anchor_ids": [8, 9, 10], "description": "백업용 외장하드 주문"},
+    {"gid": "I5", "anchor_ids": [13, 14], "description": "이번 달 랩 회식 날짜"},
+    {"gid": "I6", "anchor_ids": [15, 16, 17, 18], "description": "청소 당번표 조정"}
+  ],
+  "hedges": [
+    {"message_id": 6, "expression": "多分大丈夫だと思いますけど…確認します", "note": "실험 결과에 달렸다는 조건부 답"}
+  ]
+}

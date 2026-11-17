@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S058",
+  "creator": "김기범",
+  "topic": "다국적 컨설팅팀이 서울에서 열 고객사 워크숍을 준비하는 방",
+  "participants": {"태윤": "ko", "Laura": "en", "恵": "ja", "郭涛": "zh"},
+  "messages": [
+    {"id": 1, "user": "태윤", "text": "클라이언트 워크숍 날짜 12월 10일 수요일 어때요?"},
+    {"id": 2, "user": "Laura", "text": "the 10th works for me", "reply_to": 1},
+    {"id": 3, "user": "恵", "text": "10日、OKです", "reply_to": 1},
+    {"id": 4, "user": "郭涛", "text": "10号我也可以", "reply_to": 1},
+    {"id": 5, "user": "태윤", "text": "그럼 12/10로 박습니다 📌"},
+    {"id": 6, "user": "Laura", "text": "郭涛, is the Beijing team from the client side coming too?", "mentions": ["郭涛"]},
+    {"id": 7, "user": "郭涛", "text": "大概会来吧，他们还没最终确认", "reply_to": 6},
+    {"id": 8, "user": "恵", "text": "Lauraさん、ワークショップのアジェンダ案っていつ頃もらえますか？", "mentions": ["Laura"]},
+    {"id": 9, "user": "태윤", "text": "통역사 필요하죠? 한중 순차통역"},
+    {"id": 10, "user": "태윤", "text": "제가 예약할게요, 지난번 그 에이전시 괜찮았어요", "reply_to": 9},
+    {"id": 11, "user": "郭涛", "text": "太好了，谢谢태윤"},
+    {"id": 12, "user": "Laura", "text": "should we do it fully in person or hybrid? some of their execs might dial in"},
+    {"id": 13, "user": "태윤", "text": "오프라인으로만 하는 게 집중도 높을 것 같은데", "reply_to": 12},
+    {"id": 14, "user": "郭涛", "text": "混合的比较好，北京那边不一定能飞过来", "reply_to": 12},
+    {"id": 15, "user": "恵", "text": "うーん、どちらとも言えないですね"},
+    {"id": 16, "user": "Laura", "text": "lol same"},
+    {"id": 17, "user": "恵", "text": "クライアントとの会食、お店どうしましょう？"},
+    {"id": 18, "user": "태윤", "text": "그건 인원 나오면 週末に改めて 정해요 ㅎㅎ", "reply_to": 17},
+    {"id": 19, "user": "恵", "text": "はい、週末に改めて！"},
+    {"id": 20, "user": "Laura", "text": "oh btw I'm in Seoul from the 8th, anyone free for coffee?"},
+    {"id": 21, "user": "태윤", "text": "오 저요! 다음에 커피 한잔해요 ☕"},
+    {"id": 22, "user": "郭涛", "text": "我9号才到，改天吧"},
+    {"id": 23, "user": "Laura", "text": "haha no worries"},
+    {"id": 24, "user": "恵", "text": "私は10日の朝着です🛫"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4], "description": "고객사 워크숍 날짜"},
+    {"gid": "I2", "anchor_ids": [6, 7], "description": "고객사 베이징 팀 참석 여부에 대한 郭涛의 답"},
+    {"gid": "I3", "anchor_ids": [8], "description": "워크숍 아젠다 초안 시점에 대한 恵의 질문"},
+    {"gid": "I4", "anchor_ids": [9, 10], "description": "한중 순차통역사 예약"},
+    {"gid": "I5", "anchor_ids": [12, 13, 14, 15], "description": "워크숍 진행 방식(대면/하이브리드)"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19], "description": "고객사 회식 장소"}
+  ],
+  "hedges": [
+    {"message_id": 7, "expression": "大概会来吧", "note": "'아마 올 것'이라는 추측. 상대 확인이 아직이라고 덧붙임"},
+    {"message_id": 15, "expression": "どちらとも言えない", "note": "어느 쪽이라고 말할 수 없다며 선택하지 않음"},
+    {"message_id": 21, "expression": "다음에 커피 한잔해요", "note": "사교적 빈말. 항목 아님"},
+    {"message_id": 22, "expression": "改天吧", "note": "사교 모임 제안을 가볍게 넘김. 항목 아님"}
+  ]
+}

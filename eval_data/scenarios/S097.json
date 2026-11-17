@@ -1,0 +1,42 @@
+{
+  "scenario_id": "S097",
+  "creator": "정서현",
+  "topic": "한·영·중 게임 동아리가 레트로 격투 게임 대회를 여는 방",
+  "participants": {"태윤": "ko", "하준": "ko", "Lucas": "en", "高远": "zh", "蔡琳": "zh"},
+  "messages": [
+    {"id": 1, "user": "태윤", "text": "레트로 게임 대회 날짜 정해야 해요. 12월 13일 vs 20일?"},
+    {"id": 2, "user": "Lucas", "text": "20th, 13th is my exam", "reply_to": 1},
+    {"id": 3, "user": "高远", "text": "13号比较好，20号很多人回国了", "reply_to": 1},
+    {"id": 4, "user": "蔡琳", "text": "这个下周再定吧，期末考试时间表还没出"},
+    {"id": 5, "user": "태윤", "text": "그래요 날짜는 다음 주에 시간표 나오면 다시 정해요", "reply_to": 4},
+    {"id": 6, "user": "Lucas", "text": "cool"},
+    {"id": 7, "user": "하준", "text": "장소는 동아리방? 학생회관 세미나실?"},
+    {"id": 8, "user": "Lucas", "text": "seminar room, more seats", "reply_to": 7},
+    {"id": 9, "user": "하준", "text": "동아리방이 장비 옮기기 편한데"},
+    {"id": 10, "user": "高远", "text": "都行"},
+    {"id": 11, "user": "Lucas", "text": "@하준 can you bring your CRT monitor? Street Fighter II on a flat screen feels wrong lol", "mentions": ["하준"]},
+    {"id": 12, "user": "하준", "text": "가능할 수도…? 아마 될 거예요 부모님 집에 있어서", "reply_to": 11},
+    {"id": 13, "user": "高远", "text": "直播我来弄吧，我有采集卡，B站和YouTube都能推流"},
+    {"id": 14, "user": "태윤", "text": "오 高远 최고! 부탁해요", "reply_to": 13},
+    {"id": 15, "user": "高远", "text": "没问题 👌"},
+    {"id": 16, "user": "蔡琳", "text": "태윤，比赛规则是什么？可以用连发手柄吗？", "mentions": ["태윤"]},
+    {"id": 17, "user": "Lucas", "text": "what about prizes?"},
+    {"id": 18, "user": "하준", "text": "상품은 학교 후원 받고 나서 다시 얘기해요, 아직 답이 없음", "reply_to": 17},
+    {"id": 19, "user": "태윤", "text": "ㅇㅇ 후원 결과 보고"},
+    {"id": 20, "user": "Lucas", "text": "btw 1v1 bracket gonna be hype 🔥"},
+    {"id": 21, "user": "하준", "text": "끝나고 피시방 한판 ㄱ"},
+    {"id": 22, "user": "高远", "text": "哈哈好"},
+    {"id": 23, "user": "Lucas", "text": "lol down"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5], "description": "대회 날짜(12월 13일/20일)"},
+    {"gid": "I2", "anchor_ids": [7, 8, 9, 10], "description": "대회 장소(동아리방/세미나실)"},
+    {"gid": "I3", "anchor_ids": [11, 12], "description": "루카스가 하준에게 부탁한 CRT 모니터"},
+    {"gid": "I4", "anchor_ids": [13, 14, 15], "description": "대회 생중계 준비"},
+    {"gid": "I5", "anchor_ids": [16], "description": "차이린이 태윤에게 물은 대회 규칙"},
+    {"gid": "I6", "anchor_ids": [17, 18, 19], "description": "대회 상품"}
+  ],
+  "hedges": [
+    {"message_id": 12, "expression": "가능할 수도…? 아마 될 거예요", "note": "부모님 집에 있다는 이유로 추측만 함"}
+  ]
+}

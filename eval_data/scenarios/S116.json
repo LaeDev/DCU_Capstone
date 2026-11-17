@@ -1,0 +1,46 @@
+{
+  "scenario_id": "S116",
+  "creator": "정서현",
+  "topic": "대학 국제문화축제에서 한·중·일·영어권 학생이 함께 여는 음식 부스 준비 방",
+  "participants": {"다은": "ko", "우진": "ko", "彩花": "ja", "Noah": "en", "李明": "zh"},
+  "messages": [
+    {"id": 1, "user": "다은", "text": "축제 부스 메뉴 정해요! 떡볶이, 타코야키, 만두 중에 2개?"},
+    {"id": 2, "user": "Noah", "text": "tteokbokki for sure"},
+    {"id": 3, "user": "彩花", "text": "たこ焼きやりたい！機械も借りられるし"},
+    {"id": 4, "user": "李明", "text": "饺子我可以包，我妈教过我"},
+    {"id": 5, "user": "우진", "text": "근데 부스 화구가 2개뿐이라 3개는 무리일 듯"},
+    {"id": 6, "user": "다은", "text": "음 그럼 투표할까요?"},
+    {"id": 7, "user": "Noah", "text": "lol we're all just voting for our own country's food"},
+    {"id": 8, "user": "彩花", "text": "ブースの飾り付け、誰がやる？"},
+    {"id": 9, "user": "우진", "text": "제가 할게요, 작년에 쓴 현수막도 있어요", "reply_to": 8},
+    {"id": 10, "user": "李明", "text": "收银用现金还是转账？"},
+    {"id": 11, "user": "다은", "text": "그건 학생회 공지 나오면 다음 주에 정해요", "reply_to": 10},
+    {"id": 12, "user": "Noah", "text": "彩花, can you check if the takoyaki machine rental is still available?", "mentions": ["彩花"]},
+    {"id": 13, "user": "彩花", "text": "あー、今週バイト多くて…行けたらお店見てくる", "reply_to": 12},
+    {"id": 14, "user": "다은", "text": "그리고 부스 당번표 짜야 하는데…"},
+    {"id": 15, "user": "李明", "text": "我周六上午不行"},
+    {"id": 16, "user": "우진", "text": "저는 일요일 오후 안 돼요"},
+    {"id": 17, "user": "다은", "text": "당번표 누가 정리해 줄 수 있어요? 저 이번 주 시험이라 ㅠ"},
+    {"id": 18, "user": "Noah", "text": "also, do we need a food permit to sell stuff? anyone know?"},
+    {"id": 19, "user": "李明", "text": "宣传海报谁来做？"},
+    {"id": 20, "user": "다은", "text": "아 Noah 질문, 학생회 말로는 축제 기간엔 허가 따로 필요 없대요!", "reply_to": 18},
+    {"id": 21, "user": "Noah", "text": "perfect, thx"},
+    {"id": 22, "user": "彩花", "text": "打ち上げどこでやる？"},
+    {"id": 23, "user": "Noah", "text": "let's figure out the after-party after the festival lol", "reply_to": 22},
+    {"id": 24, "user": "李明", "text": "哈哈同意"},
+    {"id": 25, "user": "다은", "text": "다들 파이팅!! 끝나고 맛있는 거 먹어요"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3, 4, 5, 6, 7], "description": "부스 메뉴 2가지"},
+    {"gid": "I2", "anchor_ids": [8, 9], "description": "부스 장식"},
+    {"gid": "I3", "anchor_ids": [10, 11], "description": "결제 방식(현금/계좌이체)"},
+    {"gid": "I4", "anchor_ids": [12, 13], "description": "彩花에게 부탁한 타코야키 기계 대여 확인"},
+    {"gid": "I5", "anchor_ids": [14, 15, 16, 17], "description": "부스 당번표 정리"},
+    {"gid": "I6", "anchor_ids": [18, 20], "description": "Noah의 식품 판매 허가 질문"},
+    {"gid": "I7", "anchor_ids": [19], "description": "홍보 포스터 제작 담당"},
+    {"gid": "I8", "anchor_ids": [22, 23, 24], "description": "뒤풀이 장소"}
+  ],
+  "hedges": [
+    {"message_id": 13, "expression": "行けたらお店見てくる", "note": "'行けたら行く'와 같은 계열, 바쁘다는 이유를 붙여 사실상 약속하지 않음"}
+  ]
+}

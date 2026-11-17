@@ -1,0 +1,41 @@
+{
+  "scenario_id": "S040",
+  "creator": "한형빈",
+  "topic": "대학원생 논문 리딩 그룹이 발제와 운영 방식, 학위논문 서식을 이야기하는 방",
+  "participants": {"지민": "ko", "태윤": "ko", "许婷": "zh", "高远": "zh", "Nathan": "en"},
+  "messages": [
+    {"id": 1, "user": "지민", "text": "다음 주 리딩 그룹 발제 누가 할래요?"},
+    {"id": 2, "user": "许婷", "text": "我来讲吧，正好在看相关的论文", "reply_to": 1},
+    {"id": 3, "user": "지민", "text": "오 감사해요 许婷 씨! 👍", "reply_to": 2},
+    {"id": 4, "user": "Nathan", "text": "which paper though? I'd suggest the diffusion survey or the new Mamba paper"},
+    {"id": 5, "user": "高远", "text": "I'm fine either way", "reply_to": 4},
+    {"id": 6, "user": "태윤", "text": "저는 아직 둘 다 안 읽어서.."},
+    {"id": 7, "user": "지민", "text": "학위논문 서식 파일 학과 홈페이지에 올라온 게 최신 거 맞아요? 작년 거랑 여백이 달라서"},
+    {"id": 8, "user": "Nathan", "text": "高远, could you share the slides from last session? I missed it", "mentions": ["高远"]},
+    {"id": 9, "user": "高远", "text": "回头发你，应该还在我电脑里吧", "reply_to": 8},
+    {"id": 10, "user": "Nathan", "text": "thx"},
+    {"id": 11, "user": "태윤", "text": "그리고 리딩 그룹 지금 목요일 저녁인데 다음 학기에도 유지해요?"},
+    {"id": 12, "user": "许婷", "text": "下学期的课表还没出来，这个开学以后再定吧", "reply_to": 11},
+    {"id": 13, "user": "지민", "text": "그래요 개강하고 다시 정해요"},
+    {"id": 14, "user": "Nathan", "text": "also should we keep doing it online or go back to in-person?"},
+    {"id": 15, "user": "태윤", "text": "오프라인이 집중은 잘 되는데..", "reply_to": 14},
+    {"id": 16, "user": "高远", "text": "online 方便 lol"},
+    {"id": 17, "user": "Nathan", "text": "ok let's pick this up next week, not urgent"},
+    {"id": 18, "user": "태윤", "text": "넵 다음 주에"},
+    {"id": 19, "user": "许婷", "text": "那我到底讲哪篇？😂"},
+    {"id": 20, "user": "지민", "text": "ㅋㅋㅋ"},
+    {"id": 21, "user": "태윤", "text": "다들 졸업하면 한번 크게 회식해요"},
+    {"id": 22, "user": "Nathan", "text": "haha deal"}
+  ],
+  "items": [
+    {"gid": "I1", "anchor_ids": [1, 2, 3], "description": "다음 주 리딩 그룹 발제자"},
+    {"gid": "I2", "anchor_ids": [4, 5, 6, 19], "description": "발제할 논문"},
+    {"gid": "I3", "anchor_ids": [7], "description": "학위논문 서식 파일 최신 여부"},
+    {"gid": "I4", "anchor_ids": [8, 9], "description": "가오위안에게 한 지난 세션 슬라이드 공유 요청"},
+    {"gid": "I5", "anchor_ids": [11, 12, 13], "description": "다음 학기 리딩 그룹 요일"},
+    {"gid": "I6", "anchor_ids": [14, 15, 16, 17, 18], "description": "온라인·오프라인 진행 방식"}
+  ],
+  "hedges": [
+    {"message_id": 9, "expression": "回头发你，应该还在…吧", "note": "'나중에 보낼게'에 파일 위치도 추측"}
+  ]
+}
