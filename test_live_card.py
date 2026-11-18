@@ -95,6 +95,44 @@ class Pipeline(unittest.TestCase):
         self.assertEqual([(it.status, it.evidence_ids) for it in added], [("보류", [17])])  # postponement item (R7); chit-chat is not an item
         self.assertTrue(any(l.startswith("R6") for l in log))
 
+    def test_detect_lang_zh(self):
+        self.assertEqual([L.detect_lang(t) for t in ["我们周五去吃火锅吧", "金曜日に行きましょう", "会議室を予約します", "다음 주 금요일", "ok"]],
+                         ["zh", "ja", "ja", "ko", "en"])  # Han with kana is Japanese, Han alone is Chinese
+
+    def test_card_rules_zh(self):
+        win = [{"id": i, "user": u, "text": t} for i, (u, t) in enumerate([
+            ("A", "预算每人十万韩元可以吗？"), ("B", "可以"), ("A", "那就这么定了"),          # 1-3 confirmed
+            ("A", "坐火车还是开车？"), ("B", "火车"), ("C", "开车"), ("B", "平票，以后再说"),  # 4-7 tie
+            ("A", "机场坐地铁吗？"), ("B", "大概坐地铁"),                                    # 8-9 uncertain
+            ("A", "B，能不能帮我发一下表格？"), ("B", "还没发，我明天发，交给我"),           # 10-11 acceptance
+            ("A", "C，你能订一下会议室吗？"), ("C", "我考虑一下"),                           # 12-13 hedge reply
+            ("D", "晚饭的地方回头再定"),                                                     # 14 postponement
+            ("A", "改天一起吃饭"),                                                           # 15 chit-chat
+        ], start=1)]
+        items = [Item(type="decision", summary="预算", status="확정", evidence_ids=[1, 2, 3, 15]),
+                 Item(type="decision", summary="交通", status="보류", evidence_ids=[4, 5, 6, 7]),
+                 Item(type="decision", summary="机场", status="확정", evidence_ids=[8, 9]),
+                 Item(type="question", summary="表格", status="미결", target_users=["B"], evidence_ids=[10, 11]),
+                 Item(type="task", summary="会议室", status="확정", owner="C", evidence_ids=[12, 13])]
+        L.card_rules(items, win)
+        st = {it.summary: it.status for it in items}
+        self.assertEqual(st["预算"], "확정")                 # 就这么定了 is a confirm word
+        self.assertNotIn(15, items[0].evidence_ids)          # 改天一起吃饭 is chit-chat (R9)
+        self.assertEqual(st["交通"], "미결")                 # 平票 -> 미결 (R4)
+        self.assertEqual(st["机场"], "미결")                 # only 大概 -> 미결 (R5)
+        self.assertEqual((items[3].type, items[3].status, items[3].owner), ("task", "확정", "B"))  # 交给我 (R8)
+        self.assertEqual(st["会议室"], "확인 필요")          # 我考虑一下 is not 확정 (R6)
+        self.assertEqual([(it.status, it.evidence_ids) for it in items[5:]], [("보류", [14])])  # 回头再定 (R7)
+
+    def test_zh_regex_edges(self):
+        self.assertFalse(L.COMMIT.search("我来不了"))        # can't come is not acceptance
+        self.assertFalse(L.COMMIT.search("我会考虑的"))
+        self.assertTrue(L.HEDGE_REPLY.search("我会考虑的"))
+        self.assertFalse(L.CONFIRM_WORD.search("确定吗？"))  # 'are you sure?' is not a confirmation
+        self.assertTrue(L.HEDGE_REPLY.search("再说吧") and not L.POSTPONE.search("再说吧"))
+        self.assertTrue(L.POSTPONE.search("以后再说吧") and not L.HEDGE_REPLY.search("以后再说吧"))
+        self.assertIn("还没有回复", L.unanswered_to([{"id": 1, "user": "A", "text": "B，能不能帮我订票？"}], "B", "zh")[0]["text"])
+
     def test_unanswered_skips_reply_to_later_question(self):
         win = [{"id": 1, "user": "Dana", "text": "Aya, which day works for you?"},
                {"id": 2, "user": "Chris", "text": "Aya, can you prepare the Q&A?"},

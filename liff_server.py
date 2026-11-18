@@ -181,7 +181,7 @@ def live_card_ep(req: LiveReq):
     mode = req.mode if req.mode in ("away", "recent") else "away"
     since = last_opened(me["user_id"], g, viewer) if mode == "away" else None
     lang = (people.get(viewer) if prefix_mode() and req.persona else req.lang) or "ko"
-    lang = lang if lang in ("ko", "ja", "en") else "en"
+    lang = lang if lang in ("ko", "ja", "en", "zh") else "en"
     key = (g, viewer, lang, mode, n, since)
     job = JOBS.get(key)
     if job is not None and (job["status"] == "error" or job.get("stale")) and time.time() - job["at"] > RETRY_AFTER:
