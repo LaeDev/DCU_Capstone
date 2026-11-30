@@ -407,6 +407,11 @@ def extract(win, parts, seed=0, temperature=0, raw_out=None):
     uniq = [it for it in uniq if not (it.type == "task" and (it.status, tuple(sorted(it.evidence_ids))) in decided)]  # 같은 근거의 결정과 할 일이 겹치면 결정만 남김
     non_q_conf = {tuple(sorted(it.evidence_ids)) for it in uniq if it.status == "확정" and it.type != "question" and it.evidence_ids}
     uniq = [it for it in uniq if not (it.status == "확정" and it.type == "question" and tuple(sorted(it.evidence_ids)) in non_q_conf)]
+    by_id = {m["id"]: m for m in win}
+    confirmed_word_ids = {e for it in uniq if it.status == "확정" for e in it.evidence_ids
+                          if e in by_id and CONFIRM_WORD.search(by_id[e]["text"])}
+    uniq = [it for it in uniq if not (len(it.evidence_ids) == 1 and it.status == "미결"
+                                      and not it.target_users and it.evidence_ids[0] in confirmed_word_ids)]
     for it in uniq:
         it.summary = align_summary(it.summary, it.status)
     return uniq, round(time.time() - t, 1), rules_log
@@ -554,6 +559,7 @@ def translate(texts, lang, names=(), context=(), statuses=None):
 
 
 _EXTRACT_CACHE = {}
+_TRANSLATE_CACHE = {}
 
 
 def cached_extract(win, parts):
@@ -564,6 +570,37 @@ def cached_extract(win, parts):
             _EXTRACT_CACHE.clear()
         _EXTRACT_CACHE[key] = extract(win, parts)
     return copy.deepcopy(_EXTRACT_CACHE[key])
+
+
+def cached_translate(texts, lang, names=(), context=(), statuses=None):
+    """같은 언어·문맥·상태의 항목 번역은 재사용한다(같은 방의 동일 언어 참여자 간 문구 일관성 + 속도 향상)."""
+    if lang not in LANG_NAME or not texts:
+        return texts, None
+    st_list = list(statuses) if statuses is not None else [None] * len(texts)
+    base_key = (lang, tuple(sorted({x for x in names if x})), tuple(list(context)[-20:]), MODEL)
+    out = [None] * len(texts)
+    miss_idx, miss_texts, miss_st = [], [], []
+    for i, (txt, st) in enumerate(zip(texts, st_list)):
+        k = (base_key, txt, st)
+        if k in _TRANSLATE_CACHE:
+            out[i] = _TRANSLATE_CACHE[k]
+        else:
+            miss_idx.append(i)
+            miss_texts.append(txt)
+            miss_st.append(st)
+    if not miss_idx:
+        return out, 0.0
+    tr_miss, sec_or_err = translate(miss_texts, lang, names, context, statuses=miss_st if statuses is not None else None)
+    if isinstance(sec_or_err, str):
+        for i, txt in zip(miss_idx, tr_miss):
+            out[i] = txt
+        return out, sec_or_err
+    if len(_TRANSLATE_CACHE) > 512:
+        _TRANSLATE_CACHE.clear()
+    for i, src_txt, st, dst_txt in zip(miss_idx, miss_texts, miss_st, tr_miss):
+        out[i] = dst_txt
+        _TRANSLATE_CACHE[(base_key, src_txt, st)] = dst_txt
+    return out, sec_or_err
 
 
 def make_card(db, group_id, viewer, names, lang=None, last_opened_ts=None, mode="away", prefix_mode=False):
@@ -578,7 +615,7 @@ def make_card(db, group_id, viewer, names, lang=None, last_opened_ts=None, mode=
     sections = personalize(items, viewer, rule_items, {m["id"]: (m["user"], m["text"]) for m in win})
     flat = [it for s in sections for it in s["items"] if it.get("source") == "llm"]  # 규칙 항목은 이미 보는 사람 언어
     ctx = [m["text"] for m in win if m["lang"] == lang]
-    tr, t_translate = translate([it["text"] for it in flat], lang, list(parts), ctx, statuses=[it["status"] for it in flat])
+    tr, t_translate = cached_translate([it["text"] for it in flat], lang, list(parts), ctx, statuses=[it["status"] for it in flat])
     for it, text in zip(flat, tr):
         it["text"] = text
     used = {e for s in sections for it in s["items"] for e in it["evidence"]}

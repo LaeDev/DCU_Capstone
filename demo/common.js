@@ -10,6 +10,7 @@ const SEC = {ko: {to_me: "내게 온 질문·요청", my_tasks: "내가 맡은 �
   en: {to_me: "Asked of you", my_tasks: "Your tasks", my_asks: "Your requests", open: "Still undecided", decided: "Decided", hold: "On hold"},
   zh: {to_me: "问你的问题·请求", my_tasks: "你负责的事", my_asks: "你提出的请求", open: "还没决定的事", decided: "已决定的事", hold: "暂缓"}};
 const TYPE_KO = {question: "질문", task: "할 일", decision: "결정"};
+const ROLE = {ko: {owner: "담당", target: "대상"}, ja: {owner: "担当", target: "対象"}, en: {owner: "Owner", target: "To"}, zh: {owner: "负责", target: "对象"}};
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);

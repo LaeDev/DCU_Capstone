@@ -253,6 +253,16 @@ class Pipeline(unittest.TestCase):
         self.assertIn("확인 필요", seen_body["messages"][1]["content"])
         # 전각 꺾쇠(＜0>, ＜0＞)로 번역돼도 이름이 복원된다
         self.assertEqual(L.restore_names(["＜0>が保留中", "＜0＞确认"], ["서준"]), ["서준が保留中", "서준确认"])
+        # 같은 언어·문맥 번역은 캐시로 재사용해 중복 LLM 호출을 막는다
+        L._TRANSLATE_CACHE.clear()
+        calls = []
+        def fake_tr(texts, lang, names=(), context=(), statuses=None):
+            calls.append((texts, lang))
+            return [f"TR:{t}" for t in texts], 0.2
+        with mock.patch.object(L, "translate", side_effect=fake_tr):
+            r1, t1 = L.cached_translate(["발표 자료 정리"], "ja", ["Aya"], ["資料"], statuses=["confirmed"])
+            r2, t2 = L.cached_translate(["발표 자료 정리"], "ja", ["Aya"], ["資料"], statuses=["confirmed"])
+        self.assertEqual((r1, r2, t2, len(calls)), (["TR:발표 자료 정리"], ["TR:발표 자료 정리"], 0.0, 1))
 
 
 class Api(unittest.TestCase):
@@ -312,6 +322,7 @@ class Api(unittest.TestCase):
         self.assertEqual(self.c.get("/api/demo/status", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
         self.assertEqual(self.c.get("/demo/", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
         self.assertEqual(self.c.get("/api/demo/cards").status_code, 200)
+        self.assertEqual(self.c.get("/api/demo/experiments").status_code, 200)
 
     def test_warm_rerolls_extraction(self):
         L._EXTRACT_CACHE["old"] = "stale"
