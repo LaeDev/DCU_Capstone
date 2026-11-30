@@ -24,7 +24,10 @@ from poc2_extract import Item  # noqa: E402
 CONV = [("민수", "다들 예산 1인 45만 원 어때요?"), ("Alex", "450k won sounds fine"), ("Yuki", "민수さん、パスポートの期限って確認した？"),
         ("Emma", "lol"), ("Alex", "Haruto, are you joining on day 3?")]
 for i, (who, text) in enumerate(CONV):
-    S.poc1_webhook.con.execute("INSERT INTO messages VALUES(?,?,?,?,?,?,0)", (f"E{i}", "G1", "U1", f"M{i}", f"{who}: {text}", 1_000 + i))
+    S.poc1_webhook.con.execute(
+        "INSERT INTO messages(webhook_event_id, group_id, user_id, message_id, text, ts, is_redelivery, quoted_message_id) VALUES(?,?,?,?,?,?,0,NULL)",
+        (f"E{i}", "G1", "U1", f"M{i}", f"{who}: {text}", 1_000 + i),
+    )
 S.poc1_webhook.con.commit()
 
 
@@ -132,6 +135,23 @@ class Pipeline(unittest.TestCase):
         self.assertTrue(L.HEDGE_REPLY.search("再说吧") and not L.POSTPONE.search("再说吧"))
         self.assertTrue(L.POSTPONE.search("以后再说吧") and not L.HEDGE_REPLY.search("以后再说吧"))
         self.assertIn("还没有回复", L.unanswered_to([{"id": 1, "user": "A", "text": "B，能不能帮我订票？"}], "B", "zh")[0]["text"])
+        # 영어·한국어 완곡/유보 표현이 R8 수락(COMMIT)으로 오인되어 '확정'으로 뒤집히지 않아야 함
+        for bad in ("I'll have to get back to you on that", "I'll consider it", "I'll see if I can", "I'll pass", "생각할게요", "검토하겠습니다"):
+            self.assertFalse(L.COMMIT.search(bad), bad)
+        for good in ("I'll send it by tomorrow", "I will handle the slides", "제가 예약할게요"):
+            self.assertTrue(L.COMMIT.search(good), good)
+        # R8은 완곡 유보 답장("I'll have to get back")을 task 확정으로 바꾸지 않는다
+        w = [{"id": 1, "user": "Aya", "text": "Chris, can you host next week?"},
+             {"id": 2, "user": "Chris", "text": "I'll have to get back to you on that"}]
+        its = [Item(type="question", summary="사회 요청", status="미결", target_users=["Chris"], evidence_ids=[1, 2])]
+        L.card_rules(its, w)
+        self.assertNotEqual(its[0].status, "확정")
+        # R7은 LLM이 이미 '미결'로 뽑은 연기 표현 항목도 '보류'로 맞춘다
+        wp = [{"id": 1, "user": "Kenji", "text": "ロゴの色はどうしますか？"},
+              {"id": 2, "user": "Dana", "text": "Let's circle back on Monday"}]
+        itp = [Item(type="decision", summary="로고 색상", status="미결", evidence_ids=[1, 2])]
+        L.card_rules(itp, wp)
+        self.assertEqual(itp[0].status, "보류")
 
     def test_unanswered_skips_reply_to_later_question(self):
         win = [{"id": 1, "user": "Dana", "text": "Aya, which day works for you?"},
@@ -153,6 +173,96 @@ class Pipeline(unittest.TestCase):
         self.assertEqual([r["text"] for r in secs["decided"]], ["예산 45만 원"])
         self.assertEqual([r["text"] for r in secs["my_tasks"]], ["민수가 할 일"])
         self.assertEqual([r["text"] for r in secs["hold"]], ["보류된 것"])
+
+    def test_quote_storage_and_unanswered_reply_to(self):
+        S.poc1_webhook.store([
+            {"type": "message", "webhookEventId": "QE1", "timestamp": 2001, "source": {"groupId": "GQ", "userId": "U1"},
+             "message": {"type": "text", "id": "QM1", "text": "민수: 발표 자료 초안 올렸어요"}},
+            {"type": "message", "webhookEventId": "QE2", "timestamp": 2002, "source": {"groupId": "GQ", "userId": "U1"},
+             "message": {"type": "text", "id": "QM2", "text": "Alex: can you also add the budget slide?", "quotedMessageId": "QM1"}},
+            {"type": "message", "webhookEventId": "QE3", "timestamp": 2003, "source": {"groupId": "GQ", "userId": "U1"},
+             "message": {"type": "text", "id": "QM3", "text": "Yuki: ランチどこにする？"}},
+            {"type": "message", "webhookEventId": "QE4", "timestamp": 2004, "source": {"groupId": "GQ", "userId": "U1"},
+             "message": {"type": "text", "id": "QM4", "text": "민수: 라멘 좋아요", "quotedMessageId": "QM3"}},
+        ])
+        msgs = L.build_messages(L.load_rows(S.poc1_webhook.DB, "GQ"), {}, prefix_mode=True)
+        self.assertEqual(msgs[1].get("reply_to"), msgs[0]["id"])
+        self.assertEqual(msgs[3].get("reply_to"), msgs[2]["id"])
+        # Alex가 이름 없이 민수 메시지에 답장(quote)으로 질문했고, 민수의 답장 QM4는 QM3(점심)을 인용했으므로 QM2는 여전히 미답
+        self.assertEqual([r["evidence"] for r in L.unanswered_to(msgs, "민수", "ko")], [[msgs[1]["id"]]])
+        # 멀리 떨어져 있어도 명시적 답장(reply_to)으로 답하면 미답에서 빠진다
+        far = msgs + [
+            {"id": 901, "user": "Yuki", "text": "a"}, {"id": 902, "user": "Yuki", "text": "b"},
+            {"id": 903, "user": "Yuki", "text": "c"}, {"id": 904, "user": "Yuki", "text": "d"},
+            {"id": 905, "user": "민수", "text": "네 추가할게요", "reply_to": msgs[1]["id"]},
+        ]
+        self.assertEqual(L.unanswered_to(far, "민수", "ko"), [])
+
+    def test_evidence_narrowing_r2b_and_summary_alignment(self):
+        import poc2_v2
+        self.assertEqual(poc2_v2.norm_name("에마", ["민수", "Emma", "Haruto"]), "Emma")
+        self.assertEqual(poc2_v2.norm_name("엠마", ["민수", "Emma", "Haruto"]), "Emma")
+        self.assertEqual(poc2_v2.norm_name("하루토", ["민수", "Emma", "Haruto"]), "Haruto")
+        self.assertEqual(poc2_v2.norm_name("알렉스", ["민수", "Alex", "Haruto"]), "Alex")
+        self.assertEqual(poc2_v2.norm_name("민수", ["민수", "Emma"]), "민수")
+        win = [
+            {"id": 1, "user": "서준", "text": "리허설 목요일 저녁 어때요?"},
+            {"id": 2, "user": "Kenji", "text": "大丈夫です"},
+            {"id": 3, "user": "서준", "text": "그럼 목요일 7시로 확정!"},
+            {"id": 4, "user": "Chris", "text": "서준, can you book the room?"},
+            {"id": 5, "user": "Kenji", "text": "자료는 누가 정리하나요?"},
+            {"id": 6, "user": "Aya", "text": "私がまとめます"},
+            {"id": 7, "user": "Dana", "text": "brb"},
+        ]
+        items = [
+            Item(type="decision", summary="리허설 날짜를 정해야 합니다.", status="확정", evidence_ids=[1, 2, 3, 4, 5, 6, 7]),
+            Item(type="task", summary="자료 정리", status="확정", owner="Aya", evidence_ids=[5, 6]),
+            Item(type="question", summary="세미나실 예약", status="확정", target_users=["서준"], evidence_ids=[4, 5, 6]),
+        ]
+        L.card_rules(items, win)
+        self.assertEqual(items[0].evidence_ids, [1, 2, 3])  # 4,5,6(다른 좁은 항목)과 7(brb) 제거
+        self.assertEqual(items[2].status, "미결")  # R2b: 질문 대상(서준)의 답 없음, R8은 타인(Aya)의 수락을 서준 수락으로 오인하지 않음
+        self.assertEqual(L.align_summary("공항 이동 수단은 기차로 결정되었습니다.", "미결"), "공항 이동 수단 (기차)")
+        self.assertEqual(L.align_summary("리허설 날짜를 정해야 합니다.", "확정"), "리허설 날짜 결정")
+        self.assertEqual(L.align_summary("유니버셜 스튜디오 티켓 가격을 확인해 달라는 요청입니다.", "확정"), "유니버셜 스튜디오 티켓 가격 확인")
+        # personalize: 규칙이 잡은 미답 질문(#4)이 넓은 항목에서도 빠지고 LLM 질문 항목을 대체
+        items[0].evidence_ids = [1, 2, 3, 4]
+        rule = L.unanswered_to(win, "서준", "ko")
+        secs = {s["key"]: s["items"] for s in L.personalize(items, "서준", rule, {m["id"]: (m["user"], m["text"]) for m in win})}
+        self.assertEqual([r["source"] for r in secs["to_me"]], ["rule"])
+        self.assertEqual(secs["decided"][0]["evidence"], [1, 2, 3])
+
+    def test_merge_adjacent_same_summary_and_status_translate(self):
+        from unittest import mock
+        win = [{"id": 17, "user": "Kenji", "text": "打ち上げは来週にしましょうか"},
+               {"id": 18, "user": "서준", "text": "좋아요, 뒤풀이 날짜는 나중에 정해요"}]
+        items = [Item(type="decision", summary="뒤풀이 날짜", status="보류", evidence_ids=[18]),
+                 Item(type="decision", summary="뒤풀이 날짜", status="미결", evidence_ids=[17])]
+        merged = L._merge_adjacent_same_summary(items, win)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual((merged[0].status, merged[0].evidence_ids), ("보류", [17, 18]))
+        seen_body = {}
+        def fake_post(url, json=None, timeout=None):
+            seen_body.update(json)
+            m = mock.Mock(); m.raise_for_status.return_value = None
+            m.json.return_value = {"message": {"content": '{"translations": ["Slide template request"]}'}}
+            return m
+        with mock.patch.object(L.requests, "post", side_effect=fake_post):
+            tr, _ = L.translate(["발표 슬라이드 템플릿 전송"], "en", ["Aya"], [], statuses=["check"])
+        self.assertEqual(tr, ["Slide template request"])
+        self.assertIn("확인 필요", seen_body["messages"][1]["content"])
+        # 전각 꺾쇠(＜0>, ＜0＞)로 번역돼도 이름이 복원된다
+        self.assertEqual(L.restore_names(["＜0>が保留中", "＜0＞确认"], ["서준"]), ["서준が保留中", "서준确认"])
+        # 같은 언어·문맥 번역은 캐시로 재사용해 중복 LLM 호출을 막는다
+        L._TRANSLATE_CACHE.clear()
+        calls = []
+        def fake_tr(texts, lang, names=(), context=(), statuses=None):
+            calls.append((texts, lang))
+            return [f"TR:{t}" for t in texts], 0.2
+        with mock.patch.object(L, "translate", side_effect=fake_tr):
+            r1, t1 = L.cached_translate(["발표 자료 정리"], "ja", ["Aya"], ["資料"], statuses=["confirmed"])
+            r2, t2 = L.cached_translate(["발표 자료 정리"], "ja", ["Aya"], ["資料"], statuses=["confirmed"])
+        self.assertEqual((r1, r2, t2, len(calls)), (["TR:발표 자료 정리"], ["TR:발표 자료 정리"], 0.0, 1))
 
 
 class Api(unittest.TestCase):
@@ -212,6 +322,7 @@ class Api(unittest.TestCase):
         self.assertEqual(self.c.get("/api/demo/status", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
         self.assertEqual(self.c.get("/demo/", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
         self.assertEqual(self.c.get("/api/demo/cards").status_code, 200)
+        self.assertEqual(self.c.get("/api/demo/experiments").status_code, 200)
 
     def test_warm_rerolls_extraction(self):
         L._EXTRACT_CACHE["old"] = "stale"

@@ -65,14 +65,66 @@ HEDGE_REPLY = re.compile(r"検討(?:します|しておきます|させて)|善�
 POSTPONE = re.compile(r"circle back|(?:decide|talk|discuss)\w* (?:\w+ )?later|나중에 (?:정|얘기|다시)|다음에 다시|[월화수목금토일]요일에 다시|改めて|後で決め"
                       r"|(?:以后|回头|改天|下次|晚点)再(?:说|定|决定|讨论|聊)|周[一二三四五六日天]再", re.I)
 SOCIAL = re.compile(r"밥|ご飯|飯|coffee|drinks?\b|lunch|dinner|吃饭|吃个饭|喝咖啡|喝一杯|喝酒", re.I)  # social chit-chat ('let's grab a meal sometime') is not an item
+FILLER = re.compile(r"^\s*(?:brb|lol|lmao|haha+|sure,?\s*sometime!?|ㅋ+|ㅎ+|ㅇㅇ|ㄷㄷ|草+|笑+|哈哈+|嗯+)\s*[!?.~]*\s*$", re.I)
 # zh: 我来 but not 我来不了 (can't come); 我会 but not 我会考虑 (hedge)
-COMMIT = re.compile(r"\bI'?ll\b|\bI will\b|할게|하겠습니다|やります|まとめます|送ります|予約します|確認します|担当します"
-                    r"|我来(?!不)|我会(?!考虑)|交给我|我负责|没问题", re.I)
+# en: guard I'll / I will against hedged, deferred or negative continuations ('I'll have to get back', 'I'll consider', 'I'll pass')
+COMMIT = re.compile(
+    r"\b(?:I'?ll|I will)\b(?!\s+(?:not\b|have to\b|probably\b|maybe\b|try\b|see\b|think\b|consider\b|check if\b|get back\b|let you know\b|pass\b|skip\b|decline\b))"
+    r"|(?<!생각)(?<!고민)(?<!검토)(?<!고려)(?:할게|하겠습니다)|やります|まとめます|送ります|予約します|確認します|担当します"
+    r"|我来(?!不)|我会(?!考虑)|交给我|我负责|没问题",
+    re.I,
+)
+
+_FINAL_CLAUSE = re.compile(r"^(.+?)(?:은|는|이|가)\s+(.+?)(?:으로|로)\s*(?:확정|결정)(?:되었|됐|했|됨|함)(?:습니다|어요|다|음)?\.?\s*$")
+_FINAL_TAIL = re.compile(r"\s*(?:으로|로)?\s*(?:확정|결정)(?:되었|됐|했|됨|함)(?:습니다|어요|다|음)?\.?\s*$")
+_CONF_NEED_DECIDE = re.compile(r"(?:을|를)\s*(?:정해야|결정해야|논의해야)\s*(?:합니다|해요|한다|함)\.?\s*$")
+_CONF_CHECK_REQ = re.compile(r"(?:을|를)\s*확인(?:해\s*달라는\s*요청|해야\s*(?:합니다|해요|한다|함))(?:입니다|임|해요)?\.?\s*$")
+_CONF_REQ_TAIL = re.compile(r"\s*(?:해\s*달라는|하라는)?\s*요청(?:입니다|임|해요)\.?\s*$")
+_CONF_Q_TAIL = re.compile(r"\s*(?:할까요|인가요|할\s*것인가|되었는가|됐는가)\??\s*$")
+
+
+def align_summary(summary, status):
+    """상태 배지와 요약 문장의 어긋남을 막는다(예: [미결]인데 '~로 결정되었습니다', [확정]인데 '~정해야 합니다')."""
+    s = summary.strip()
+    if not s or "“" in s or "「" in s:
+        return s
+    if status != "확정":
+        m = _FINAL_CLAUSE.match(s)
+        if m:
+            return f"{m.group(1).strip()} ({m.group(2).strip()})"
+        s2 = _FINAL_TAIL.sub("", s).strip()
+        return s2 or s
+    s2 = _CONF_NEED_DECIDE.sub(" 결정", s)
+    s2 = _CONF_CHECK_REQ.sub(" 확인", s2)
+    s2 = _CONF_REQ_TAIL.sub("", s2)
+    s2 = _CONF_Q_TAIL.sub("", s2).strip()
+    return s2 or s
 
 
 def chit(t):
     """Social chit-chat: a hedge plus a meal/coffee word, unless it is an explicit postponement (circle back)."""
     return bool(HEDGE.search(t) and SOCIAL.search(t) and not POSTPONE.search(t))
+
+
+def _trim_ok(it, orig_ms, rem_ms):
+    """근거를 줄인 뒤에도 상태·발화자·핵심 근거어·담당자 불변식이 유지되는지 확인한다."""
+    if not rem_ms:
+        return False
+    if it.status == "확정" and it.type in ("decision", "question") and len({m["user"] for m in rem_ms}) < 2:
+        return False
+    if it.status == "확정" and any(CONFIRM_WORD.search(m["text"]) for m in orig_ms) and not any(CONFIRM_WORD.search(m["text"]) for m in rem_ms):
+        return False
+    if it.status == "미결" and any(TIE.search(m["text"]) for m in orig_ms) and not any(TIE.search(m["text"]) for m in rem_ms):
+        return False
+    if it.status == "보류" and any(POSTPONE.search(m["text"]) for m in orig_ms) and not any(POSTPONE.search(m["text"]) for m in rem_ms):
+        return False
+    if it.status == "확인 필요" and any(HEDGE_REPLY.search(m["text"]) for m in orig_ms) and not any(HEDGE_REPLY.search(m["text"]) for m in rem_ms):
+        return False
+    if it.type == "task" and it.owner:
+        ol = it.owner.lower()
+        if any(m["user"].lower() == ol for m in orig_ms) and not any(m["user"].lower() == ol for m in rem_ms):
+            return False
+    return True
 
 
 def card_rules(items, win):
@@ -86,17 +138,25 @@ def card_rules(items, win):
         return sorted((by_id[e] for e in it.evidence_ids if e in by_id), key=lambda m: pos[m["id"]])
 
     for n, it in enumerate(items):
-        confirmed_word = any(CONFIRM_WORD.search(m["text"]) for m in ev_msgs(it))
-        hedged = [m["id"] for m in ev_msgs(it) if HEDGE_REPLY.search(m["text"])]
+        ms0 = ev_msgs(it)
+        confirmed_word = any(CONFIRM_WORD.search(m["text"]) for m in ms0)
+        hedged = [m["id"] for m in ms0 if HEDGE_REPLY.search(m["text"])]
+        # R2b a targeted question cannot be 확정 if none of target_users spoke after the first evidence message
+        if it.status == "확정" and it.type == "question" and it.target_users and ms0:
+            tl = {t.lower() for t in it.target_users}
+            if not any(m["user"].lower() in tl for m in ms0[1:]):
+                log.append(f"R2b item{n}: 질문 대상({it.target_users})의 답이 없음 -> 미결")
+                it.status = "미결"
         # R6b a 확정 item whose evidence holds a hedge reply and no explicit confirm word -> 확인 필요
         if it.status == "확정" and hedged and not confirmed_word:
             log.append(f"R6 item{n}: 확정 근거에 완곡한 답 -> 확인 필요")
             it.status = "확인 필요"
-        # R9 drop chit-chat from any evidence, and hedge replies from explicitly confirmed items
-        drop = {m["id"] for m in ev_msgs(it) if chit(m["text"])}
+        # R9 drop chit-chat and pure phatic filler from any evidence, and hedge replies from explicitly confirmed items
+        drop = {m["id"] for m in ms0 if chit(m["text"]) or FILLER.match(m["text"])}
         if it.status == "확정":
             drop |= set(hedged)
-        if drop and set(it.evidence_ids) - drop:
+        rem_ms = [m for m in ms0 if m["id"] not in drop]
+        if drop and _trim_ok(it, ms0, rem_ms):
             log.append(f"R9 item{n}: 근거에서 {sorted(drop)} 뺌")
             it.evidence_ids = [e for e in it.evidence_ids if e not in drop]
         ms = ev_msgs(it)
@@ -110,10 +170,14 @@ def card_rules(items, win):
         elif it.status == "확정" and it.type != "task" and not confirmed_word and any(UNCERTAIN.search(m["text"]) for m in ms[1:]):
             log.append(f"R5 item{n}: 불확실한 반응뿐 -> 미결")
             it.status = "미결"
-        # R8 the person asked explicitly accepts -> task 확정
-        if it.status != "확정" and it.type in ("question", "task"):
+        # R8 the person asked explicitly accepts -> task 확정 (never override '확인 필요' or accept hedged/uncertain/postponed replies)
+        if it.status not in ("확정", "확인 필요") and it.type in ("question", "task"):
             asker = ms[0]["user"]
-            ok = next((m for m in ms[1:] if m["user"] != asker and COMMIT.search(m["text"]) and not HEDGE_REPLY.search(m["text"])), None)
+            expected = {u.lower() for u in it.target_users if u} | ({it.owner.lower()} if it.owner else set())
+            expected.discard(asker.lower())
+            ok = next((m for m in ms[1:] if m["user"] != asker and (not expected or m["user"].lower() in expected)
+                       and COMMIT.search(m["text"])
+                       and not (HEDGE.search(m["text"]) or HEDGE_REPLY.search(m["text"]) or UNCERTAIN.search(m["text"]) or POSTPONE.search(m["text"]))), None)
             if ok is not None:
                 log.append(f"R8 item{n}: {ok['user']}의 수락 -> task 확정")
                 it.type, it.status, it.owner = "task", "확정", ok["user"]
@@ -129,17 +193,74 @@ def card_rules(items, win):
                     log.append(f"R6 {it.summary[:20]!r}: 완곡한 답 -> 확인 필요")
                     it.status = "확인 필요"
             if not covered:
-                prev = win[i - 1] if i else None
-                asked = prev is not None and m["user"].lower() in prev["text"].lower() and ASKING.search(prev["text"])
+                rt = m.get("reply_to")
+                if rt in by_id:
+                    prev = by_id[rt]
+                    asked = prev["user"] != m["user"] and bool(ASKING.search(prev["text"]))
+                else:
+                    prev = win[i - 1] if i else None
+                    asked = prev is not None and m["user"].lower() in prev["text"].lower() and bool(ASKING.search(prev["text"]))
                 items.append(Item(type="task" if asked else "decision", summary=f"{m['user']}의 완곡한 답: “{m['text'][:50]}”", status="확인 필요",
                                   owner=m["user"] if asked else None, target_users=[],
                                   evidence_ids=[prev["id"], m["id"]] if asked else [m["id"]], confidence=1.0))
                 log.append(f"R6 #{m['id']}: 완곡한 답을 '확인 필요' 항목으로 추가")
-        # R7 explicit postponement not covered by any item -> add a 보류 item
-        elif POSTPONE.search(m["text"]) and not TIE.search(m["text"]) and not covered:
-            items.append(Item(type="decision", summary=f"{m['user']}이(가) 미룬 일: “{m['text'][:50]}”", status="보류", owner=None, target_users=[],
-                              evidence_ids=[m["id"]], confidence=1.0))
-            log.append(f"R7 #{m['id']}: 연기 표현을 '보류' 항목으로 추가")
+        # R7 explicit postponement: narrow items covering it go 미결/확정 -> 보류 (unless tie/confirmed); if none covers it, add a 보류 item
+        elif POSTPONE.search(m["text"]) and not TIE.search(m["text"]):
+            for it in covered:
+                ems = ev_msgs(it)
+                if it.status in ("미결", "확정") and not any(CONFIRM_WORD.search(x["text"]) or TIE.search(x["text"]) for x in ems):
+                    log.append(f"R7 {it.summary[:20]!r}: 연기 표현 -> {it.status} -> 보류")
+                    it.status = "보류"
+            if not covered:
+                items.append(Item(type="decision", summary=f"{m['user']}이(가) 미룬 일: “{m['text'][:50]}”", status="보류", owner=None, target_users=[],
+                                  evidence_ids=[m["id"]], confidence=1.0))
+                log.append(f"R7 #{m['id']}: 연기 표현을 '보류' 항목으로 추가")
+
+    # R10 근거 범위 좁히기: 넓은 항목(>=4)이 다른 좁은 항목·뒤 주제의 메시지까지 끌어온 경우를 정리한다
+    for n, it in enumerate(items):
+        if len(it.evidence_ids) < 4:
+            continue
+        ms = ev_msgs(it)
+        if len(ms) < 4:
+            continue
+        # R10a 다른 좁은 항목(<=3)이 가진 근거를 넓은 항목에서 뺌 (첫 발화와 핵심 근거 불변식은 유지, 항목별로 검사)
+        dropped_a = []
+        for j, ot in enumerate(items):
+            if j == n or not (1 <= len(ot.evidence_ids) <= 3) or len(ot.evidence_ids) >= len(ms) or set(ot.evidence_ids) == set(it.evidence_ids):
+                continue
+            ot_ids = set(ot.evidence_ids)
+            rem = [m for m in ms if m["id"] == ms[0]["id"] or m["id"] not in ot_ids]
+            if len(rem) < len(ms) and _trim_ok(it, ms, rem):
+                dropped_a.extend(sorted({m["id"] for m in ms} - {m["id"] for m in rem}))
+                ms = rem
+        if dropped_a:
+            log.append(f"R10a item{n}: 다른 항목 근거 {sorted(set(dropped_a))} 뺌")
+            it.evidence_ids = [m["id"] for m in ms]
+        # R10b 시간 간격(>=4) 뒤로 튄 근거가 이미 앞부분에서 확정됐거나 전부 다른 항목에 속하면 자름
+        if len(ms) >= 4:
+            other_all = {e for j, ot in enumerate(items) if j != n for e in ot.evidence_ids}
+            gap_at = next((k for k in range(1, len(ms)) if pos[ms[k]["id"]] - pos[ms[k - 1]["id"]] >= 4), None)
+            if gap_at is not None:
+                prefix, suffix = ms[:gap_at], ms[gap_at:]
+                settled = it.status == "확정" and (
+                    any(CONFIRM_WORD.search(m["text"]) for m in prefix)
+                    or (it.type == "task" and it.owner and any(m["user"].lower() == it.owner.lower() and COMMIT.search(m["text"]) for m in prefix)))
+                if (settled or all(m["id"] in other_all for m in suffix)) and _trim_ok(it, ms, prefix):
+                    log.append(f"R10b item{n}: 간격 뒤 근거 {[m['id'] for m in suffix]} 뺌")
+                    it.evidence_ids = [m["id"] for m in prefix]
+                    ms = prefix
+        # R10c 확정 task가 담당자 수락 뒤에 다른 항목 메시지를 끌고 오면 수락 뒤에서 자름
+        if len(ms) >= 4 and it.type == "task" and it.status == "확정" and it.owner:
+            ol = it.owner.lower()
+            other_all = {e for j, ot in enumerate(items) if j != n for e in ot.evidence_ids}
+            k = next((i for i, m in enumerate(ms) if m["user"].lower() == ol and COMMIT.search(m["text"])), None)
+            if k is None and ms[0]["user"].lower() == ol:
+                k = 0
+            if k is not None:
+                cut = next((i for i in range(k + 1, len(ms)) if ms[i]["id"] in other_all and ms[i]["user"].lower() != ol), None)
+                if cut is not None and _trim_ok(it, ms, ms[:cut]):
+                    log.append(f"R10c item{n}: 수락 뒤 다른 항목 근거 {[m['id'] for m in ms[cut:]]} 뺌")
+                    it.evidence_ids = [m["id"] for m in ms[:cut]]
     return log
 
 
@@ -157,6 +278,12 @@ def detect_lang(text):
 def load_rows(db, group_id):
     con = sqlite3.connect(db)
     try:
+        cols = {r[1] for r in con.execute("PRAGMA table_info(messages)").fetchall()}
+        if {"message_id", "quoted_message_id"} <= cols:
+            return con.execute(
+                "SELECT rowid, user_id, text, ts, message_id, quoted_message_id FROM messages WHERE group_id=? ORDER BY ts, rowid",
+                (group_id,),
+            ).fetchall()
         return con.execute("SELECT rowid, user_id, text, ts FROM messages WHERE group_id=? ORDER BY ts, rowid", (group_id,)).fetchall()
     finally:
         con.close()
@@ -172,15 +299,24 @@ def groups_for_user(db, user_id):
 
 
 def build_messages(rows, names, prefix_mode=False):
+    mid_to_id = {}
+    for row in rows:
+        if len(row) >= 5 and row[4]:
+            mid_to_id[row[4]] = row[0]
     out = []
-    for rowid, uid, text, ts in rows:
+    for row in rows:
+        rowid, uid, text, ts = row[:4]
+        qmid = row[5] if len(row) >= 6 else None
         name = names.get(uid) or (f"참여자-{uid[-4:]}" if uid else "알 수 없음")
         body = text
         if prefix_mode:
             m = SPEAKER.match(text)
             if m and not m.group(2).startswith("//"):  # https://... 같은 주소는 발화자 표기가 아님
                 name, body = m.group(1), m.group(2).strip()
-        out.append({"id": rowid, "user": name, "user_id": uid, "text": body, "ts": ts, "lang": detect_lang(body)})
+        msg = {"id": rowid, "user": name, "user_id": uid, "text": body, "ts": ts, "lang": detect_lang(body)}
+        if qmid and qmid in mid_to_id:
+            msg["reply_to"] = mid_to_id[qmid]
+        out.append(msg)
     return out
 
 
@@ -208,6 +344,45 @@ def select_window(msgs, viewer, last_opened_ts=None, mode="away"):
     return msgs[-RECENT:], "recent"
 
 
+def _merge_status(s1, s2):
+    """같은 주제·요약의 인접 중복 항목을 합칠 때 상태를 결정한다(단독으로 확정으로 올리지 않음)."""
+    if s1 == s2:
+        return s1
+    if {s1, s2} == {"미결", "보류"}:
+        return "보류"
+    order = ("확인 필요", "미결", "보류", "확정")
+    return min((s1, s2), key=lambda s: order.index(s) if s in order else 99)
+
+
+def _merge_adjacent_same_summary(items, win):
+    pos = {m["id"]: i for i, m in enumerate(win)}
+    merged = []
+    for it in items:
+        key = (it.type, re.sub(r"[\s.?!·,]+", "", it.summary).lower())
+        cur_pos = [pos[e] for e in it.evidence_ids if e in pos]
+        hit = None
+        if len(key[1]) >= 3 and cur_pos:
+            for prev in merged:
+                pkey = (prev.type, re.sub(r"[\s.?!·,]+", "", prev.summary).lower())
+                ppos = [pos[e] for e in prev.evidence_ids if e in pos]
+                if pkey == key and ppos:
+                    gap = max(min(cur_pos) - max(ppos), min(ppos) - max(cur_pos))
+                    if gap <= 1:
+                        hit = prev
+                        break
+        if hit is not None:
+            hit.status = _merge_status(hit.status, it.status)
+            hit.evidence_ids = sorted(set(hit.evidence_ids) | set(it.evidence_ids), key=lambda e: pos.get(e, e))
+            if not hit.owner and it.owner:
+                hit.owner = it.owner
+            for t in it.target_users:
+                if t not in hit.target_users:
+                    hit.target_users.append(t)
+        else:
+            merged.append(it)
+    return merged
+
+
 def extract(win, parts, seed=0, temperature=0, raw_out=None):
     """raw_out: 리스트를 주면 모델 원문 응답을 담아 준다(평가 기록용). seed·temperature 기본값은 카드와 같다(0, 0)."""
     conv = {"participants": parts, "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
@@ -219,30 +394,55 @@ def extract(win, parts, seed=0, temperature=0, raw_out=None):
     ids = {m["id"] for m in win}
     for it in items:  # 대화에 없는 메시지 id를 근거로 대면 버린다
         it.evidence_ids = [e for e in it.evidence_ids if e in ids]
-    rules_log = apply_rules(items, conv)  # R1 근거 없는 확정, R2 발화자 1명뿐인 결정·질문의 확정 -> 미결, R3 호칭 제거
-    rules_log += card_rules(items, win)  # R4-R9: label guide (eval_data/README.md) applied deterministically
+    rules_log = apply_rules(items, conv)  # R1 근거 없는 확정, R2 발화자 1명뿐인 결정·질문의 확정 -> 미결, R3 호칭·음차 정규화
+    rules_log += card_rules(items, win)  # R2b, R4-R10: label guide (eval_data/README.md) + 근거 범위 좁히기
     seen, uniq = set(), []
     for it in items:  # 같은 항목 중복 제거
         key = (it.type, it.status, tuple(sorted(it.evidence_ids)), it.summary.strip())
         if key not in seen and (it.type, tuple(sorted(it.evidence_ids))) not in {(k[0], k[2]) for k in seen if k[2]}:
             seen.add(key)
             uniq.append(it)
+    uniq = _merge_adjacent_same_summary(uniq, win)
     decided = {(it.status, tuple(sorted(it.evidence_ids))) for it in uniq if it.type == "decision" and it.evidence_ids}
     uniq = [it for it in uniq if not (it.type == "task" and (it.status, tuple(sorted(it.evidence_ids))) in decided)]  # 같은 근거의 결정과 할 일이 겹치면 결정만 남김
+    non_q_conf = {tuple(sorted(it.evidence_ids)) for it in uniq if it.status == "확정" and it.type != "question" and it.evidence_ids}
+    uniq = [it for it in uniq if not (it.status == "확정" and it.type == "question" and tuple(sorted(it.evidence_ids)) in non_q_conf)]
+    by_id = {m["id"]: m for m in win}
+    confirmed_word_ids = {e for it in uniq if it.status == "확정" for e in it.evidence_ids
+                          if e in by_id and CONFIRM_WORD.search(by_id[e]["text"])}
+    uniq = [it for it in uniq if not (len(it.evidence_ids) == 1 and it.status == "미결"
+                                      and not it.target_users and it.evidence_ids[0] in confirmed_word_ids)]
+    for it in uniq:
+        it.summary = align_summary(it.summary, it.status)
     return uniq, round(time.time() - t, 1), rules_log
 
 
 def unanswered_to(win, viewer, lang):
-    """규칙: 다른 사람의 메시지에 내 이름이 있고 질문·요청 표현이 있는데, 바로 뒤 3개 메시지 안에 내가 말하지 않았으면 '답하지 않은 질문'.
-    (나중에 다른 주제로 말한 것은 답으로 보지 않는다. LINE의 답장(quote) 정보를 저장하면 더 정확해진다.)"""
+    """규칙: 다른 사람의 메시지에 내 이름이 있거나 내 메시지에 답장(reply_to)하면서 질문·요청 표현이 있는데,
+    내가 답장(reply_to)하거나 바로 뒤 3개 메시지 안에 말하지 않았으면 '답하지 않은 질문'."""
     v = viewer.lower()
+    by_id = {m["id"]: m for m in win}
+
+    def directed_to_me(m):
+        if m["user"] == viewer or not ASKING.search(m["text"]):
+            return False
+        if v in m["text"].lower():
+            return True
+        rt = m.get("reply_to")
+        return rt in by_id and by_id[rt]["user"] == viewer
+
     out = []
     for i, m in enumerate(win):
-        if m["user"] == viewer or v not in m["text"].lower() or not ASKING.search(m["text"]):
+        if not directed_to_me(m):
             continue
-        reply = next((j for j in range(i + 1, min(i + 4, len(win))) if win[j]["user"] == viewer), None)
+        # 명시적 답장(reply_to == m['id'])은 거리와 상관없이 답한 것으로 본다
+        if any(x["user"] == viewer and x.get("reply_to") == m["id"] for x in win[i + 1:]):
+            continue
+        # 일반 답장은 뒤 3개 메시지 안에서 다른 메시지에 대한 답장(reply_to != m['id'])이 아닐 때만 인정
+        reply = next((j for j in range(i + 1, min(i + 4, len(win)))
+                      if win[j]["user"] == viewer and win[j].get("reply_to") in (None, m["id"])), None)
         # if another question to me came before my reply, the reply answers that later question
-        if reply is not None and not any(x["user"] != viewer and v in x["text"].lower() and ASKING.search(x["text"]) for x in win[i + 1:reply]):
+        if reply is not None and not any(directed_to_me(x) for x in win[i + 1:reply]):
             continue
         text = m["text"] if len(m["text"]) <= 60 else m["text"][:57] + "..."
         out.append({"type": "question", "status": "open", "source": "rule", "owner": None, "targets": [viewer],
@@ -256,15 +456,27 @@ def personalize(items, viewer, rule_items=(), authors=None):
     authors = authors or {}
     buckets = {k: [] for k in ("to_me", "my_tasks", "my_asks", "open", "decided", "hold")}
     ruled = {e for r in rule_items for e in r["evidence"]}
+    rule_targets = {}
+    for r in rule_items:
+        for e in r["evidence"]:
+            rule_targets.setdefault(e, set()).update(t.lower() for t in r.get("targets", []))
     buckets["to_me"].extend(rule_items)
     for it in items:
-        if it.evidence_ids and set(it.evidence_ids) <= ruled:  # 규칙이 이미 잡은 질문은 LLM 쪽을 버림
+        ev = list(it.evidence_ids)
+        is_ruled_q = (it.type == "question" and ev and min(ev) in rule_targets
+                      and (not it.target_users or any(t.lower() in rule_targets[min(ev)] for t in it.target_users)))
+        if (ev and set(ev) <= ruled) or is_ruled_q:  # 규칙이 이미 잡은 질문은 LLM 쪽을 버림
             continue
+        if len(ev) >= 4 and ruled & set(ev):
+            rem = [e for e in ev if e == min(ev) or e not in ruled]
+            if rem and (not authors or not (it.status == "확정" and it.type in ("decision", "question")
+                                            and len({authors[e][0] for e in rem if e in authors}) < 2)):
+                ev = rem
         targets = [t.lower() for t in it.target_users]
         owner = (it.owner or "").lower()
         row = {"type": it.type, "status": STATUS_KEY.get(it.status, "open"), "text": it.summary, "source": "llm",
-               "owner": it.owner, "targets": it.target_users, "evidence": it.evidence_ids}
-        first = authors.get(min(it.evidence_ids)) if it.evidence_ids else None  # (발화자, 내용)
+               "owner": it.owner, "targets": it.target_users, "evidence": ev}
+        first = authors.get(min(ev)) if ev else None  # (발화자, 내용)
         if it.status != "확정" and owner != v and first and first[0].lower() == v and ASKING.search(first[1]):
             buckets["my_asks"].append(row)
         elif v in targets and owner != v:
@@ -297,13 +509,16 @@ def restore_names(texts, order):
     out = []
     for t in texts:
         for i, name in enumerate(order):
-            t = re.sub(rf"\s?<\s?{i}\s?>\s?", lambda m: (" " if m.group(0).startswith(" ") else "") + name + (" " if m.group(0).endswith(" ") else ""), t)
+            t = re.sub(rf"\s?[<＜]\s?{i}\s?[>＞]\s?", lambda m: (" " if m.group(0).startswith(" ") else "") + name + (" " if m.group(0).endswith(" ") else ""), t)
         out.append(t)
     return out
 
 
-def translate(texts, lang, names=(), context=()):
-    """한국어 요약문을 보는 사람 언어로. 이름은 그대로 지킨다. 실패하면 원문 그대로 두고 표시한다."""
+_KEY_TO_KO = {"confirmed": "확정", "open": "미결", "hold": "보류", "check": "확인 필요"}
+
+
+def translate(texts, lang, names=(), context=(), statuses=None):
+    """한국어 요약문을 보는 사람 언어로. 이름은 그대로 지키고 상태(확정/미결/보류/확인 필요)가 뒤집히지 않게 번역한다."""
     if lang not in LANG_NAME or not texts:
         return texts, None
     n = len(texts)
@@ -311,7 +526,15 @@ def translate(texts, lang, names=(), context=()):
     system = (f"너는 번역기다. 주어진 한국어 문장 목록을 {LANG_NAME[lang]}로 번역한다. <0>, <1> 같은 표시는 사람 이름이니 그대로 둔다. 숫자, 금액과 통화 단위(원, ウォン, won, 韩元)는 원문 그대로 둔다. "
               "확정·보류·미결·확인 필요 같은 상태를 바꾸지 마라. 확정된 내용을 추측이나 완곡한 표현으로 바꾸지 마라. 같은 개수, 같은 순서로 번역문만 넣는다."
               " 다음 단어는 반드시 이렇게 번역한다: " + ", ".join(f"{k} -> {v}" for k, v in GLOSSARY[lang].items()) + ".")
-    payload = src
+    if statuses is not None:
+        ko_st = [_KEY_TO_KO.get(s, s) for s in statuses]
+        system += (" 각 항목의 status를 반드시 반영한다. status가 '미결'·'확인 필요'·'보류'인 항목은 절대 완료된 과거형"
+                   "(예: sent, secured, booked, decided, completed, 完了, 済み, 已完成, 已确定)으로 번역하지 말고, "
+                   "명사구나 미완료·요청·논의 표현(예: 'Slide template request', 'Securing projector cable', 'テンプレート送信依頼')으로 번역한다. "
+                   "status가 '확정'인 항목만 확정·완료 표현을 쓸 수 있다. 출력에는 status 단어를 붙이지 말고 번역문만 넣는다.")
+        payload = [{"status": s, "text": t} for s, t in zip(ko_st, src)]
+    else:
+        payload = src
     if context:  # 대화에 실제로 나온 그 언어 문장을 용어집처럼 준다 (뒤풀이 -> 打ち上げ)
         system += (" 아래는 이 대화에서 실제로 쓰인 " + LANG_NAME[lang] + " 문장들이다. 번역할 때 먼저 이 문장들에서 같은 뜻의 단어를 찾아 그대로 쓴다 "
                    "(한국어 단어를 그대로 남기지 말고 반드시 " + LANG_NAME[lang] + "로 쓴다). 참고 문장 자체는 출력하지 마라.\n참고 문장: " + json.dumps(list(context)[-20:], ensure_ascii=False))
@@ -321,13 +544,13 @@ def translate(texts, lang, names=(), context=()):
             "format": schema, "stream": False, "think": False, "keep_alive": "2h",
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048}}
     t, err = time.time(), None
-    for _ in range(2):  # Ollama 실행기가 가끔 죽어서 한 번 더 시도
+    for _ in range(3):  # Ollama 실행기 오류·개수 불일치 시 최대 3회 시도
         try:
             r = requests.post(f"{HOST}/api/chat", json=body, timeout=120)
             r.raise_for_status()
             out = json.loads(r.json()["message"]["content"])["translations"]
             if len(out) != n:
-                raise ValueError("count mismatch")
+                raise ValueError(f"count mismatch ({len(out)} != {n})")
             return restore_names(out, order), round(time.time() - t, 1)
         except Exception as e:  # noqa: BLE001
             err = e
@@ -336,16 +559,48 @@ def translate(texts, lang, names=(), context=()):
 
 
 _EXTRACT_CACHE = {}
+_TRANSLATE_CACHE = {}
 
 
 def cached_extract(win, parts):
     """같은 구간·참여자면 추출을 다시 하지 않는다 (사람마다 카드를 만들 때 LLM 추출은 한 번, 번역만 사람별)."""
-    key = json.dumps([[(m["id"], m["user"], m["text"]) for m in win], parts, MODEL], ensure_ascii=False, sort_keys=True)
+    key = json.dumps([[(m["id"], m["user"], m["text"], m.get("reply_to")) for m in win], parts, MODEL], ensure_ascii=False, sort_keys=True)
     if key not in _EXTRACT_CACHE:
         if len(_EXTRACT_CACHE) > 64:  # ponytail: 통째로 비움. 시연·PoC 규모에서는 충분
             _EXTRACT_CACHE.clear()
         _EXTRACT_CACHE[key] = extract(win, parts)
     return copy.deepcopy(_EXTRACT_CACHE[key])
+
+
+def cached_translate(texts, lang, names=(), context=(), statuses=None):
+    """같은 언어·문맥·상태의 항목 번역은 재사용한다(같은 방의 동일 언어 참여자 간 문구 일관성 + 속도 향상)."""
+    if lang not in LANG_NAME or not texts:
+        return texts, None
+    st_list = list(statuses) if statuses is not None else [None] * len(texts)
+    base_key = (lang, tuple(sorted({x for x in names if x})), tuple(list(context)[-20:]), MODEL)
+    out = [None] * len(texts)
+    miss_idx, miss_texts, miss_st = [], [], []
+    for i, (txt, st) in enumerate(zip(texts, st_list)):
+        k = (base_key, txt, st)
+        if k in _TRANSLATE_CACHE:
+            out[i] = _TRANSLATE_CACHE[k]
+        else:
+            miss_idx.append(i)
+            miss_texts.append(txt)
+            miss_st.append(st)
+    if not miss_idx:
+        return out, 0.0
+    tr_miss, sec_or_err = translate(miss_texts, lang, names, context, statuses=miss_st if statuses is not None else None)
+    if isinstance(sec_or_err, str):
+        for i, txt in zip(miss_idx, tr_miss):
+            out[i] = txt
+        return out, sec_or_err
+    if len(_TRANSLATE_CACHE) > 512:
+        _TRANSLATE_CACHE.clear()
+    for i, src_txt, st, dst_txt in zip(miss_idx, miss_texts, miss_st, tr_miss):
+        out[i] = dst_txt
+        _TRANSLATE_CACHE[(base_key, src_txt, st)] = dst_txt
+    return out, sec_or_err
 
 
 def make_card(db, group_id, viewer, names, lang=None, last_opened_ts=None, mode="away", prefix_mode=False):
@@ -360,7 +615,7 @@ def make_card(db, group_id, viewer, names, lang=None, last_opened_ts=None, mode=
     sections = personalize(items, viewer, rule_items, {m["id"]: (m["user"], m["text"]) for m in win})
     flat = [it for s in sections for it in s["items"] if it.get("source") == "llm"]  # 규칙 항목은 이미 보는 사람 언어
     ctx = [m["text"] for m in win if m["lang"] == lang]
-    tr, t_translate = translate([it["text"] for it in flat], lang, list(parts), ctx)
+    tr, t_translate = cached_translate([it["text"] for it in flat], lang, list(parts), ctx, statuses=[it["status"] for it in flat])
     for it, text in zip(flat, tr):
         it["text"] = text
     used = {e for s in sections for it in s["items"] for e in it["evidence"]}

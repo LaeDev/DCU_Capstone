@@ -280,6 +280,7 @@ def demo_status():
 
 def _warm(g):
     live_card._EXTRACT_CACHE.clear()  # '다시 만들기'는 추출부터 새로 (결과가 이상할 때 다시 뽑기)
+    live_card._TRANSLATE_CACHE.clear()
     try:
         people = live_card.participants(group_messages(g))
         cards = {}
@@ -352,6 +353,27 @@ def demo_eval(run: str | None = None):
     name = run if run in runs else max(runs, key=lambda k: (len(runs[k][0]["rows"]), runs[k][1]))
     listing = [{"name": k, "rows": len(v[0]["rows"]), "modified": v[1]} for k, v in sorted(runs.items(), key=lambda kv: -kv[1][1])]
     return {"run": name, "runs": listing, "path": f"eval_runs/{name}/compare.json", **runs[name][0]}
+
+
+def _latest_summary(prefix):
+    found = []
+    for p in glob.glob(os.path.join(HERE, "eval_runs", f"{prefix}*", "summary.json")):
+        try:
+            found.append((os.path.getmtime(p), os.path.basename(os.path.dirname(p)), json.load(open(p, encoding="utf-8"))))
+        except (OSError, ValueError):
+            pass
+    if not found:
+        return None
+    _, name, data = max(found, key=lambda x: x[0])
+    return {"run": name, "path": f"eval_runs/{name}/summary.json", **data}
+
+
+@app.get("/api/demo/experiments")
+def demo_experiments():
+    """흐리는 표현(hedge_*)·번역 방식 비교(translate_*)·주제 분할(topic_*) 최신 실험 요약을 돌려준다."""
+    return {"hedge": _latest_summary("hedge_builtin_") or _latest_summary("hedge_"),
+            "translate": _latest_summary("translate_"),
+            "topic": _latest_summary("topic_")}
 
 
 app.mount("/demo", StaticFiles(directory=os.path.join(HERE, "demo"), html=True), name="demo")
