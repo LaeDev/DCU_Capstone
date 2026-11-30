@@ -105,6 +105,7 @@ class Pipeline(unittest.TestCase):
         src = self.convs[0]
         self.assertEqual([x["status"] for x in g["gold_items"]], [x["status"] for x in src["gold_items"]])
         self.assertEqual(g["must_not_be_confirmed_ids"], sorted(src["must_not_be_confirmed_ids"]))
+        self.assertEqual([h["message_id"] for h in g["hedges"]], src["must_not_be_confirmed_ids"])
         sys.path.insert(0, REPO)
         from poc2_v2 import evaluate  # 확정된 정답이 기존 평가기와 호환되는지
         self.assertEqual(evaluate([], g)["recall"], 0.0)

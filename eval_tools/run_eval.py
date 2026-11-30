@@ -96,7 +96,13 @@ def rule_items(msgs, parts):
 
 
 def messages(conv):
-    return [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in conv["messages"]]
+    out = []
+    for m in conv["messages"]:
+        mo = {"id": m["id"], "user": m["user"], "text": m["text"]}
+        if m.get("reply_to") is not None:
+            mo["reply_to"] = m["reply_to"]
+        out.append(mo)
+    return out
 
 
 def llm_stage(conv, seed, temperature, cache=None):
@@ -115,13 +121,31 @@ def llm_stage(conv, seed, temperature, cache=None):
 
 
 def finish(items, conv, use_rule):
-    """미답 질문 규칙: 같은 근거의 LLM 항목을 규칙 항목으로 대체한다."""
-    rules = rule_items(messages(conv), conv["participants"]) if use_rule else []
+    """미답 질문 규칙: 같은 근거의 LLM 항목을 규칙 항목으로 대체하고, 넓은 항목에 섞인 미답 질문 근거를 뺀다."""
+    msgs = messages(conv)
+    rules = rule_items(msgs, conv["participants"]) if use_rule else []
     ruled = {e for r in rules for e in r.evidence_ids}
-    dropped = [it for it in items if it.evidence_ids and set(it.evidence_ids) <= ruled]
+    rule_targets = {}
+    for r in rules:
+        for e in r.evidence_ids:
+            rule_targets.setdefault(e, set()).update(t.lower() for t in r.target_users)
+    spk = {m["id"]: m["user"] for m in msgs}
+    dropped, kept = [], []
+    for it in items:
+        ev = it.evidence_ids
+        is_ruled_q = (it.type == "question" and ev and min(ev) in rule_targets
+                      and (not it.target_users or any(t.lower() in rule_targets[min(ev)] for t in it.target_users)))
+        if (ev and set(ev) <= ruled) or is_ruled_q:
+            dropped.append(it)
+            continue
+        if len(ev) >= 4 and ruled & set(ev):
+            rem = [e for e in ev if e == min(ev) or e not in ruled]
+            if rem and not (it.status == "확정" and it.type in ("decision", "question") and len({spk[e] for e in rem if e in spk}) < 2):
+                it = it.model_copy(update={"evidence_ids": rem})
+        kept.append(it)
     return {"llm_items": [it.model_dump() for it in items], "rule_items": [it.model_dump() for it in rules],
             "dropped_by_rule": [it.model_dump() for it in dropped],
-            "final_items": [it for it in items if it not in dropped] + rules}
+            "final_items": kept + rules}
 
 
 def run_pipeline(conv, seed=0, temperature=0, use_rule=True, cache=None):

@@ -125,12 +125,20 @@ def merge(data, root=None):
         if missing:
             unresolved.append((sid, missing))
             continue
-        save({"scenario_id": sid, "description": s.get("topic", ""), "creator": s["creator"],
-              "participants": s["participants"],
-              "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in s["messages"]],
-              "gold_items": gold,
-              "must_not_be_confirmed_ids": sorted({h["message_id"] for h in s.get("hedges") or []})},
-             os.path.join(p["gold"], sid + ".json"))
+        msgs_out = []
+        for m in s["messages"]:
+            mo = {"id": m["id"], "user": m["user"], "text": m["text"]}
+            if m.get("reply_to") is not None:
+                mo["reply_to"] = m["reply_to"]
+            msgs_out.append(mo)
+        out_obj = {"scenario_id": sid, "description": s.get("topic", ""), "creator": s["creator"],
+                   "participants": s["participants"],
+                   "messages": msgs_out,
+                   "gold_items": gold,
+                   "must_not_be_confirmed_ids": sorted({h["message_id"] for h in s.get("hedges") or []})}
+        if s.get("hedges"):
+            out_obj["hedges"] = s["hedges"]
+        save(out_obj, os.path.join(p["gold"], sid + ".json"))
         written += 1
     return written, unresolved
 

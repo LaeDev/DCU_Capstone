@@ -14,9 +14,9 @@ import live_card
 conv = json.load(open("sample_conversation.json", encoding="utf-8"))
 db = os.path.join(tempfile.mkdtemp(prefix="livedemo_"), "messages.db")
 con = sqlite3.connect(db)
-con.execute("CREATE TABLE messages(webhook_event_id TEXT PRIMARY KEY, group_id TEXT, user_id TEXT, message_id TEXT, text TEXT, ts INTEGER, is_redelivery INTEGER)")
+con.execute("CREATE TABLE messages(webhook_event_id TEXT PRIMARY KEY, group_id TEXT, user_id TEXT, message_id TEXT, text TEXT, ts INTEGER, is_redelivery INTEGER, quoted_message_id TEXT)")
 for i, m in enumerate(conv["messages"]):
-    con.execute("INSERT INTO messages VALUES(?,?,?,?,?,?,0)", (f"E{i}", "GDEMO", "U_tester", f"M{i}", f"{m['user']}: {m['text']}", 1_700_000_000_000 + i * 60_000))
+    con.execute("INSERT INTO messages(webhook_event_id, group_id, user_id, message_id, text, ts, is_redelivery, quoted_message_id) VALUES(?,?,?,?,?,?,0,NULL)", (f"E{i}", "GDEMO", "U_tester", f"M{i}", f"{m['user']}: {m['text']}", 1_700_000_000_000 + i * 60_000))
 con.commit()
 os.makedirs("poc4_runs", exist_ok=True)
 for viewer in ("민수", "Yuki", "Alex"):

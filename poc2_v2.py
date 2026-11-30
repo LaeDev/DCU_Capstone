@@ -63,6 +63,28 @@ class Result3(BaseModel):
 
 
 HONORIFICS = re.compile(r"(さん|くん|ちゃん|님|씨|-san)$")
+_KO_CHO = ("g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t", "p", "h")
+_KO_JUNG = ("a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo", "u", "wo", "we", "wi", "yu", "eu", "ui", "i")
+_KO_JONG = ("", "k", "k", "k", "n", "n", "n", "t", "l", "k", "m", "p", "s", "t", "p", "t", "m", "p", "p", "s", "ss", "ng", "t", "t", "k", "t", "p", "t")
+
+
+def _ko_to_latin(text):
+    out = []
+    for ch in text:
+        code = ord(ch)
+        if 0xAC00 <= code <= 0xD7A3:
+            idx = code - 0xAC00
+            out.append(_KO_CHO[idx // 588] + _KO_JUNG[(idx % 588) // 28] + _KO_JONG[idx % 28])
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _phonetic(text):
+    s = re.sub(r"[^a-z]", "", text.lower())
+    s = s.replace("eu", "").replace("ks", "x").replace("ph", "p").replace("ck", "k").replace("ch", "k")
+    s = s.replace("c", "k").replace("r", "l").replace("v", "b").replace("f", "p").replace("z", "j")
+    return re.sub(r"(.)\1+", r"\1", s)
 
 
 def norm_name(n, participants):
@@ -72,6 +94,20 @@ def norm_name(n, participants):
     for p in participants:
         if p.lower() == n.lower():
             return p
+    # 한글 음차(예: '에마' -> 'Emma', '하루토' -> 'Haruto')를 라틴 표기 참여자 이름에 안전하게 매핑
+    if any(0xAC00 <= ord(ch) <= 0xD7A3 for ch in n):
+        from difflib import SequenceMatcher
+        key = _phonetic(_ko_to_latin(n))
+        if len(key) >= 2:
+            scored = []
+            for p in participants:
+                if re.fullmatch(r"[A-Za-z][A-Za-z0-9 _.-]*", p):
+                    pk = _phonetic(p)
+                    if pk:
+                        scored.append((SequenceMatcher(None, key, pk).ratio(), p))
+            scored.sort(reverse=True)
+            if scored and scored[0][0] >= 0.80 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.15):
+                return scored[0][1]
     return n
 
 

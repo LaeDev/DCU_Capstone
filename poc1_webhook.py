@@ -23,7 +23,10 @@ dup_count = 0
 con = sqlite3.connect(DB, check_same_thread=False)
 con.execute("""CREATE TABLE IF NOT EXISTS messages(
   webhook_event_id TEXT PRIMARY KEY, group_id TEXT, user_id TEXT,
-  message_id TEXT, text TEXT, ts INTEGER, is_redelivery INTEGER)""")
+  message_id TEXT, text TEXT, ts INTEGER, is_redelivery INTEGER,
+  quoted_message_id TEXT)""")
+if "quoted_message_id" not in {r[1] for r in con.execute("PRAGMA table_info(messages)").fetchall()}:
+    con.execute("ALTER TABLE messages ADD COLUMN quoted_message_id TEXT")
 con.commit()
 
 
@@ -39,9 +42,11 @@ def store(events):
             continue
         src = e.get("source", {})
         try:
-            con.execute("INSERT INTO messages VALUES(?,?,?,?,?,?,?)", (
-                e["webhookEventId"], src.get("groupId"), src.get("userId"), e["message"]["id"],
-                e["message"]["text"], e["timestamp"], int(e.get("deliveryContext", {}).get("isRedelivery", False))))
+            con.execute(
+                "INSERT INTO messages(webhook_event_id, group_id, user_id, message_id, text, ts, is_redelivery, quoted_message_id) VALUES(?,?,?,?,?,?,?,?)",
+                (e["webhookEventId"], src.get("groupId"), src.get("userId"), e["message"]["id"],
+                 e["message"]["text"], e["timestamp"], int(e.get("deliveryContext", {}).get("isRedelivery", False)),
+                 e["message"].get("quotedMessageId")))
             con.commit()
         except sqlite3.IntegrityError:
             dup_count += 1  # 재전송된 같은 이벤트 → 버림
