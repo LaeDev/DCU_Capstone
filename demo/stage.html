@@ -222,7 +222,7 @@ function buildItems() {
 
 function showItems(ms) {
   const nodes = [...$("items").children];
-  const n = Math.min(nodes.length, Math.floor(ms / 2600) + 1);
+  const n = Math.min(nodes.length, Math.floor(ms / (built.gap || 2600)) + 1);
   nodes.forEach((d, i) => d.classList.toggle("on", i < n));
   const cur = nodes[n - 1];
   highlight(cur ? JSON.parse(cur.dataset.ev) : null);
@@ -265,7 +265,7 @@ function enterAct(a) {
     $("items").replaceChildren();
     $("s3head").className = "analyzing";
     $("s3head").textContent = "AI가 대화에서 질문·할 일·결정을 뽑는 중";
-    built.items = false;
+    built = {};
   }
   if (a === 3) { checkFallback(true); buildCards(); }
   if (a === 4) buildMetrics();
@@ -328,7 +328,9 @@ function tick() {
   if (a === 0) highlight(null);
   if (a === 2) {
     const ready = replay || (live && live.items);
-    if (ready && !built.items && ms >= ACTS[2].start + 3000) { buildItems(); built.items = true; built.itemsAt = ms; }
+    if (ready && !built.items && ms >= ACTS[2].start + 3000) { buildItems(); built.items = true; built.itemsAt = ms;
+      // late result (e.g. fallback at 50s) -> reveal all items before act 4 starts
+      built.gap = Math.max(300, Math.min(2600, (ACTS[3].start - ms - 1500) / Math.max(1, $("items").children.length))); }
     if (built.items) showItems(ms - built.itemsAt);
   }
   if (a === 3) [...$("cards").children].forEach((c, i) => c.classList.toggle("on", ms - ACTS[3].start >= i * 1200));
