@@ -13,7 +13,7 @@
   currency_ok_rate(원/엔 통화 오변환 없음), no_past_flip_rate(비확정 항목의 완료형 오역 없음), seconds.
 
 실행 예 (저장소 폴더에서)
-  python -X utf8 eval_tools/run_translate_eval.py --files sample_conversation.json heldout_conversation.json --langs ko,ja,en,zh --seeds 1
+  python -X utf8 -m eval_tools.run_translate_eval --files data/sample_conversation.json data/heldout_conversation.json --langs ko,ja,en,zh --seeds 1
 """
 import argparse
 import copy
@@ -27,15 +27,16 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-sys.path.insert(0, REPO)
+if __package__ in (None, ""):
+    sys.path.insert(0, REPO)
 
 import requests  # noqa: E402
-from common import load, save  # noqa: E402
-import live_card as L  # noqa: E402
-from poc2_extract import Item, build_prompt  # noqa: E402
-from poc2_v2 import Result3, SYSTEM_V3, apply_rules, call_ollama, evaluate  # noqa: E402
-import run_eval as RE  # noqa: E402
+from core import extractor as E  # noqa: E402
+from core import live_card as L  # noqa: E402
+from core.extractor import Item, Result3, SYSTEM_V3, build_prompt, call_ollama, evaluate  # noqa: E402
+from core.rules import apply_rules  # noqa: E402
+from eval_tools import run_eval as RE  # noqa: E402
+from eval_tools.common import load, save  # noqa: E402
 
 MODES = ("A_tr_then_ext", "B_ext_then_tr", "B0_plain_tr", "C_direct_lang")
 LANG_LABEL = {"ko": "한국어", "ja": "일본어", "en": "영어", "zh": "중국어(간체)"}
@@ -68,9 +69,9 @@ def translate_messages(msgs, lang, chat_fn=None):
               "required": ["translations"]}
     body = {"model": L.MODEL,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(texts, ensure_ascii=False)}],
-            "format": schema, "stream": False, "keep_alive": L.poc2_v2.KEEP_ALIVE,
+            "format": schema, "stream": False, "keep_alive": E.KEEP_ALIVE,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 4096}}
-    if L.MODEL not in L.poc2_v2._NO_THINK_MODELS:
+    if L.MODEL not in E._NO_THINK_MODELS:
         body["think"] = False
     t0 = time.time()
     if chat_fn is not None:
@@ -82,7 +83,7 @@ def translate_messages(msgs, lang, chat_fn=None):
             try:
                 r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=180)
                 if r.status_code == 400 and "think" in body and "think" in (getattr(r, "text", "") or "").lower():
-                    L.poc2_v2._NO_THINK_MODELS.add(L.MODEL)
+                    E._NO_THINK_MODELS.add(L.MODEL)
                     body.pop("think", None)
                     r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=180)
                 r.raise_for_status()
@@ -109,9 +110,9 @@ def translate_plain(texts, lang, chat_fn=None):
               "required": ["translations"]}
     body = {"model": L.MODEL,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(texts, ensure_ascii=False)}],
-            "format": schema, "stream": False, "keep_alive": L.poc2_v2.KEEP_ALIVE,
+            "format": schema, "stream": False, "keep_alive": E.KEEP_ALIVE,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048}}
-    if L.MODEL not in L.poc2_v2._NO_THINK_MODELS:
+    if L.MODEL not in E._NO_THINK_MODELS:
         body["think"] = False
     t0 = time.time()
     if chat_fn is not None:
@@ -121,7 +122,7 @@ def translate_plain(texts, lang, chat_fn=None):
         try:
             r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=120)
             if r.status_code == 400 and "think" in body and "think" in (getattr(r, "text", "") or "").lower():
-                L.poc2_v2._NO_THINK_MODELS.add(L.MODEL)
+                E._NO_THINK_MODELS.add(L.MODEL)
                 body.pop("think", None)
                 r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=120)
             r.raise_for_status()
@@ -518,7 +519,7 @@ def main(argv=None):
     if not files:
         raise SystemExit("평가할 gold 파일이 없습니다. --files 로 지정하세요.")
     if a.stratified:
-        import run_model_eval as RME
+        from eval_tools import run_model_eval as RME
         files = RME.stratified_dev_files(files, a.stratified)
     convs = [load(f) for f in files]
     langs = [x.strip() for x in a.langs.split(",") if x.strip()]

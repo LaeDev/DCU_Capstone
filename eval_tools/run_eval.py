@@ -1,24 +1,24 @@
 """평가 하네스 - 확정 정답(gold)으로 현재 카드 파이프라인의 추출 품질을 잰다.
 
-평가 대상: live_card.extract() (v3 프롬프트 한 번 + R1~R3 규칙 + 중복 제거)
-          + 미답 질문 규칙(live_card.unanswered_to, 참여자마다 실행; 같은 근거의 LLM 항목은 규칙 항목으로 대체)
+평가 대상: core.live_card.extract() (v3 프롬프트 한 번 + R1~R13 규칙 + 중복 제거)
+          + 미답 질문 규칙(core.live_card.unanswered_to, 참여자마다 실행; 같은 근거의 LLM 항목은 규칙 항목으로 대체)
           --no-rule 을 주면 규칙 없이 LLM 추출만 평가한다. 번역·개인화는 평가하지 않는다(보는 사람별 정답이 없음).
-채점: poc2_v2.evaluate() 와 같다(근거 id가 겹치는 정답·예측을 짝지음).
+채점: core.extractor.evaluate() 와 같다(근거 id가 겹치는 정답·예측을 짝지음).
 
 입력
   기본           eval_data/split.json 의 dev_ids() 에 해당하는 eval_data/gold/S###.json
                  (split.json 이 아직 없으면 경고 후 gold/ 의 모든 파일)
-  --files a b    gold 형식 파일을 직접 지정 (예: sample_conversation.json heldout_conversation.json)
+  --files a b    gold 형식 파일을 직접 지정 (예: data/sample_conversation.json data/heldout_conversation.json)
   --final        평가용 30개(test_ids). 최종 평가(14·15주)에 한 번만. 확인 문구를 입력해야 열린다.
 
-다수결(--vote): seed를 앞에서부터 3개씩 묶어 묶음마다 poc2_v3.vote()로 합친다
+다수결(--vote): seed를 앞에서부터 3개씩 묶어 묶음마다 core.extractor.vote()로 합친다
   (근거 id 자카드 0.3 이상이면 같은 항목, 2표 이상만 남김, 상태 동률은 확인 필요>미결>보류>확정).
   미답 질문 규칙은 다수결 뒤에 한 번 적용한다. 묶음 안 seed 하나라도 실패하면 그 묶음 전체를 실패로 기록한다.
 조건 비교(--compare): temperature마다 seed별 LLM 호출을 한 번만 하고, 같은 출력으로
   단일/다수결 × 규칙 켬/끔을 모두 채점한다(짝지은 비교). 결과는 조건별 하위 폴더 + compare.md.
 
 실행 예 (저장소 폴더에서)
-  python eval_tools/run_eval.py --files sample_conversation.json heldout_conversation.json
+  python -X utf8 -m eval_tools.run_eval --files data/sample_conversation.json data/heldout_conversation.json
   python eval_tools/run_eval.py --seeds 1,2,3 --temperature 0.7
   python eval_tools/run_eval.py --no-rule
   python eval_tools/run_eval.py --seeds 1,2,3,4,5,6 --temperature 0.7 --vote
@@ -39,14 +39,13 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-sys.path.insert(0, REPO)
+if __package__ in (None, ""):
+    sys.path.insert(0, REPO)
 
-from common import STATUSES, load, paths, save  # noqa: E402
-import live_card as L  # noqa: E402
-from poc2_extract import Item  # noqa: E402
-from poc2_v2 import evaluate  # noqa: E402
-from poc2_v3 import vote  # noqa: E402
+from core import extractor as E  # noqa: E402
+from core import live_card as L  # noqa: E402
+from core.extractor import Item, evaluate, vote  # noqa: E402
+from eval_tools.common import STATUSES, load, paths, save  # noqa: E402
 
 METRICS = ["recall", "status_acc", "type_acc", "person_acc", "critical_mislabel", "hedge_confirmed", "spurious_items", "seconds"]
 FINAL_PHRASE = "최종 평가"
@@ -64,11 +63,11 @@ def select_files(files=None, final=False, root=None, confirm=input):
         ans = confirm(f"평가용 30개를 엽니다. 최종 평가에서 한 번만 써야 합니다. 계속하려면 '{FINAL_PHRASE}'를 입력: ")
         if ans.strip() != FINAL_PHRASE:
             raise SystemExit("취소했습니다.")
-        from split import test_ids
+        from eval_tools.split import test_ids
         ids = test_ids(root)
         return [os.path.join(p["gold"], s + ".json") for s in ids], "test"
     if has_split:
-        from split import dev_ids
+        from eval_tools.split import dev_ids
         ids = dev_ids(root)
         out = [os.path.join(p["gold"], s + ".json") for s in ids]
         missing = [f for f in out if not os.path.exists(f)]
@@ -355,7 +354,7 @@ def main(argv=None):
     if a.model:
         L.MODEL = a.model
     if a.think:
-        L.poc2_v2.THINK = True
+        E.THINK = True
     files, source = select_files(a.files, a.final, a.root)
     if a.ids:
         want = {x.strip() for x in a.ids.split(",") if x.strip()}

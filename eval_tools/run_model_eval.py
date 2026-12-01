@@ -18,13 +18,13 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-sys.path.insert(0, REPO)
+if __package__ in (None, ""):
+    sys.path.insert(0, REPO)
 
-from common import load, save  # noqa: E402
-import live_card as L  # noqa: E402
-import poc2_v2 as V2  # noqa: E402
-import run_eval as RE  # noqa: E402
+from core import extractor as E  # noqa: E402
+from core import live_card as L  # noqa: E402
+from eval_tools import run_eval as RE  # noqa: E402
+from eval_tools.common import load, save  # noqa: E402
 
 COLS = ["status_acc", "critical_mislabel", "hedge_confirmed", "recall", "type_acc", "person_acc", "spurious_items", "seconds"]
 
@@ -77,7 +77,7 @@ def query_ollama_ps(host):
 def warmup_model(model, host):
     t = time.time()
     try:
-        V2.call_ollama(model, "Reply with empty items JSON.", "ok", host, 0, V2.Result3, 0)
+        E.call_ollama(model, "Reply with empty items JSON.", "ok", host, 0, E.Result3, 0)
         return round(time.time() - t, 1), query_ollama_ps(host).get(model)
     except Exception:  # noqa: BLE001
         return round(time.time() - t, 1), query_ollama_ps(host).get(model)
@@ -128,7 +128,7 @@ def run_models(models, files, seeds, temperature, use_rule, out_dir, source, res
                 print(f"\n== {m} (캐시 재사용) ==", flush=True)
                 continue
             if unload and prev:
-                V2.unload_model(prev, L.HOST)
+                E.unload_model(prev, L.HOST)
             L.MODEL = m
             print(f"\n== 모델: {m} ==", flush=True)
             warm_s, ps = warmup_model(m, L.HOST) if warmup else (0.0, None)
@@ -149,7 +149,7 @@ def run_models(models, files, seeds, temperature, use_rule, out_dir, source, res
             prev = m
     finally:
         if unload and prev:
-            V2.unload_model(prev, L.HOST)
+            E.unload_model(prev, L.HOST)
         L.MODEL = orig_model
     meta = {"started": os.path.basename(out_dir), "source": source, "n_files": len(files),
             "files": [os.path.basename(f) for f in files], "models": models,

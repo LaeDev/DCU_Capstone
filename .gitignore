@@ -1,59 +1,42 @@
 ### Python
-# Byte-compiled files
 __pycache__/
 *.py[cod]
 *$py.class
-
-# C extensions
 *.so
-
-# Distribution / packaging
 build/
 dist/
 *.egg-info/
 *.egg
 
-# dotenv environment variable files
+### Environment & Secrets
 .env
-
-# Virtual environments
-.venv
+.env.local
+.venv/
 env/
 venv/
 
-# Unit test / coverage reports
+### Testing & Linting
 htmlcov/
 .tox/
 .nox/
 .coverage
 .coverage.*
 .pytest_cache/
-
-# Type checkers
 .mypy_cache/
+.ruff_cache/
 
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# pyenv
-# .python-version
-
-### Windows
-# Windows thumbnail cache files
+### OS
 Thumbs.db
-
-# Folder config file
 [Dd]esktop.ini
-
-# Recycle Bin used on file shares
 $RECYCLE.BIN/
-
-# Windows shortcuts
 *.lnk
-# PoC 실행 중 생기는 로컬 데이터
+.DS_Store
+
+### Runtime & Evaluation Artifacts
 *.db
-eval_data/disagreements.csv
-
-
-# 평가 하네스 실행 기록
+*.db-shm
+*.db-wal
+logs/
+cache/
 eval_runs/
+eval_data/disagreements.csv

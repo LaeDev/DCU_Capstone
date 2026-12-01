@@ -64,7 +64,7 @@ function ruleLine(rule, idx, before, after, ev) {
 function buildScript() {
   const s = [], add = (t, text, cls, kind) => s.push({t, text, cls, kind});
   const msgs = B.scenario.messages, parts = B.scenario.participants;
-  add(0, "$ uvicorn liff_server:app --port 8000   # webhook ready", "dim");
+  add(0, "$ uvicorn core.server:app --port 8000   # webhook ready", "dim");
   msgs.forEach((m, i) => add(i * MSG_GAP + 50, `[webhook] message #${m.id} user=${m.user} lang=${m.lang} detect_lang=${m.lang}${m.hedges && m.hedges.length ? "  hedge=" + JSON.stringify(m.hedges) : ""}`, m.hedges && m.hedges.length ? "y" : ""));
   const viewer = Object.keys(parts)[0];
   add(15200, `[card] open request viewer=${viewer} lang=${parts[viewer]} mode=away`, "g");

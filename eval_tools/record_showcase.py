@@ -18,10 +18,11 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, REPO)
+if __package__ in (None, ""):
+    sys.path.insert(0, REPO)
 
-import live_card as L  # noqa: E402
-import poc2_v2 as V2  # noqa: E402
+from core import extractor as E  # noqa: E402
+from core import live_card as L  # noqa: E402
 
 
 def parse_rule_events(rules_log):
@@ -49,13 +50,13 @@ def record_bundle(bundle_path, model="qwen3:8b"):
     prompt = L.build_prompt(conv)
     body = {
         "model": model,
-        "messages": [{"role": "system", "content": L.SYSTEM_V3 + V2.THINK_BRIEF}, {"role": "user", "content": prompt}],
+        "messages": [{"role": "system", "content": L.SYSTEM_V3 + E.THINK_BRIEF}, {"role": "user", "content": prompt}],
         "format": L.Result3.model_json_schema(),
         "stream": True,
-        "keep_alive": V2.KEEP_ALIVE,
+        "keep_alive": E.KEEP_ALIVE,
         "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 4096},
     }
-    if model not in V2._NO_THINK_MODELS:
+    if model not in E._NO_THINK_MODELS:
         body["think"] = True
 
     print(f"[record_showcase] Calling {model} (think=True, stream=True) on {len(win)} msgs ...", flush=True)
@@ -65,7 +66,7 @@ def record_bundle(bundle_path, model="qwen3:8b"):
 
     r = requests.post(f"{L.HOST}/api/chat", json=body, stream=True, timeout=240)
     if r.status_code == 400 and "think" in body:
-        V2._NO_THINK_MODELS.add(model)
+        E._NO_THINK_MODELS.add(model)
         body.pop("think", None)
         r = requests.post(f"{L.HOST}/api/chat", json=body, stream=True, timeout=240)
     r.raise_for_status()

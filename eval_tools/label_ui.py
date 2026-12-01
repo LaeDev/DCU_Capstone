@@ -18,12 +18,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import agreement  # noqa: E402
-import validate  # noqa: E402
-from common import MEMBERS, NO_TARGET, STATUSES, TYPES, label_files, load, paths, save  # noqa: E402
+from eval_tools import agreement, validate  # noqa: E402
+from eval_tools.common import MEMBERS, NO_TARGET, STATUSES, TYPES, label_files, load, paths, save  # noqa: E402
 
 
 class LabelPayload(BaseModel):

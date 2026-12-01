@@ -13,8 +13,10 @@ import os
 import sys
 from collections import Counter
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import NO_TARGET, label_files, load, paths, save, scenario_ids  # noqa: E402
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from eval_tools.common import NO_TARGET, label_files, load, paths, save, scenario_ids  # noqa: E402
 
 FIELDS = ["type", "status", "target"]
 

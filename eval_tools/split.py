@@ -15,8 +15,10 @@ import os
 import random
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load, paths, save, scenario_ids  # noqa: E402
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from eval_tools.common import load, paths, save, scenario_ids  # noqa: E402
 
 SEED = 20261020
 

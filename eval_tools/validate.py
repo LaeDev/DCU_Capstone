@@ -7,8 +7,10 @@ import csv
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import LANGS, MEMBERS, NO_TARGET, STATUSES, TYPES, label_files, load, paths, scenario_ids  # noqa: E402
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from eval_tools.common import LANGS, MEMBERS, NO_TARGET, STATUSES, TYPES, label_files, load, paths, scenario_ids  # noqa: E402
 
 
 def check_scenario(sid, s):

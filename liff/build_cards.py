@@ -10,7 +10,8 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-conv = json.load(open(os.path.join(HERE, "..", "sample_conversation.json"), encoding="utf-8"))
+with open(os.path.join(HERE, "..", "data", "sample_conversation.json"), encoding="utf-8") as _f:
+    conv = json.load(_f)
 
 BUDGET, VOTE, HEDGE = [101, 102, 103, 105], [107, 108, 109, 110, 111, 113, 114, 115], [112, 114]
 AIRPORT, REST, STAY, USJ = [125, 126, 127, 128], [117, 118], [119], [123, 124]

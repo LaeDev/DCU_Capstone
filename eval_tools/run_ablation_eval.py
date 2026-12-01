@@ -3,7 +3,7 @@
 1) 규칙 절제 (--mode rules):
    같은 LLM 원문 응답 1회를 캐시해두고 아래 조건들을 짝지어 채점한다(LLM 변동 0):
    - raw_llm       : 규칙 없음 (LLM 원문만)
-   - r1_r3         : poc2_v2 기본 규칙만 (R1~R3)
+   - r1_r3         : core.rules 기본 규칙만 (R1~R3)
    - current       : 현재 파이프라인 (R1~R10 + 미답 질문 규칙)
    - no_r6b        : current에서 R6b(넓은 항목 완곡 강등)만 제거 (IMPROVEMENT_LOG 재검증)
    - no_r10        : current에서 R10(근거 좁히기)만 제거
@@ -40,17 +40,17 @@ from pydantic import BaseModel, ValidationError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-sys.path.insert(0, REPO)
+if __package__ in (None, ""):
+    sys.path.insert(0, REPO)
 
-from common import load, save  # noqa: E402
-import live_card as L  # noqa: E402
-from poc2_extract import Item, build_prompt  # noqa: E402
-import poc2_v2 as V2  # noqa: E402
-import poc2_v3 as V3  # noqa: E402
-import run_eval as RE  # noqa: E402
-import run_model_eval as RME  # noqa: E402
-import run_topic_eval as RTE  # noqa: E402
+from core import extractor as E  # noqa: E402
+from core import live_card as L  # noqa: E402
+from core import rules as R  # noqa: E402
+from core.extractor import Item, build_prompt  # noqa: E402
+from eval_tools import run_eval as RE  # noqa: E402
+from eval_tools import run_model_eval as RME  # noqa: E402
+from eval_tools import run_topic_eval as RTE  # noqa: E402
+from eval_tools.common import load, save  # noqa: E402
 
 # ---- 신규 후보 규칙 정규식 (R11~R15, 개발 세트 오류 분석 기반 일반화) ----
 TIE_EXT = re.compile(
@@ -417,12 +417,12 @@ RULE_CONFIGS = [
 def apply_rule_config(raw_json, conv, cfg):
     win = RE.messages(conv)
     ids = {m["id"] for m in win}
-    items = [Item(**it.model_dump()) for it in V2.Result3.model_validate_json(raw_json).items]
+    items = [Item(**it.model_dump()) for it in E.Result3.model_validate_json(raw_json).items]
     for it in items:
         it.evidence_ids = [e for e in it.evidence_ids if e in ids]
     if cfg["mode"] == "raw":
         return items, []
-    log = V2.apply_rules(items, {"participants": conv["participants"], "messages": win})
+    log = R.apply_rules(items, {"participants": conv["participants"], "messages": win})
     if cfg["mode"] == "r1_r3":
         return items, log
     log += card_rules_configurable(items, win, enable_r6b=cfg["r6b"], enable_r10=cfg["r10"], protect_reply_to=cfg["r13"])
@@ -455,7 +455,7 @@ def critic_verify_confirmed(items, win, seed=0, caller=None):
         return items, 0.0, []
     user = json.dumps({"items_to_verify": cands}, ensure_ascii=False)
     t0 = time.time()
-    fn = caller or (lambda s, u, sd: V2.call_ollama(L.MODEL, s, u, L.HOST, sd, CriticResult, 0))
+    fn = caller or (lambda s, u, sd: E.call_ollama(L.MODEL, s, u, L.HOST, sd, CriticResult, 0))
     raw, _, _ = fn(CRITIC_SYSTEM, user, seed)
     sec = round(time.time() - t0, 2)
     log = []
@@ -477,7 +477,7 @@ def extract_adaptive_topic(conv, seed, temperature, seg_fn=None, ext_fn=None):
     prompt_conv = {"participants": conv["participants"], "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
     args = SimpleNamespace(model=L.MODEL, host=L.HOST, temperature=temperature)
     t0 = time.time()
-    topics, seg_rec = (seg_fn or (lambda c, s: V3.segment(c, args, s)))(prompt_conv, seed)
+    topics, seg_rec = (seg_fn or (lambda c, s: E.segment(c, args, s)))(prompt_conv, seed)
     # 붕괴 여부 판정 (금답 없이 예측 분포만으로)
     total_m = len(win)
     counts = [len(t.get("message_ids") or []) for t in topics]
@@ -488,13 +488,13 @@ def extract_adaptive_topic(conv, seed, temperature, seg_fn=None, ext_fn=None):
     def _run_raw(sub_conv, sd):
         if ext_fn is not None:
             return ext_fn(sub_conv, sd)
-        raw, _, _ = V2.call_ollama(L.MODEL, V2.SYSTEM_V3, build_prompt(sub_conv), L.HOST, sd, V2.Result3, temperature)
+        raw, _, _ = E.call_ollama(L.MODEL, E.SYSTEM_V3, build_prompt(sub_conv), L.HOST, sd, E.Result3, temperature)
         return raw
 
     all_items = []
     if collapsed:
         raw = _run_raw(prompt_conv, seed)
-        all_items = [Item(**it.model_dump()) for it in V2.Result3.model_validate_json(raw).items]
+        all_items = [Item(**it.model_dump()) for it in E.Result3.model_validate_json(raw).items]
     else:
         for t in topics:
             mids = set(t.get("message_ids") or [])
@@ -506,13 +506,13 @@ def extract_adaptive_topic(conv, seed, temperature, seg_fn=None, ext_fn=None):
             sub_conv = {"participants": conv["participants"], "messages": sub_msgs}
             try:
                 raw = _run_raw(sub_conv, seed)
-                all_items.extend(Item(**it.model_dump()) for it in V2.Result3.model_validate_json(raw).items)
+                all_items.extend(Item(**it.model_dump()) for it in E.Result3.model_validate_json(raw).items)
             except ValidationError:
                 continue
     ids = {m["id"] for m in win}
     for it in all_items:
         it.evidence_ids = [e for e in it.evidence_ids if e in ids]
-    V2.apply_rules(all_items, {"participants": conv["participants"], "messages": win})
+    R.apply_rules(all_items, {"participants": conv["participants"], "messages": win})
     L.card_rules(all_items, win)
     all_items = _dedup_and_align(all_items, win)
     final_items = RE.finish(all_items, conv, use_rule=True)["final_items"]
@@ -544,7 +544,7 @@ def run_rules_ablation(files, seeds, temperature, out_dir, source, llm_call=None
                 raw = rec.get("raw_response")
                 if raw:
                     try:
-                        V2.Result3.model_validate_json(raw)
+                        E.Result3.model_validate_json(raw)
                         raw_cache[(sid, seed)] = {"raw": raw, "seconds": rec.get("seconds", 0.0), "conv": conv}
                         continue
                     except Exception:  # noqa: BLE001
@@ -555,10 +555,10 @@ def run_rules_ablation(files, seeds, temperature, out_dir, source, llm_call=None
             t0 = time.time()
             try:
                 if llm_call is not None:
-                    raw, _, _ = llm_call(V2.SYSTEM_V3, build_prompt(prompt_conv), seed, temperature)
+                    raw, _, _ = llm_call(E.SYSTEM_V3, build_prompt(prompt_conv), seed, temperature)
                 else:
-                    raw, _, _ = V2.call_ollama(L.MODEL, V2.SYSTEM_V3, build_prompt(prompt_conv), L.HOST, seed, V2.Result3, temperature)
-                V2.Result3.model_validate_json(raw)
+                    raw, _, _ = E.call_ollama(L.MODEL, E.SYSTEM_V3, build_prompt(prompt_conv), L.HOST, seed, E.Result3, temperature)
+                E.Result3.model_validate_json(raw)
                 sec = round(time.time() - t0, 2)
                 raw_cache[(sid, seed)] = {"raw": raw, "seconds": sec, "conv": conv}
                 print(f"{sec}s", flush=True)
@@ -570,7 +570,7 @@ def run_rules_ablation(files, seeds, temperature, out_dir, source, llm_call=None
         recs = []
         for (sid, seed), entry in sorted(raw_cache.items()):
             items, rlog = apply_rule_config(entry["raw"], entry["conv"], cfg)
-            m = V2.evaluate(items, entry["conv"])
+            m = E.evaluate(items, entry["conv"])
             recs.append({"scenario": sid, "seed": seed, "metrics": RE.flat(m), "seconds": entry["seconds"], "rules_log": rlog})
         agg = _agg_records(recs)
         rows.append({"condition": name, "n": len(recs), "overall": agg})
@@ -602,10 +602,10 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
             # E0: V3 base
             t0 = time.time()
             try:
-                raw0, _, _ = V2.call_ollama(L.MODEL, V2.SYSTEM_V3, build_prompt(prompt_conv), L.HOST, seed, V2.Result3, temperature)
+                raw0, _, _ = E.call_ollama(L.MODEL, E.SYSTEM_V3, build_prompt(prompt_conv), L.HOST, seed, E.Result3, temperature)
                 it0, _ = apply_rule_config(raw0, conv, dict(RULE_CONFIGS[2][1]))
                 s0 = round(time.time() - t0, 2)
-                m0 = V2.evaluate(it0, conv)
+                m0 = E.evaluate(it0, conv)
                 cond_recs["E0_v3_base"].append({"scenario": sid, "seed": seed, "metrics": RE.flat(m0), "seconds": s0})
                 print(f"  E0_v3_base       : status={m0['status_acc']:.2f} crit={m0['critical_mislabel']} rec={m0['recall']:.2f} ({s0}s)", flush=True)
             except Exception as e:  # noqa: BLE001
@@ -615,17 +615,17 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
             # E2: Critic verify on E0 output (paired!)
             if it0 is not None:
                 it2, sc, clog = critic_verify_confirmed(copy.deepcopy(it0), win, seed=seed)
-                m2 = V2.evaluate(it2, conv)
+                m2 = E.evaluate(it2, conv)
                 cond_recs["E2_critic_verify"].append({"scenario": sid, "seed": seed, "metrics": RE.flat(m2), "seconds": round(s0 + sc, 2), "critic_log": clog})
                 print(f"  E2_critic_verify : status={m2['status_acc']:.2f} crit={m2['critical_mislabel']} rec={m2['recall']:.2f} (+{sc}s, {len(clog)}변경)", flush=True)
 
             # E1: Prompt V4
             t1 = time.time()
             try:
-                raw1, _, _ = V2.call_ollama(L.MODEL, SYSTEM_V4, build_prompt(prompt_conv), L.HOST, seed, V2.Result3, temperature)
+                raw1, _, _ = E.call_ollama(L.MODEL, SYSTEM_V4, build_prompt(prompt_conv), L.HOST, seed, E.Result3, temperature)
                 it1, _ = apply_rule_config(raw1, conv, dict(RULE_CONFIGS[2][1]))
                 s1 = round(time.time() - t1, 2)
-                m1 = V2.evaluate(it1, conv)
+                m1 = E.evaluate(it1, conv)
                 cond_recs["E1_prompt_v4"].append({"scenario": sid, "seed": seed, "metrics": RE.flat(m1), "seconds": s1})
                 print(f"  E1_prompt_v4     : status={m1['status_acc']:.2f} crit={m1['critical_mislabel']} rec={m1['recall']:.2f} ({s1}s)", flush=True)
             except Exception as e:  # noqa: BLE001
@@ -634,7 +634,7 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
             # E3: Adaptive topic split
             try:
                 it3, s3, tinfo = extract_adaptive_topic(conv, seed, temperature)
-                m3 = V2.evaluate(it3, conv)
+                m3 = E.evaluate(it3, conv)
                 collapse_stats.append(tinfo)
                 cond_recs["E3_adaptive_topic"].append({"scenario": sid, "seed": seed, "metrics": RE.flat(m3), "seconds": s3, "topic_info": tinfo})
                 print(f"  E3_adaptive_topic: status={m3['status_acc']:.2f} crit={m3['critical_mislabel']} rec={m3['recall']:.2f} (붕괴={tinfo['collapsed']}, 주제={tinfo['n_topics']}, {s3}s)", flush=True)
@@ -644,19 +644,19 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
             # E4: Think on (optional)
             if include_think:
                 t4 = time.time()
-                orig_think = V2.THINK
+                orig_think = E.THINK
                 try:
-                    V2.THINK = True
-                    raw4, _, _ = V2.call_ollama(L.MODEL, V2.SYSTEM_V3, build_prompt(prompt_conv), L.HOST, seed, V2.Result3, temperature)
+                    E.THINK = True
+                    raw4, _, _ = E.call_ollama(L.MODEL, E.SYSTEM_V3, build_prompt(prompt_conv), L.HOST, seed, E.Result3, temperature)
                     it4, _ = apply_rule_config(raw4, conv, dict(RULE_CONFIGS[2][1]))
                     s4 = round(time.time() - t4, 2)
-                    m4 = V2.evaluate(it4, conv)
+                    m4 = E.evaluate(it4, conv)
                     cond_recs["E4_think_on"].append({"scenario": sid, "seed": seed, "metrics": RE.flat(m4), "seconds": s4})
                     print(f"  E4_think_on      : status={m4['status_acc']:.2f} crit={m4['critical_mislabel']} rec={m4['recall']:.2f} ({s4}s)", flush=True)
                 except Exception as e:  # noqa: BLE001
                     print(f"  E4_think_on      : 실패 {e}", flush=True)
                 finally:
-                    V2.THINK = orig_think
+                    E.THINK = orig_think
 
     rows = [{"condition": k, "n": len(v), "overall": _agg_records(v) if v else None} for k, v in cond_recs.items()]
     meta = {"started": os.path.basename(out_dir), "mode": "experiments", "source": source, "n_files": len(files),

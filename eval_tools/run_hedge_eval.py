@@ -6,13 +6,13 @@
 
 입력
   --builtin      독립 합성 대조 벤치마크 28개 (흐리는 표현 24개 + 명시적 확정 대조군 4개, 한·일·영·중)
-  --files a b    gold 형식 파일 직접 지정 (예: sample_conversation.json heldout_conversation.json)
+  --files a b    gold 형식 파일을 직접 지정 (예: data/sample_conversation.json data/heldout_conversation.json)
   (기본)         eval_data/gold/ 의 dev_ids() (gold 파일이 없으면 --builtin 안내)
   --final        평가용 봉인 세트 (확인 문구 필요)
 
 실행 예 (저장소 폴더에서)
-  python -X utf8 eval_tools/run_hedge_eval.py --builtin --seeds 1,2
-  python -X utf8 eval_tools/run_hedge_eval.py --files sample_conversation.json heldout_conversation.json --seeds 1,2,3
+  python -X utf8 -m eval_tools.run_hedge_eval --builtin --seeds 1,2
+  python -X utf8 -m eval_tools.run_hedge_eval --files data/sample_conversation.json data/heldout_conversation.json --seeds 1,2,3
 """
 import argparse
 import copy
@@ -25,14 +25,14 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-sys.path.insert(0, REPO)
+if __package__ in (None, ""):
+    sys.path.insert(0, REPO)
 
-from common import load, save  # noqa: E402
-import live_card as L  # noqa: E402
-from poc2_extract import Item, build_prompt  # noqa: E402
-from poc2_v2 import Result3, SYSTEM_V3, apply_rules, call_ollama  # noqa: E402
-import run_eval as RE  # noqa: E402
+from core import live_card as L  # noqa: E402
+from core.extractor import Item, Result3, SYSTEM_V3, build_prompt, call_ollama  # noqa: E402
+from core.rules import apply_rules  # noqa: E402
+from eval_tools import run_eval as RE  # noqa: E402
+from eval_tools.common import load, save  # noqa: E402
 
 CONDITIONS = ("raw_llm", "r1_r3", "full_rules")
 

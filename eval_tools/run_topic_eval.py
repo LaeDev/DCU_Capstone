@@ -1,10 +1,10 @@
-"""주제 분할(poc2_v3.segment) 품질 평가 도구 — 순수 Python ARI · NMI · 분할 붕괴 감지.
+"""주제 분할(core.extractor.segment) 품질 평가 도구: 순수 Python ARI, NMI, 분할 붕괴 감지.
 
-계획서 기준: 주제 묶기는 ARI(Adjusted Rand Index)·NMI(Normalized Mutual Information)로 평가하고,
+계획서 기준: 주제 묶기는 ARI(Adjusted Rand Index)와 NMI(Normalized Mutual Information)로 평가하고,
 한 주제로 뭉개지는 분할 실패(collapse)를 자동 감지해 전체 추출(E)로 폴백할지 판단하는 근거로 쓴다.
 
 실행 예 (저장소 폴더에서):
-  python -X utf8 eval_tools/run_topic_eval.py --files sample_conversation.json heldout_conversation.json --seeds 1,2,3
+  python -X utf8 -m eval_tools.run_topic_eval --files data/sample_conversation.json data/heldout_conversation.json --seeds 1,2,3
 """
 import argparse
 import math
@@ -17,13 +17,13 @@ from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-sys.path.insert(0, REPO)
+if __package__ in (None, ""):
+    sys.path.insert(0, REPO)
 
-from common import load, save  # noqa: E402
-import live_card as L  # noqa: E402
-import poc2_v3 as V3  # noqa: E402
-import run_eval as RE  # noqa: E402
+from core import extractor as E  # noqa: E402
+from core import live_card as L  # noqa: E402
+from eval_tools import run_eval as RE  # noqa: E402
+from eval_tools.common import load, save  # noqa: E402
 
 
 def _comb2(n):
@@ -165,7 +165,7 @@ def to_md(summary, meta):
 def run_experiment(files, seeds, temperature, out_dir, source, seg_fn=None):
     os.makedirs(out_dir, exist_ok=True)
     args = SimpleNamespace(model=L.MODEL, host=L.HOST, temperature=temperature)
-    caller = seg_fn or (lambda conv, seed: V3.segment(conv, args, seed))
+    caller = seg_fn or (lambda conv, seed: E.segment(conv, args, seed))
     records = []
     for f in files:
         conv = load(f)
@@ -189,7 +189,7 @@ def run_experiment(files, seeds, temperature, out_dir, source, seg_fn=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="주제 분할(poc2_v3.segment) ARI·NMI 평가")
+    ap = argparse.ArgumentParser(description="주제 분할(core.extractor.segment) ARI/NMI 평가")
     ap.add_argument("--files", nargs="+", help="gold 형식 파일 직접 지정")
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--seeds", default="1,2,3")
@@ -205,7 +205,7 @@ def main(argv=None):
     if not files:
         raise SystemExit("평가할 파일이 없습니다. --files 로 지정하세요.")
     if a.stratified:
-        import run_model_eval as RME
+        from eval_tools import run_model_eval as RME
         files = RME.stratified_dev_files(files, a.stratified)
         source = f"{source}_strat{len(files)}"
     seeds = [int(x) for x in a.seeds.split(",") if x.strip()]
