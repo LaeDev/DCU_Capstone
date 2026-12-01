@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE 쇼케이스 — 메인</title>
+<style>
+:root{
+  --bg:#0b0f14;--panel:#121821;--line:#223040;--text:#e8eef5;--sub:#8ea0b4;--accent:#4fd1a5;
+  --confirmed:#3ecf8e;--open:#f2b84b;--hold:#8aa4ff;--check:#ff6b6b;
+  font-family:"Segoe UI","Malgun Gothic","Yu Gothic UI","Microsoft YaHei UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overflow:hidden;cursor:pointer;user-select:none}
+#app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;padding:28px 40px 20px;gap:20px}
+header{display:flex;align-items:flex-end;gap:28px}
+.brand{font-size:22px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+#actTitle{font-size:44px;font-weight:700;line-height:1.15;flex:1}
+#actSub{font-size:22px;color:var(--sub);margin-top:6px;font-weight:400}
+.badge{font-size:20px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.badge.live{border-color:var(--check);color:#fff;background:#3a1418}
+.badge.live::before{content:"● ";color:var(--check)}
+.badge.replay{color:var(--sub)}
+#progress{display:grid;grid-template-columns:15fr 10fr 30fr 25fr 10fr;gap:6px;height:8px}
+#progress div{background:var(--line);border-radius:4px;overflow:hidden}
+#progress i{display:block;height:100%;width:0;background:var(--accent)}
+main{display:grid;grid-template-columns:600px 1fr;gap:32px;min-height:0}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:18px 18px 10px;display:flex;flex-direction:column;min-height:0}
+.phone h2{margin:0 0 10px;font-size:20px;color:var(--sub);font-weight:500}
+#chat{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.msg{display:none;grid-template-columns:auto 1fr;gap:4px 10px;font-size:21px;line-height:1.35;padding:2px 6px;transition:opacity .35s,background .3s}
+.msg.on{display:grid;animation:msgIn .35s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}}
+.msg.dim{opacity:.35}
+.msg.ev{background:#1e2b3a;border-radius:10px;opacity:1}
+.who{font-size:15px;color:var(--sub);grid-column:1/-1;margin-bottom:-4px}
+.lang{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;height:fit-content;margin-top:4px;color:var(--sub)}
+mark{background:none;color:#ffd27a;border-bottom:3px solid var(--check);padding-bottom:1px}
+.right{min-height:0;display:flex;flex-direction:column;gap:16px}
+.scene{display:none;flex-direction:column;gap:16px;min-height:0;flex:1}
+.scene.on{display:flex}
+.big{font-size:34px;font-weight:700;line-height:1.3}
+.sub{font-size:22px;color:var(--sub);line-height:1.5}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:24px}
+.person small{display:block;color:var(--sub);font-size:17px;margin-top:4px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:14px 18px;font-size:22px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;opacity:0;transform:translateX(16px);transition:opacity .4s,transform .4s}
+.item.on{opacity:1;transform:none}
+.item .why{grid-column:1/-1;font-size:17px;color:#ffb3b3}
+.chip{font-size:18px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;color:#0b0f14}
+.chip.확정,.chip.confirmed{background:var(--confirmed)}.chip.미결,.chip.open{background:var(--open)}
+.chip.보류,.chip.hold{background:var(--hold)}.chip.확인,.chip.check{background:var(--check)}
+.from{text-decoration:line-through;color:var(--sub);font-size:18px;margin-right:8px}
+.item.blocked{border-left-color:var(--check)}
+#items{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.analyzing{font-size:24px;color:var(--sub)}
+.analyzing::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;min-height:0;flex:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 18px;overflow:hidden;opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s}
+.card.on{opacity:1;transform:none}
+.card h3{margin:0 0 8px;font-size:22px;display:flex;justify-content:space-between}
+.card h3 span{color:var(--sub);font-weight:400;font-size:17px}
+.card h4{margin:8px 0 4px;font-size:15px;color:var(--accent);font-weight:600}
+.card li{font-size:17px;line-height:1.35;margin:3px 0;list-style:none;display:flex;gap:8px;align-items:baseline}
+.card ul{margin:0;padding:0}
+.card .chip{font-size:12px;padding:2px 8px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.metric b{display:block;font-size:64px;color:var(--accent);line-height:1}
+.metric span{font-size:20px;color:var(--sub)}
+.note{font-size:16px;color:var(--sub)}
+footer{display:flex;justify-content:center}
+#cta{font-size:26px;padding:14px 32px;border-radius:999px;background:#13261f;border:1px solid var(--accent);color:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+#cta.hide{visibility:hidden}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="brand">CORE</div>
+      <div id="actTitle">다국어 그룹방</div>
+      <div id="actSub"></div>
+    </div>
+    <div style="flex:1"></div>
+    <div id="mode" class="badge replay">녹화 재생</div>
+  </header>
+  <div id="progress"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
+  <main>
+    <section class="phone" aria-label="그룹방">
+      <h2 id="room">그룹방</h2>
+      <div id="chat"></div>
+    </section>
+    <section class="right">
+      <div class="scene" id="s1">
+        <div class="big">한국어·일본어·영어·중국어가<br>한 방에서 섞입니다</div>
+        <div class="sub">흐리는 표현(<mark>밑줄</mark>)은 번역하면 '확정'처럼 읽히기 쉽습니다.</div>
+        <div class="people" id="people"></div>
+      </div>
+      <div class="scene" id="s2">
+        <div class="big" id="s2big"></div>
+        <div class="sub" id="s2sub"></div>
+      </div>
+      <div class="scene" id="s3">
+        <div id="s3head" class="analyzing">AI가 대화에서 질문·할 일·결정을 뽑는 중</div>
+        <div id="items"></div>
+      </div>
+      <div class="scene" id="s4">
+        <div class="sub">같은 대화, 사람마다 자기 언어로 된 카드</div>
+        <div class="cards" id="cards"></div>
+      </div>
+      <div class="scene" id="s5">
+        <div class="big">흐리는 표현을 '확정'으로 보여 주지 않습니다</div>
+        <div class="metrics" id="metrics"></div>
+        <div class="note" id="metricNote"></div>
+      </div>
+    </section>
+  </main>
+  <footer><div id="cta">화면을 클릭하면 실제 AI(qwen3:8b)로 다시 만듭니다</div></footer>
+</div>
+<script src="showcase_sync.js"></script>
+<script>
+"use strict";
+const DURATION = 90000, LIVE_BUDGET = 50000;
+const ACTS = [
+  {start: 0, title: "다국어 그룹방", sub: "네 사람이 네 언어로 이야기합니다"},
+  {start: 15000, title: "자리를 비웠던 사람이 돌아왔습니다", sub: "놓친 대화를 한 장의 카드로"},
+  {start: 25000, title: "흐리는 표현은 확정이 아닙니다", sub: "AI가 뽑고, 규칙이 잘못된 '확정'을 막습니다"},
+  {start: 55000, title: "한 대화, 네 사람, 네 언어", sub: "내게 온 질문 · 내 할 일 · 정해진 것 · 보류"},
+  {start: 80000, title: "측정 결과", sub: ""},
+];
+const LANG_KO = {ko: "한국어", ja: "일본어", en: "영어", zh: "중국어"};
+const STATUS_KO = {confirmed: "확정", open: "미결", hold: "보류", check: "확인 필요"};
+const SECTION_KO = {to_me: "내게 온 질문", my_tasks: "내 할 일", my_asks: "내가 요청한 것", open: "아직 안 정해진 것", decided: "정해진 것", hold: "보류"};
+const MSG_GAP = 760;
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => k === "class" ? n.className = v : n.setAttribute(k, v));
+  kids.flat().forEach(k => n.append(k instanceof Node ? k : document.createTextNode(String(k))));
+  return n;
+};
+const chip = s => el("span", {class: "chip " + String(s).split(" ")[0]}, STATUS_KO[s] || s);
+
+let B = null;                 // bundle
+let mode = "screensaver";     // screensaver | demo90
+let t0 = performance.now();   // timeline origin
+let runId = null, replay = true, live = null, lastAct = -1, built = {};
+
+function viewer() { return Object.keys(B.scenario.participants)[0]; }
+function elapsed() { return performance.now() - t0; }
+function actAt(ms) { let a = 0; ACTS.forEach((x, i) => { if (ms >= x.start) a = i; }); return a; }
+
+function buildChat() {
+  const chat = $("chat");
+  chat.replaceChildren(...B.scenario.messages.map(m => {
+    const text = el("div");
+    let rest = m.text;
+    (m.hedges && m.hedges.length ? m.hedges : []).forEach(h => {
+      const i = rest.indexOf(h);
+      if (i < 0) return;
+      text.append(rest.slice(0, i), el("mark", {}, h));
+      rest = rest.slice(i + h.length);
+    });
+    text.append(rest);
+    return el("div", {class: "msg", "data-id": m.id}, el("div", {class: "who"}, `${m.user}`), el("span", {class: "lang"}, m.lang.toUpperCase()), text);
+  }));
+  $("room").textContent = B.scenario.title || "그룹방";
+  $("people").replaceChildren(...Object.entries(B.scenario.participants).map(([n, l]) =>
+    el("div", {class: "person"}, n, el("small", {}, LANG_KO[l] || l))));
+}
+
+function showMessages(ms) {
+  const n = Math.min(B.scenario.messages.length, Math.floor(ms / MSG_GAP) + 1);
+  [...$("chat").children].forEach((d, i) => d.classList.toggle("on", i < n));
+}
+
+function highlight(ids) {
+  [...$("chat").children].forEach(d => {
+    const on = ids && ids.includes(+d.dataset.id);
+    d.classList.toggle("ev", !!on);
+    d.classList.toggle("dim", !!ids && !on);
+  });
+}
+
+function itemsSource() {
+  if (!replay && live && live.items) return {items: live.items, blocks: blocksFromLog(live.rules_log || [])};
+  const events = (B.llm_trace.rule_events || []).filter(e => e.severity === "block" || e.severity === "warn");
+  return {items: B.llm_trace.final_items_ko, blocks: events};
+}
+
+function blocksFromLog(lines) {
+  return lines.map(l => {
+    const m = /^(R\w+)\s+(?:item(\d+)|#(\d+)|'.*?')?.*?->\s*(?:(확정|미결|보류|확인 필요)\s*->\s*)?(확정|미결|보류|확인 필요)/.exec(l);
+    return m ? {rule: m[1], item_idx: m[2] ? +m[2] : null, evidence: m[3] ? [+m[3]] : [], before: m[4] || "확정", after: m[5], reason: l} : null;
+  }).filter(Boolean);
+}
+
+function buildItems() {
+  const {items, blocks} = itemsSource();
+  const hedgeMsg = new Map(B.scenario.messages.filter(m => m.hedges && m.hedges.length).map(m => [m.id, m.hedges[0]]));
+  let hedged = 0, bad = 0;
+  const rows = items.map((it, i) => {
+    const ev = it.evidence_ids || it.evidence || [];
+    const st = it.status;
+    const b = blocks.find(x => x.before && x.after && x.before !== x.after && (x.item_idx === i || (x.evidence || []).some(e => ev.includes(e))));
+    const h = ev.find(e => hedgeMsg.has(e));
+    if (h != null) { hedged++; if (st === "확정") bad++; }
+    const kids = [el("div", {}, it.summary || it.text), el("div", {}, b ? el("span", {class: "from"}, b.before) : "", chip(st))];
+    if (b) kids.push(el("div", {class: "why"}, `규칙 ${b.rule}: ${b.before} → ${b.after}`));
+    else if (h != null) kids.push(el("div", {class: "why"}, `흐리는 표현 #${h} 「${hedgeMsg.get(h)}」 → '확정'으로 표시하지 않음`));
+    return el("div", {class: "item" + (b || (h != null && st !== "확정") ? " blocked" : ""), "data-ev": JSON.stringify(ev)}, ...kids);
+  });
+  $("s3head").className = "big";
+  $("s3head").textContent = `${items.length}개 항목 · 흐리는 표현 항목 ${hedged}개 중 '확정' 오표시 ${bad}건`;
+  $("items").replaceChildren(...rows);
+}
+
+function showItems(ms) {
+  const nodes = [...$("items").children];
+  const n = Math.min(nodes.length, Math.floor(ms / (built.gap || 2600)) + 1);
+  nodes.forEach((d, i) => d.classList.toggle("on", i < n));
+  const cur = nodes[n - 1];
+  highlight(cur ? JSON.parse(cur.dataset.ev) : null);
+}
+
+function buildCards() {
+  const cards = Object.entries(B.cards_by_viewer).map(([name, c]) =>
+    el("div", {class: "card"},
+      el("h3", {}, name, el("span", {}, LANG_KO[c.lang] || c.lang)),
+      ...c.sections.slice(0, 4).map(s => [el("h4", {}, SECTION_KO[s.key] || s.key),
+        el("ul", {}, ...s.items.slice(0, 2).map(it => el("li", {}, chip(it.status), el("span", {}, it.text))))])));
+  $("cards").replaceChildren(...cards);
+}
+
+function buildMetrics() {
+  const think = B.benchmarks && B.benchmarks.poc_think;
+  const p = think || (B.benchmarks && B.benchmarks.poc) || {};
+  const h = (B.benchmarks && B.benchmarks.hedge_builtin) || {};
+  const pct = v => v == null ? "—" : Math.round(v * 100) + "%";
+  $("metrics").replaceChildren(
+    el("div", {class: "metric"}, el("b", {}, pct(p.status_acc)), el("span", {}, "상태 정확도")),
+    el("div", {class: "metric"}, el("b", {}, p.critical == null ? "—" : String(p.critical)), el("span", {}, "치명적 오표시 (대화당)")),
+    el("div", {class: "metric"}, el("b", {}, pct(h.flip_rate)), el("span", {}, `흐리는 표현이 확정으로 바뀐 비율 (${h.hedges || "—"}개 중)`)));
+  $("metricNote").textContent = think
+    ? `qwen3:8b · think 켬 · seed ${(think.seeds || []).join(",")} · 정답 ${think.n_items || "—"}개 기준`
+    : "qwen3:8b · think 끔 설정으로 측정한 값 · 정답 18개(PoC 대화 2개) 기준";
+}
+
+function enterAct(a) {
+  document.querySelectorAll(".scene").forEach((s, i) => s.classList.toggle("on", i === a));
+  $("actTitle").textContent = ACTS[a].title;
+  $("actSub").textContent = ACTS[a].sub;
+  highlight(null);
+  if (a === 1) {
+    const v = viewer();
+    $("s2big").textContent = `${v}님이 수업을 마치고 돌아왔습니다`;
+    $("s2sub").textContent = `놓친 메시지 ${B.scenario.messages.length}개 · 네 개 언어. 번역기로 하나씩 읽는 대신, 카드를 엽니다.`;
+  }
+  if (a === 2) {
+    $("items").replaceChildren();
+    $("s3head").className = "analyzing";
+    $("s3head").textContent = "AI가 대화에서 질문·할 일·결정을 뽑는 중";
+    built = {};
+  }
+  if (a === 3) { checkFallback(true); buildCards(); }
+  if (a === 4) buildMetrics();
+}
+
+function setMode(m) {
+  mode = m;
+  $("cta").classList.toggle("hide", m === "demo90");
+  const b = $("mode");
+  b.className = "badge " + (m === "demo90" && !replay ? "live" : "replay");
+  b.textContent = m === "demo90" ? (replay ? "녹화 결과로 대체" : "실시간 · qwen3:8b") : "녹화 재생";
+}
+
+function checkFallback(force) {
+  if (mode !== "demo90" || replay) return;
+  if (live && live.items) return;
+  if (force || elapsed() >= LIVE_BUDGET) { replay = true; setMode(mode); publish(); }
+}
+
+function publish() {
+  const a = actAt(elapsed());
+  ShowcaseSync.emit({type: "STATE", mode, act: a + 1, actTitle: ACTS[a].title, elapsedMs: Math.round(elapsed()), durationMs: DURATION, payload: {runId, replay}});
+}
+
+function startDemo() {
+  runId = "run-" + Date.now();
+  live = null; replay = false; t0 = performance.now(); lastAct = -1;
+  setMode("demo90");
+  ShowcaseSync.sendControl("LIVE_START", {runId});
+  publish();
+}
+
+function toScreensaver() {
+  runId = null; live = null; replay = true; t0 = performance.now(); lastAct = -1;
+  setMode("screensaver");
+  publish();
+}
+
+function onClick() {
+  if (!B) return;
+  if (mode === "screensaver") return startDemo();
+  const a = actAt(elapsed());
+  if (a >= ACTS.length - 1) return toScreensaver();
+  t0 = performance.now() - ACTS[a + 1].start;
+  publish();
+}
+
+function tick() {
+  if (!B) return;
+  let ms = elapsed();
+  if (ms >= DURATION) { mode === "demo90" ? toScreensaver() : (t0 = performance.now(), lastAct = -1, publish()); ms = 0; }
+  checkFallback(false);
+  const a = actAt(ms);
+  if (a !== lastAct) { lastAct = a; enterAct(a); publish(); }
+  ACTS.forEach((x, i) => {
+    const end = ACTS[i + 1] ? ACTS[i + 1].start : DURATION;
+    $("progress").children[i].firstChild.style.width = Math.max(0, Math.min(1, (ms - x.start) / (end - x.start))) * 100 + "%";
+  });
+  showMessages(ms);
+  if (a === 0) highlight(null);
+  if (a === 2) {
+    const ready = replay || (live && live.items);
+    if (ready && !built.items && ms >= ACTS[2].start + 3000) { buildItems(); built.items = true; built.itemsAt = ms;
+      // late result (e.g. fallback at 50s) -> reveal all items before act 4 starts
+      built.gap = Math.max(300, Math.min(2600, (ACTS[3].start - ms - 1500) / Math.max(1, $("items").children.length))); }
+    if (built.items) showItems(ms - built.itemsAt);
+  }
+  if (a === 3) [...$("cards").children].forEach((c, i) => c.classList.toggle("on", ms - ACTS[3].start >= i * 1200));
+}
+
+ShowcaseSync.on(msg => {
+  const p = msg.payload || {};
+  if (msg.type === "LIVE_RESULT" && p.runId === runId && !replay) live = p;
+  if (msg.type === "LIVE_FAIL" && p.runId === runId && !replay) { replay = true; setMode(mode); publish(); }
+});
+ShowcaseSync.onControl(msg => { if (msg.command === "CLICK") onClick(); });
+document.addEventListener("pointerdown", onClick);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") toScreensaver();
+  if (e.key === " " || e.key === "Enter") onClick();
+});
+
+ShowcaseSync.getBundle().then(b => {
+  B = b;
+  buildChat();
+  toScreensaver();
+  setInterval(tick, 100);
+  setInterval(publish, 1000);
+}).catch(e => { $("actTitle").textContent = "데이터를 불러오지 못했습니다"; $("actSub").textContent = String(e); });
+</script>
+</body>
+</html>

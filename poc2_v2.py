@@ -175,16 +175,41 @@ def evaluate(items, conv):
             "items": len(items), "spurious_items": len(items) - len(used), "rows": rows}
 
 
+_NO_THINK_MODELS = set()
+THINK = False
+KEEP_ALIVE = os.environ.get("OLLAMA_KEEP_ALIVE", "2h")
+TIMEOUT = int(os.environ.get("OLLAMA_TIMEOUT", "180"))
+
+
+def unload_model(model, host):
+    """모델 전환 시 이전 모델을 VRAM에서 내려 메모리 경합을 막는다(실패해도 무시)."""
+    try:
+        requests.post(f"{host}/api/generate", json={"model": model, "keep_alive": 0}, timeout=15)
+    except requests.exceptions.RequestException:
+        pass
+
+
+THINK_BRIEF = "\n사고(thinking)는 핵심 판단만 간결하게(영어로 5~8줄 이내) 정리하고 바로 JSON을 출력하라."
+
+
 def call_ollama(model, system, user, host, seed, schema=None, temperature=0):
+    num_predict = 4096 if THINK else 2048
+    sys_msg = (system + THINK_BRIEF) if (THINK and model not in _NO_THINK_MODELS) else system
     body = {"model": model,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "format": (schema or Result).model_json_schema(), "stream": False, "think": False,
-            "keep_alive": "2h",  # 기본 5분이면 쉬는 동안 모델이 내려가 다음 호출이 느리다
-            "options": {"temperature": temperature, "seed": seed, "num_ctx": 8192, "num_predict": 2048}}
+            "messages": [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}],
+            "format": (schema or Result).model_json_schema(), "stream": False,
+            "keep_alive": KEEP_ALIVE,  # 기본 5분이면 쉬는 동안 모델이 내려가 다음 호출이 느리다
+            "options": {"temperature": temperature, "seed": seed, "num_ctx": 8192, "num_predict": num_predict}}
+    if model not in _NO_THINK_MODELS:
+        body["think"] = THINK
     t = time.time()
     for attempt in (1, 2, 3):
         try:
-            r = requests.post(f"{host}/api/chat", json=body, timeout=90)
+            r = requests.post(f"{host}/api/chat", json=body, timeout=TIMEOUT)
+            if r.status_code == 400 and "think" in body and "think" in (getattr(r, "text", "") or "").lower():
+                _NO_THINK_MODELS.add(model)
+                body.pop("think", None)
+                r = requests.post(f"{host}/api/chat", json=body, timeout=TIMEOUT)
             r.raise_for_status()
             break
         except requests.exceptions.RequestException as e:  # 시간 초과, 연결 끊김, Ollama 실행기 오류(500)는 다시 시도

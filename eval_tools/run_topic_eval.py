@@ -194,12 +194,20 @@ def main(argv=None):
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--seeds", default="1,2,3")
     ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--model", default=None, help="Ollama 모델 이름 (기본 live_card.MODEL)")
+    ap.add_argument("--stratified", type=int, default=0, help="개발 세트에서 주제 대역별 균등 표집 개수 (0=전체)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--root", default=None)
     a = ap.parse_args(argv)
+    if a.model:
+        L.MODEL = a.model
     files, source = RE.select_files(a.files, a.final, a.root)
     if not files:
         raise SystemExit("평가할 파일이 없습니다. --files 로 지정하세요.")
+    if a.stratified:
+        import run_model_eval as RME
+        files = RME.stratified_dev_files(files, a.stratified)
+        source = f"{source}_strat{len(files)}"
     seeds = [int(x) for x in a.seeds.split(",") if x.strip()]
     out = a.out or os.path.join(REPO, "eval_runs", "topic_" + datetime.now().strftime("%Y%m%d_%H%M%S"))
     run_experiment(files, seeds, a.temperature, out, source)

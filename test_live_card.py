@@ -264,6 +264,41 @@ class Pipeline(unittest.TestCase):
             r2, t2 = L.cached_translate(["발표 자료 정리"], "ja", ["Aya"], ["資料"], statuses=["confirmed"])
         self.assertEqual((r1, r2, t2, len(calls)), (["TR:발표 자료 정리"], ["TR:발표 자료 정리"], 0.0, 1))
 
+    def test_extended_rules_r4_r2c_r7_r11_r12_r13(self):
+        win = [
+            {"id": 1, "user": "健太", "text": "ニセコかルスツどっちにする？"},
+            {"id": 2, "user": "さくら", "text": "いま2対2ですね😅"},
+            {"id": 3, "user": "다은", "text": "드레스코드 네이비로 맞출까요?"},
+            {"id": 4, "user": "수빈", "text": "ㅋㅋ 귀엽다"},
+            {"id": 5, "user": "서준", "text": "리허설 언제 할까요?"},
+            {"id": 6, "user": "하린", "text": "목요일 좋아요"},
+            {"id": 7, "user": "陈浩", "text": "周四周五我都不确定"},
+            {"id": 8, "user": "林小雨", "text": "下周再定吧"},
+            {"id": 9, "user": "A", "text": "B, can you host next week?"},
+            {"id": 10, "user": "B", "text": "I'll try to if I can"},
+            {"id": 11, "user": "C", "text": "D, 토요일 올 수 있어?"},
+            {"id": 12, "user": "D", "text": "토요일은 어려울 것 같아요"},
+            {"id": 13, "user": "E", "text": "화요일에 점심 같이 먹어요"},
+            {"id": 14, "user": "F", "text": "어디로 갈까요?", "reply_to": 13},
+        ]
+        items = [
+            Item(type="decision", summary="스키장 선택", status="확정", evidence_ids=[1, 2]),
+            Item(type="decision", summary="드레스코드", status="확정", evidence_ids=[3, 4]),
+            Item(type="decision", summary="리허설 날짜", status="확정", evidence_ids=[5, 6, 7, 8]),
+            Item(type="task", summary="사회자", status="확정", owner="B", evidence_ids=[9, 10]),
+            Item(type="decision", summary="토요일 모임", status="확정", evidence_ids=[11, 12]),
+            Item(type="question", summary="점심 장소", status="미결", target_users=[], evidence_ids=[14]),
+        ]
+        log = L.card_rules(items, win)
+        self.assertEqual(items[0].status, "미결")       # R4: 2対2 동률
+        self.assertEqual(items[1].status, "미결")       # R2c: 2인 단독 호응
+        self.assertEqual(items[2].status, "보류")       # R7b: 후반 下周再定 연기
+        self.assertEqual(items[3].status, "미결")       # R11: if I can 조건부
+        self.assertEqual(items[4].status, "미결")       # R12: 어려울 것 같아요 거절
+        self.assertEqual(items[5].target_users, ["E"])  # R13: reply_to 대상 복구
+        self.assertTrue(any(l.startswith("R4") for l in log))
+        self.assertTrue(any(l.startswith("R2c") for l in log))
+
 
 class Api(unittest.TestCase):
     def setUp(self):
@@ -323,6 +358,15 @@ class Api(unittest.TestCase):
         self.assertEqual(self.c.get("/demo/", headers={"cf-connecting-ip": "1.2.3.4"}).status_code, 403)
         self.assertEqual(self.c.get("/api/demo/cards").status_code, 200)
         self.assertEqual(self.c.get("/api/demo/experiments").status_code, 200)
+        self.assertEqual(self.c.get("/api/demo/showcase/bundle").status_code, 200)
+        self.assertEqual(self.c.post("/api/demo/showcase/sync", json={"type": "STATE", "mode": "demo90", "act": 1}).status_code, 200)
+        self.assertEqual(self.c.get("/api/demo/showcase/state").json()["act"], 1)
+        # live-stream 동시 실행 시 409 Conflict 반환 확인
+        self.assertTrue(S.LIVE_STREAM_LOCK.acquire(blocking=False))
+        try:
+            self.assertEqual(self.c.post("/api/demo/showcase/live-stream").status_code, 409)
+        finally:
+            S.LIVE_STREAM_LOCK.release()
 
     def test_warm_rerolls_extraction(self):
         L._EXTRACT_CACHE["old"] = "stale"

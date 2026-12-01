@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE inference console</title>
+<style>
+:root{--bg:#07090c;--fg:#c9d6e3;--dim:#5d6b7a;--green:#4fd1a5;--yellow:#f2b84b;--red:#ff6b6b;--blue:#8aa4ff;--think:#9b8cff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;cursor:pointer}
+body{font:19px/1.45 "Cascadia Mono",Consolas,"Malgun Gothic","Yu Gothic","Microsoft YaHei",monospace;display:grid;grid-template-rows:auto 1fr;padding:18px 24px;gap:12px}
+#bar{display:flex;gap:18px;align-items:center;border-bottom:1px solid #1b2530;padding-bottom:10px;font-size:18px}
+#bar b{color:var(--green)}
+#tag{padding:2px 10px;border-radius:4px;border:1px solid var(--dim);color:var(--dim)}
+#tag.live{border-color:var(--red);color:var(--red)}
+#act{color:var(--yellow)}
+#clock{margin-left:auto;color:var(--dim)}
+#out{overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.l{white-space:pre-wrap;word-break:break-word}
+.dim{color:var(--dim)}.g{color:var(--green)}.y{color:var(--yellow)}.r{color:var(--red)}.b{color:var(--blue)}
+.think{color:var(--think);font-style:italic}
+.json{color:#7fb7d9}
+.cursor::after{content:"▋";animation:blink 1s steps(2) infinite;color:var(--green)}
+@keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body>
+<div id="bar"><b>CORE</b><span>inference console · qwen3:8b · RTX 4060 Laptop 8GB</span><span id="tag">[replay]</span><span id="act">IDLE</span><span id="clock">00.0s</span></div>
+<div id="out"></div>
+<script src="showcase_sync.js"></script>
+<script>
+"use strict";
+const MAX_LINES = 400, MSG_GAP = 760;
+const ACT_START = [0, 15000, 25000, 55000, 80000];
+const ST_EN = {"확정": "confirmed", "미결": "open", "보류": "hold", "확인 필요": "needs_check", confirmed: "confirmed", open: "open", hold: "hold", check: "needs_check"};
+const out = document.getElementById("out");
+let B = null, script = [], cursor = 0, state = {mode: "screensaver", elapsedMs: 0, payload: {}}, base = 0;
+let liveRun = null;  // {runId, ctrl, active}
+let streamLine = null;
+
+function line(text, cls = "") {
+  const d = document.createElement("div");
+  d.className = "l " + cls;
+  d.textContent = text;
+  out.append(d);
+  while (out.children.length > MAX_LINES) out.firstChild.remove();
+  return d;
+}
+function stream(cls, text) {
+  if (!streamLine || streamLine.dataset.cls !== cls) { if (streamLine) streamLine.classList.remove("cursor"); streamLine = line("", cls + " cursor"); streamLine.dataset.cls = cls; }
+  streamLine.textContent += text;
+}
+function endStream() { if (streamLine) streamLine.classList.remove("cursor"); streamLine = null; }
+const pad = n => String(n).padStart(2, "0");
+const stamp = ms => `[${pad(Math.floor(ms / 60000))}:${pad(Math.floor(ms / 1000) % 60)}.${Math.floor(ms / 100) % 10}]`;
+
+function ruleLine(rule, idx, before, after, ev) {
+  const e = ev && ev.length ? ` evidence=#${ev.join(",#")}` : "";
+  return `[rule] ${rule.padEnd(12)} item${idx ?? "-"}  ${ST_EN[before] || before} -> ${ST_EN[after] || after}${e}  BLOCKED false-confirm`;
+}
+
+// Replay script for one 90s cycle, built from the bundle. kind "llm" lines are hidden while a live run is active.
+function buildScript() {
+  const s = [], add = (t, text, cls, kind) => s.push({t, text, cls, kind});
+  const msgs = B.scenario.messages, parts = B.scenario.participants;
+  add(0, "$ uvicorn liff_server:app --port 8000   # webhook ready", "dim");
+  msgs.forEach((m, i) => add(i * MSG_GAP + 50, `[webhook] message #${m.id} user=${m.user} lang=${m.lang} detect_lang=${m.lang}${m.hedges && m.hedges.length ? "  hedge=" + JSON.stringify(m.hedges) : ""}`, m.hedges && m.hedges.length ? "y" : ""));
+  const viewer = Object.keys(parts)[0];
+  add(15200, `[card] open request viewer=${viewer} lang=${parts[viewer]} mode=away`, "g");
+  add(16200, `[window] select_window -> ${msgs.length} messages, ${Object.keys(parts).length} participants (${Object.entries(parts).map(([n, l]) => n + ":" + l).join(" ")})`);
+  add(17500, "[extract] build_prompt SYSTEM_V3 + schema Result3 (num_ctx=8192, temperature=0)");
+  add(19000, `[ollama] POST http://127.0.0.1:11434/api/chat model=qwen3:8b think=true stream=true`, "b");
+  const rec = (B.llm_trace && B.llm_trace.recorded_stream) || null;
+  if (rec && rec.length) {
+    const span = rec[rec.length - 1].t || 1, scale = Math.min(1, 26000 / span);
+    rec.forEach(e => {
+      const t = 25000 + e.t * scale;
+      if (e.type === "think") add(t, e.text, "think", "llm-think");
+      else if (e.type === "token") add(t, e.text, "json", "llm-token");
+      else if (e.type === "rule") add(t, "[rule] " + e.line, "r", "llm");
+      else if (e.type === "llm_done") add(t, `[ollama] done in ${e.seconds}s`, "g", "llm");
+    });
+  } else {
+    const chunks = (B.llm_trace && B.llm_trace.thinking_chunks) || [];
+    chunks.forEach((c, i) => add(25000 + i * (14000 / Math.max(1, chunks.length)), "<think> " + c, "think", "llm"));
+    const raw = JSON.stringify({items: (B.llm_trace && B.llm_trace.raw_items) || []});
+    const n = 40;
+    for (let i = 0; i < n; i++) add(39500 + i * 120, raw.slice(Math.floor(i * raw.length / n), Math.floor((i + 1) * raw.length / n)), "json", "llm-token");
+    add(44600, "[ollama] done · Result3 validated", "g", "llm");
+    ((B.llm_trace && B.llm_trace.rule_events) || []).forEach((r, i) =>
+      add(45500 + i * 1100, ruleLine(r.rule, r.item_idx, r.before, r.after, r.evidence), r.severity === "block" ? "r" : "y", "llm"));
+  }
+  add(52500, `[extract] ${(B.llm_trace.final_items_ko || []).length} items after rules R1-R10 + dedupe`, "g");
+  Object.entries(B.cards_by_viewer || {}).forEach(([name, c], i) => {
+    const t = 55500 + i * 5500;
+    add(t, `[personalize] viewer=${name} buckets: ${c.sections.map(x => x.key + "=" + x.items.length).join(" ")}`);
+    add(t + 1400, c.lang === "ko" ? `[translate] viewer=${name} lang=ko -> skip (source language)` : `[translate] viewer=${name} lang=${c.lang} protect_names + GLOSSARY + status-preserving prompt`, "b");
+    add(t + 2800, `[card] ${name} ready (${c.sections.reduce((a, x) => a + x.items.length, 0)} items)`, "g");
+  });
+  const p = (B.benchmarks && (B.benchmarks.poc_think || B.benchmarks.poc)) || {};
+  const think = !!(B.benchmarks && B.benchmarks.poc_think);
+  add(80200, "[eval] summary " + (think ? "(think=on)" : "(think=off)"), "y");
+  add(80900, `[eval] status_acc=${p.status_acc ?? "-"}  critical_mislabel=${p.critical ?? "-"}  recall=${p.recall ?? "-"}`, "g");
+  const h = (B.benchmarks && B.benchmarks.hedge_builtin) || {};
+  add(81700, `[eval] hedge->confirmed flip_rate=${h.flip_rate ?? "-"} over ${h.hedges ?? "-"} hedges`, "g");
+  add(88500, "[idle] waiting for click ...", "dim");
+  return s.sort((a, b) => a.t - b.t);
+}
+
+function liveActive() { return liveRun && liveRun.active && state.mode === "demo90" && !(state.payload && state.payload.replay); }
+
+function play(now) {
+  while (cursor < script.length && script[cursor].t <= now) {
+    const e = script[cursor++];
+    if (e.kind && liveActive()) continue;
+    if (e.kind === "llm-token") { stream("json", e.text); continue; }
+    if (e.kind === "llm-think") { stream("think", e.text); continue; }
+    endStream();
+    line(e.text, e.cls);
+  }
+}
+
+function resetCycle(at) {
+  out.replaceChildren(); streamLine = null;
+  cursor = 0;
+  while (cursor < script.length && script[cursor].t < at - 1500) cursor++;  // jump in mid-cycle: skip old lines
+}
+
+async function runLive(runId) {
+  if (liveRun && liveRun.active) liveRun.ctrl.abort();
+  const ctrl = new AbortController();
+  liveRun = {runId, ctrl, active: true};
+  line(`[live] run ${runId}: POST /api/demo/showcase/live-stream (budget 50s, fallback = recorded run)`, "r");
+  try {
+    const r = await fetch("/api/demo/showcase/live-stream", {method: "POST", signal: ctrl.signal});
+    if (!r.ok || !r.body) throw new Error("HTTP " + r.status);
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        const data = chunk.split("\n").filter(x => x.startsWith("data:")).map(x => x.slice(5).trim()).join("");
+        if (data) onLive(runId, JSON.parse(data));
+      }
+    }
+    if (liveRun.runId === runId && liveRun.active) throw new Error("stream ended without result");
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    if (liveRun.runId === runId && liveRun.active) {
+      liveRun.active = false; endStream();
+      line(`[live] failed: ${e.message} -> fallback to recorded run`, "r");
+      ShowcaseSync.emit({type: "LIVE_FAIL", payload: {runId, reason: String(e.message)}});
+    }
+  }
+}
+
+function onLive(runId, ev) {
+  if (!liveRun || liveRun.runId !== runId || !liveRun.active) return;
+  if (ev.type === "start") { endStream(); line(`[ollama] start model=${ev.model} window=${ev.messages} messages think=true`, "b"); }
+  else if (ev.type === "think") stream("think", ev.text);
+  else if (ev.type === "token") stream("json", ev.text);
+  else if (ev.type === "llm_done") { endStream(); line(`[ollama] done in ${ev.seconds}s`, "g"); }
+  else if (ev.type === "rule") { endStream(); line("[rule] " + translateRule(ev.line), /확인 필요|미결|보류/.test(ev.line) ? "r" : "y"); }
+  else if (ev.type === "done") {
+    endStream();
+    liveRun.active = false;
+    line(`[extract] ${ev.items.length} items (live) -> sent to stage`, "g");
+    ShowcaseSync.emit({type: "LIVE_RESULT", payload: {runId, items: ev.items, rules_log: ev.rules_log || []}});
+  } else if (ev.type === "error") throw new Error(ev.message);
+}
+
+function translateRule(l) {
+  const m = /^(R\w+)\s*(item\d+|#\d+)?/.exec(l);
+  const to = /->\s*(확정|미결|보류|확인 필요)\s*$/.exec(l);
+  if (!m) return l;
+  return `${m[1].padEnd(6)} ${m[2] || ""}  ${to ? "-> " + ST_EN[to[1]] : "evidence adjusted"}`;
+}
+
+function onState(msg) {
+  const p = msg.payload || {};
+  const prev = state;
+  state = msg;
+  const newCycle = msg.mode !== prev.mode || p.runId !== (prev.payload || {}).runId || msg.elapsedMs + 2000 < prev.elapsedMs;
+  base = performance.now() - msg.elapsedMs;
+  if (newCycle) {
+    if (liveRun && liveRun.active && p.runId !== liveRun.runId) { liveRun.ctrl.abort(); liveRun.active = false; }
+    resetCycle(msg.elapsedMs);
+  }
+  if (p.replay && liveRun && liveRun.active && liveRun.runId === p.runId) {
+    liveRun.ctrl.abort(); liveRun.active = false; endStream();
+    line("[replay] live run did not finish within 50s budget -> switching to recorded run", "r");
+  }
+  const live = msg.mode === "demo90" && !p.replay;
+  const tag = document.getElementById("tag");
+  tag.textContent = live ? "[LIVE]" : "[replay]";
+  tag.className = live ? "live" : "";
+  document.getElementById("act").textContent = msg.mode === "demo90" || msg.mode === "screensaver" ? `ACT ${msg.act}/5` : "IDLE";
+}
+
+ShowcaseSync.on(msg => { if (msg.type === "STATE") onState(msg); });
+ShowcaseSync.onControl(msg => { if (msg.command === "LIVE_START") runLive(msg.payload.runId); });
+document.addEventListener("pointerdown", () => ShowcaseSync.sendControl("CLICK", {from: "terminal"}));
+
+ShowcaseSync.getBundle().then(b => {
+  B = b; script = buildScript();
+  line("CORE inference console ready. Waiting for stage sync ...", "dim");
+  setInterval(() => {
+    if (!state.ts) return;  // wait for the first STATE from stage
+    const now = performance.now() - base;
+    document.getElementById("clock").textContent = (now / 1000).toFixed(1) + "s";
+    play(now);
+  }, 50);
+}).catch(e => line("[error] bundle load failed: " + e, "r"));
+</script>
+</body>
+</html>
