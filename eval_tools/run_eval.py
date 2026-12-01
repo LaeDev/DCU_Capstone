@@ -228,8 +228,9 @@ def fmt(v):
 
 
 def to_md(summary, meta):
+    err_note = f" · 실패/스키마 오류 {meta['errors']}건/{meta['attempted']}건" if meta.get("errors") else ""
     L_ = [f"# 평가 결과 {meta['started']}", "",
-          f"- 입력: {meta['source']} · 시나리오 {summary['n_scenarios']}개 · 정답 항목 {summary['gold_items']}개",
+          f"- 입력: {meta['source']} · 시나리오 {summary['n_scenarios']}개 · 정답 항목 {summary['gold_items']}개{err_note}",
           f"- 모델 {meta['model']} · temperature {meta['temperature']} · seed {meta['seeds']} · 미답 질문 규칙 {'켬' if meta['use_rule'] else '끔'}"
           + (" · 다수결(seed 3개 묶음, 2표 이상)" if meta.get("vote") else ""),
           ("- 값은 다수결 묶음마다 시나리오 평균을 낸 뒤 묶음 간 평균 ± 표준편차. seconds는 묶음의 seed 3개 합." if meta.get("vote")
@@ -262,7 +263,7 @@ def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=None, vot
     else:
         units = [(s, {"seed": s}) for s in seeds]
         pipeline = pipeline or run_pipeline
-    records = []
+    records, errors = [], 0
     for f in files:
         conv = load(f)
         sid = conv.get("scenario_id") or os.path.splitext(os.path.basename(f))[0]
@@ -271,6 +272,7 @@ def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=None, vot
             try:
                 res = pipeline(conv, temperature=temperature, use_rule=use_rule, cache=cache, **kw)
             except Exception as e:  # 한 시나리오 실패로 전체를 멈추지 않는다
+                errors += 1
                 print(f"실패: {e}", flush=True)
                 save({"scenario": sid, "seed": seed, "error": str(e)}, os.path.join(out_dir, f"{sid}_s{seed}.json"))
                 continue
@@ -286,7 +288,8 @@ def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=None, vot
     if not records:
         raise SystemExit("성공한 실행이 없습니다.")
     meta = {"started": os.path.basename(out_dir), "source": source, "files": files, "model": L.MODEL,
-            "temperature": temperature, "seeds": seeds, "use_rule": use_rule, "vote": vote}
+            "temperature": temperature, "seeds": seeds, "use_rule": use_rule, "vote": vote,
+            "attempted": len(files) * len(units), "succeeded": len(records), "errors": errors}
     summary = summarize(records)
     save({"meta": meta, "summary": summary}, os.path.join(out_dir, "summary.json"))
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8", newline="\n") as fh:
@@ -345,8 +348,19 @@ def main(argv=None):
     ap.add_argument("--temperatures", default="0,0.7", help="--compare 에서 쓸 temperature 목록")
     ap.add_argument("--out", default=None, help="출력 폴더 (기본 eval_runs/<날짜시각>)")
     ap.add_argument("--root", default=None, help="eval_data 위치 (테스트용)")
+    ap.add_argument("--model", default=None, help="Ollama 모델 이름 (기본 live_card.MODEL)")
+    ap.add_argument("--ids", default=None, help="평가할 시나리오 ID 쉼표 구분 필터 (개발용 부분집합 선별)")
+    ap.add_argument("--think", action="store_true", help="Qwen3 등 thinking 지원 모델에서 think=True 활성화")
     a = ap.parse_args(argv)
+    if a.model:
+        L.MODEL = a.model
+    if a.think:
+        L.poc2_v2.THINK = True
     files, source = select_files(a.files, a.final, a.root)
+    if a.ids:
+        want = {x.strip() for x in a.ids.split(",") if x.strip()}
+        files = [f for f in files if os.path.splitext(os.path.basename(f))[0] in want]
+        source = f"{source}({len(files)})"
     if not files:
         raise SystemExit("평가할 정답 파일이 없습니다. --files 로 지정하거나 eval_data/gold/ 를 채우세요.")
     seeds = [int(x) for x in a.seeds.split(",") if x.strip()]

@@ -457,9 +457,12 @@ def main(argv=None):
     ap.add_argument("--final", action="store_true", help="봉인된 평가 세트(최종 평가 1회)")
     ap.add_argument("--seeds", default="1", help="쉼표로 구분")
     ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--model", default=None, help="Ollama 모델 이름 (기본 live_card.MODEL)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--root", default=None)
     a = ap.parse_args(argv)
+    if a.model:
+        L.MODEL = a.model
     if a.builtin:
         cases, source = builtin_cases(), "builtin-28"
     else:

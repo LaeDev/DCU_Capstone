@@ -68,8 +68,10 @@ def translate_messages(msgs, lang, chat_fn=None):
               "required": ["translations"]}
     body = {"model": L.MODEL,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(texts, ensure_ascii=False)}],
-            "format": schema, "stream": False, "think": False, "keep_alive": "2h",
+            "format": schema, "stream": False, "keep_alive": L.poc2_v2.KEEP_ALIVE,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 4096}}
+    if L.MODEL not in L.poc2_v2._NO_THINK_MODELS:
+        body["think"] = False
     t0 = time.time()
     if chat_fn is not None:
         out = chat_fn("translate_msgs", body, lang)
@@ -79,6 +81,10 @@ def translate_messages(msgs, lang, chat_fn=None):
         for _ in range(3):
             try:
                 r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=180)
+                if r.status_code == 400 and "think" in body and "think" in (getattr(r, "text", "") or "").lower():
+                    L.poc2_v2._NO_THINK_MODELS.add(L.MODEL)
+                    body.pop("think", None)
+                    r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=180)
                 r.raise_for_status()
                 out = json.loads(r.json()["message"]["content"])["translations"]
                 if len(out) != n:
@@ -103,8 +109,10 @@ def translate_plain(texts, lang, chat_fn=None):
               "required": ["translations"]}
     body = {"model": L.MODEL,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(texts, ensure_ascii=False)}],
-            "format": schema, "stream": False, "think": False, "keep_alive": "2h",
+            "format": schema, "stream": False, "keep_alive": L.poc2_v2.KEEP_ALIVE,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048}}
+    if L.MODEL not in L.poc2_v2._NO_THINK_MODELS:
+        body["think"] = False
     t0 = time.time()
     if chat_fn is not None:
         out = chat_fn("translate_plain", body, lang)
@@ -112,6 +120,10 @@ def translate_plain(texts, lang, chat_fn=None):
     for _ in range(2):
         try:
             r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=120)
+            if r.status_code == 400 and "think" in body and "think" in (getattr(r, "text", "") or "").lower():
+                L.poc2_v2._NO_THINK_MODELS.add(L.MODEL)
+                body.pop("think", None)
+                r = requests.post(f"{L.HOST}/api/chat", json=body, timeout=120)
             r.raise_for_status()
             out = json.loads(r.json()["message"]["content"])["translations"]
             if len(out) == n:
@@ -495,12 +507,19 @@ def main(argv=None):
     ap.add_argument("--langs", default="ko,ja,en,zh", help="비교할 목표 언어 목록")
     ap.add_argument("--seeds", default="1", help="쉼표로 구분")
     ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--model", default=None, help="Ollama 모델 이름 (기본 live_card.MODEL)")
+    ap.add_argument("--stratified", type=int, default=0, help="개발 세트에서 주제 대역별 균등 표집 개수 (0=전체)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--root", default=None)
     a = ap.parse_args(argv)
+    if a.model:
+        L.MODEL = a.model
     files, _ = RE.select_files(a.files, a.final, a.root)
     if not files:
         raise SystemExit("평가할 gold 파일이 없습니다. --files 로 지정하세요.")
+    if a.stratified:
+        import run_model_eval as RME
+        files = RME.stratified_dev_files(files, a.stratified)
     convs = [load(f) for f in files]
     langs = [x.strip() for x in a.langs.split(",") if x.strip()]
     seeds = [int(x) for x in a.seeds.split(",") if x.strip()]

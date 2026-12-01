@@ -19,6 +19,7 @@
 import glob
 import json
 import os
+import queue
 import re
 import sqlite3
 import threading
@@ -26,7 +27,7 @@ import time
 
 import requests
 from fastapi import HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -359,7 +360,9 @@ def _latest_summary(prefix):
     found = []
     for p in glob.glob(os.path.join(HERE, "eval_runs", f"{prefix}*", "summary.json")):
         try:
-            found.append((os.path.getmtime(p), os.path.basename(os.path.dirname(p)), json.load(open(p, encoding="utf-8"))))
+            with open(p, encoding="utf-8") as fh:
+                data = json.load(fh)
+            found.append((os.path.getmtime(p), os.path.basename(os.path.dirname(p)), data))
         except (OSError, ValueError):
             pass
     if not found:
@@ -374,6 +377,236 @@ def demo_experiments():
     return {"hedge": _latest_summary("hedge_builtin_") or _latest_summary("hedge_"),
             "translate": _latest_summary("translate_"),
             "topic": _latest_summary("topic_")}
+
+
+# ---- 듀얼 모니터 쇼케이스 동기화 & 실시간 Ollama 스트림 API ----
+SHOWCASE_LOCK = threading.Lock()
+SHOWCASE_SUBS = set()
+SHOWCASE_STATE = {"type": "STATE", "mode": "screensaver", "act": 0, "actTitle": "Screensaver", "elapsedMs": 0, "durationMs": 90000, "ts": 0}
+
+
+def _showcase_broadcast(evt):
+    data = json.dumps(evt, ensure_ascii=False)
+    with SHOWCASE_LOCK:
+        if evt.get("type") != "CONTROL":
+            SHOWCASE_STATE.update(evt)
+        dead = []
+        for q in list(SHOWCASE_SUBS):
+            try:
+                q.put_nowait(data)
+            except queue.Full:
+                dead.append(q)
+        for q in dead:
+            SHOWCASE_SUBS.discard(q)
+
+
+@app.post("/api/demo/showcase/sync")
+async def demo_showcase_sync(req: Request):
+    body = await req.body()
+    if len(body) > MAX_BODY:
+        raise HTTPException(413, "too large")
+    try:
+        evt = json.loads(body)
+    except ValueError:
+        raise HTTPException(400, "bad json")
+    if not isinstance(evt, dict):
+        raise HTTPException(400, "object expected")
+    _showcase_broadcast(evt)
+    return {"ok": True, "subscribers": len(SHOWCASE_SUBS)}
+
+
+@app.get("/api/demo/showcase/state")
+def demo_showcase_state():
+    with SHOWCASE_LOCK:
+        return dict(SHOWCASE_STATE)
+
+
+@app.get("/api/demo/showcase/events")
+def demo_showcase_events():
+    q = queue.Queue(maxsize=128)
+    with SHOWCASE_LOCK:
+        SHOWCASE_SUBS.add(q)
+        snap = json.dumps(SHOWCASE_STATE, ensure_ascii=False)
+
+    def stream():
+        try:
+            yield f"data: {snap}\n\n"
+            while True:
+                try:
+                    msg = q.get(timeout=15)
+                    yield f"data: {msg}\n\n"
+                except queue.Empty:
+                    yield ": ping\n\n"
+        finally:
+            with SHOWCASE_LOCK:
+                SHOWCASE_SUBS.discard(q)
+
+    return StreamingResponse(stream(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+def _load_json_safe(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+@app.get("/api/demo/showcase/bundle")
+def demo_showcase_bundle():
+    """듀얼 모니터 쇼케이스용 통합 번들: 4언어 시나리오 + 실제 규칙 트레이스 + 최신 실측 벤치마크."""
+    bundle = _load_json_safe(os.path.join(HERE, "demo", "showcase_bundle.json")) or {"meta": {}, "benchmarks": {}}
+    bundle.setdefault("meta", {})["model"] = live_card.MODEL
+    bm = bundle.setdefault("benchmarks", {})
+
+    # 최신 다중 모델 비교(models_dev* 우선, 없으면 models_poc*) 자동 주입
+    for pat in ("models_dev*", "models_poc*"):
+        files = sorted(glob.glob(os.path.join(HERE, "eval_runs", pat, "models.json")), key=os.path.getmtime, reverse=True)
+        if files:
+            mj = _load_json_safe(files[0])
+            if mj and mj.get("rows"):
+                bm["models_source"] = mj.get("meta", {}).get("source", pat)
+                bm["models"] = [
+                    {
+                        "model": r["model"],
+                        "vram_gb": (r.get("ps") or {}).get("vram_gb"),
+                        "gpu_pct": (r.get("ps") or {}).get("gpu_pct"),
+                        "succeeded": r.get("succeeded"),
+                        "attempted": r.get("attempted"),
+                        **{k: (r.get("overall") or {}).get(k, {}).get("mean")
+                           for k in ("status_acc", "critical_mislabel", "hedge_confirmed", "recall", "type_acc", "person_acc", "seconds")},
+                    }
+                    for r in mj["rows"] if r.get("overall")
+                ]
+                break
+
+    # 최신 규칙 절제 결과 자동 주입
+    ab_files = sorted(glob.glob(os.path.join(HERE, "eval_runs", "ablation_*", "ablation_rules.json")), key=os.path.getmtime, reverse=True)
+    if ab_files:
+        aj = _load_json_safe(ab_files[0])
+        if aj and aj.get("rows"):
+            bm["rule_ablation_model"] = aj.get("meta", {}).get("model")
+            bm["rule_ablation"] = [
+                {"condition": r["condition"],
+                 **{k: (r.get("overall") or {}).get(k, {}).get("mean")
+                    for k in ("status_acc", "critical_mislabel", "hedge_confirmed", "recall")}}
+                for r in aj["rows"] if r.get("overall")
+            ]
+
+    tr = _latest_summary("translate_")
+    if tr and tr.get("summary"):
+        bm["translate"] = tr["summary"].get("overall")
+    hg = _latest_summary("hedge_builtin_")
+    if hg and hg.get("summary"):
+        bm["hedge_summary"] = hg["summary"]
+    pt = _latest_summary("poc_think_")
+    if pt and pt.get("summary"):
+        ov = pt["summary"].get("overall") or {}
+        bm["poc_think"] = {
+            "model": (pt.get("meta") or {}).get("model"),
+            "think": True,
+            "status_acc": (ov.get("status_acc") or {}).get("mean"),
+            "critical": (ov.get("critical_mislabel") or {}).get("mean"),
+            "hedge_confirmed": (ov.get("hedge_confirmed") or {}).get("mean"),
+            "recall": (ov.get("recall") or {}).get("mean"),
+            "person_acc": (ov.get("person_acc") or {}).get("mean"),
+            "seconds": (ov.get("seconds") or {}).get("mean"),
+            "seeds": (pt.get("meta") or {}).get("seeds"),
+            "n_items": pt["summary"].get("gold_items"),
+            "n_scenarios": pt["summary"].get("n_scenarios"),
+        }
+    return bundle
+
+
+LIVE_STREAM_LOCK = threading.Lock()
+
+
+@app.post("/api/demo/showcase/live-stream")
+def demo_showcase_live_stream():
+    """실제 로컬 Ollama로 쇼케이스 대화를 실시간 스트리밍(thinking + JSON 토큰 + 규칙 엔진 로그)한다.
+    이미 실행 중이면 409 Conflict로 거절하고, 락 획득·해제는 제너레이터 내부 try/finally로 묶어 누수를 막는다."""
+    if LIVE_STREAM_LOCK.locked():
+        return JSONResponse({"detail": "live-stream already running"}, status_code=409)
+    bundle = _load_json_safe(os.path.join(HERE, "demo", "showcase_bundle.json")) or {}
+    scen = bundle.get("scenario") or {}
+    parts = scen.get("participants", {})
+    win = scen.get("messages", [])
+    conv = {"participants": parts,
+            "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
+
+    def gen():
+        def send(obj):
+            return f"data: {json.dumps(obj, ensure_ascii=False)}\n\n"
+
+        if not LIVE_STREAM_LOCK.acquire(blocking=False):
+            yield send({"type": "error", "message": "live-stream already running"})
+            return
+        t0 = time.time()
+        resp = None
+        try:
+            yield send({"type": "start", "model": live_card.MODEL, "think": True, "messages": len(win), "ts": t0})
+            prompt = live_card.build_prompt(conv)
+            sys_msg = live_card.SYSTEM_V3 + live_card.poc2_v2.THINK_BRIEF
+            body = {
+                "model": live_card.MODEL,
+                "messages": [{"role": "system", "content": sys_msg}, {"role": "user", "content": prompt}],
+                "format": live_card.Result3.model_json_schema(),
+                "stream": True,
+                "keep_alive": live_card.poc2_v2.KEEP_ALIVE,
+                "options": {"temperature": 0, "seed": 1, "num_ctx": 8192, "num_predict": 4096},
+            }
+            if live_card.MODEL not in live_card.poc2_v2._NO_THINK_MODELS:
+                body["think"] = True
+            raw_parts = []
+            with LLM_LOCK:
+                resp = requests.post(f"{live_card.HOST}/api/chat", json=body, stream=True, timeout=180)
+                if resp.status_code == 400 and "think" in body:
+                    resp.close()
+                    live_card.poc2_v2._NO_THINK_MODELS.add(live_card.MODEL)
+                    body.pop("think", None)
+                    resp = requests.post(f"{live_card.HOST}/api/chat", json=body, stream=True, timeout=180)
+                resp.raise_for_status()
+                for line in resp.iter_lines(decode_unicode=True):
+                    if not line:
+                        continue
+                    chunk = json.loads(line)
+                    msg = chunk.get("message") or {}
+                    if msg.get("thinking"):
+                        yield send({"type": "think", "text": msg["thinking"]})
+                    if msg.get("content"):
+                        raw_parts.append(msg["content"])
+                        yield send({"type": "token", "text": msg["content"]})
+                    if chunk.get("done"):
+                        yield send({"type": "llm_done", "seconds": round(time.time() - t0, 2),
+                                    "eval_count": chunk.get("eval_count"), "prompt_eval_count": chunk.get("prompt_eval_count")})
+            raw = "".join(raw_parts)
+            items = [live_card.Item(**it.model_dump()) for it in live_card.Result3.model_validate_json(raw).items]
+            ids = {m["id"] for m in win}
+            for it in items:
+                it.evidence_ids = [e for e in it.evidence_ids if e in ids]
+            rules_log = live_card.apply_rules(items, conv)
+            rules_log += live_card.card_rules(items, win)
+            items = live_card.dedup_and_align(items, win)
+            for name, lang in parts.items():
+                for uq in live_card.unanswered_to(win, name, lang if lang in live_card.UNANSWERED else "en"):
+                    rules_log.append(f"UNANSWERED #{uq['evidence'][0]}: {name} 미답 질문 복구")
+            for rl in rules_log:
+                yield send({"type": "rule", "line": rl})
+            yield send({"type": "done", "items": [it.model_dump() for it in items], "rules_log": rules_log,
+                        "seconds": round(time.time() - t0, 2)})
+        except Exception as e:  # noqa: BLE001
+            yield send({"type": "error", "message": str(e)[:300]})
+        finally:
+            if resp is not None:
+                try:
+                    resp.close()
+                except Exception:  # noqa: BLE001
+                    pass
+            LIVE_STREAM_LOCK.release()
+
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 app.mount("/demo", StaticFiles(directory=os.path.join(HERE, "demo"), html=True), name="demo")

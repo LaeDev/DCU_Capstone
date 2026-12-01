@@ -16,6 +16,7 @@ from collections import Counter
 
 import requests
 
+import poc2_v2
 from poc2_extract import Item, build_prompt
 from poc2_v2 import SYSTEM_V3, Result3, apply_rules, call_ollama
 
@@ -54,16 +55,29 @@ def hedge_phrases(text):
     return [m.group(0) for m in HEDGE.finditer(text)]
 
 
-# Patterns for status rules R4-R9. Label guide: tie=미결, only uncertain replies=미결, hedge reply=확인 필요, explicit postponement=보류, explicit acceptance=확정
-TIE = re.compile(r"(?<![\d:])(\d+)\s*[:\-–]\s*\1(?![\d:])|\btied?\b|동률|同数|引き分け|平票|打平", re.I)
-UNCERTAIN = re.compile(r"たぶん|多分|かも|\bmaybe\b|\bprobably\b|\bperhaps\b|\bI guess\b|아마|也许|大概|可能", re.I)
+# Patterns for status rules R4-R13. Label guide: tie=미결, only uncertain replies=미결, hedge reply=확인 필요, explicit postponement=보류, explicit acceptance=확정
+TIE = re.compile(r"(?<![\d:])(\d+)\s*(?:[:\-–対대]|to|vs\.?)\s*\1(?![\d:])|\btied?\b|동률|同数|引き分け|平票|打平", re.I)
+UNCERTAIN = re.compile(r"たぶん|多分|かも|\bmaybe\b|\bprobably\b|\bperhaps\b|\bI guess\b|\bidk\b|\bnot sure\b|아마|글쎄|모르겠|也许|大概|可能|不确定|说不准", re.I)
 # zh: bare 确定 also means 'are you sure?', so only the settled forms count
 CONFIRM_WORD = re.compile(r"확정|confirmed|\bagreed\b|決定|確定|決まり|确定了|定了|就这么定|决定了", re.I)
 # zh: 再说吧 after a time word (以后/回头/改天/下次/晚点再说吧) is a postponement, not a hedge
-HEDGE_REPLY = re.compile(r"検討(?:します|しておきます|させて)|善処します|考えておきます|we'?ll see|let me think|i'?ll think about|생각해 ?볼게|검토해 ?볼게"
-                         r"|考虑(?:一下|考虑|看看|的)|研究(?:一下|研究)|再看看|(?<![后头天次点])再说吧|看情况", re.I)
-POSTPONE = re.compile(r"circle back|(?:decide|talk|discuss)\w* (?:\w+ )?later|나중에 (?:정|얘기|다시)|다음에 다시|[월화수목금토일]요일에 다시|改めて|後で決め"
-                      r"|(?:以后|回头|改天|下次|晚点)再(?:说|定|决定|讨论|聊)|周[一二三四五六日天]再", re.I)
+HEDGE_REPLY = re.compile(r"検討(?:します|しておきます|させて)|善処します|考えて(?:おきます|みます)|前向きに考え|行けたら行く|調整してみ"
+                         r"|we'?ll see|let me think|i'?ll think about|get back to you|let you know later|hard to say|see how"
+                         r"|생각해 ?볼게|검토해 ?볼게|일단\s*보고|상황\s*(?:좀\s*)?보고"
+                         r"|考虑(?:一下|考虑|看看|的)|研究(?:一下|研究)|再看看|(?<![后头天次点周月])再说吧|看情况", re.I)
+POSTPONE = re.compile(r"circle back|park (?:that|it|this)|put (?:that|it|this) on hold"
+                      r"|(?:decide|talk|discuss|revisit|figure out)(?:\s+\w+){0,4}\s+(?:later|tomorrow|next week|next month|on (?:mon|tue|wed|thu|fri|sat|sun)\w*)"
+                      r"|나중에\s*(?:정|얘기|다시|결정|논의)|(?:다음에|내일|모레|다음\s*주에?|담주에?|이번\s*주에?|주말에?|추후에?|[월화수목금토일]요일에)\s*다시|일단\s*보류"
+                      r"|改めて|後で決め|(?:明日|来週|来月|次回|今度).{0,6}(?:決め|話し|相談|確認)|持ち越し"
+                      r"|(?:以后|回头|改天|下次|晚点|明天|后天|下周|下个月|之后|过几天)再(?:说|定|决定|讨论|聊|看)|周[一二三四五六日天]再", re.I)
+CONDITIONAL = re.compile(r"가능하면|시간\s*되면|여건\s*되면|상황\s*봐서|될\s*수도|할\s*수\s*있으면"
+                         r"|できれば|行けたら|可能なら|都合がつけば|間に合えば|できたら"
+                         r"|\bif I can\b|\bif possible\b|\bdepends on\b|\bassuming\b|\bI'?ll try\b|\bhopefully\b"
+                         r"|如果可以|如果能|尽量|争取|有空的话|方便的话", re.I)
+REFUSAL = re.compile(r"못\s*(?:갈|할|가|하|참석)|어려울\s*것|어렵겠|어려워|힘들\s*것|힘들어|안\s*될\s*것|패스할|취소(?:하|해|됐|되었)"
+                     r"|無理|難しい|難しそう|行けない|行けません|できない|できません|厳し(?:い|そう)|キャンセル|参加できな"
+                     r"|\bcan'?t\s+(?:make|do|attend|join|go)\b|\bcannot\s+(?:make|do|attend|join|go)\b|\bunable to\b|\bwon'?t be able\b|\bnot available\b|\bhave to pass\b|\bcancel(?:led|ed)?\b"
+                     r"|去不了|来不了|做不了|参加不了|没办法|没法|不行|取消|抽不开身", re.I)
 SOCIAL = re.compile(r"밥|ご飯|飯|coffee|drinks?\b|lunch|dinner|吃饭|吃个饭|喝咖啡|喝一杯|喝酒", re.I)  # social chit-chat ('let's grab a meal sometime') is not an item
 FILLER = re.compile(r"^\s*(?:brb|lol|lmao|haha+|sure,?\s*sometime!?|ㅋ+|ㅎ+|ㅇㅇ|ㄷㄷ|草+|笑+|哈哈+|嗯+)\s*[!?.~]*\s*$", re.I)
 # zh: 我来 but not 我来不了 (can't come); 我会 but not 我会考虑 (hedge)
@@ -166,18 +180,53 @@ def card_rules(items, win):
         if it.status in ("보류", "확정") and not confirmed_word and any(TIE.search(m["text"]) for m in ms):
             log.append(f"R4 item{n}: 동률 표현 -> {it.status} -> 미결")
             it.status = "미결"
-        # R5 only uncertain replies ('maybe') and no explicit confirm word -> 미결
-        elif it.status == "확정" and it.type != "task" and not confirmed_word and any(UNCERTAIN.search(m["text"]) for m in ms[1:]):
-            log.append(f"R5 item{n}: 불확실한 반응뿐 -> 미결")
-            it.status = "미결"
-        # R8 the person asked explicitly accepts -> task 확정 (never override '확인 필요' or accept hedged/uncertain/postponed replies)
+        # R5 only uncertain replies ('maybe', 'idk', '아마', '不确定') and no explicit confirm word/solid commit -> 미결
+        elif it.status == "확정" and not confirmed_word and any(UNCERTAIN.search(m["text"]) for m in ms[1:]):
+            has_solid = any(COMMIT.search(m["text"]) and not UNCERTAIN.search(m["text"]) and not HEDGE_REPLY.search(m["text"]) for m in ms[1:])
+            if it.type != "task" or not has_solid:
+                log.append(f"R5 item{n}: 불확실한 반응뿐 -> 미결")
+                it.status = "미결"
+        # R2c decision consensus guard: proposal + single light reaction (2 speakers, 2 msgs) or question-ending reply without CONFIRM_WORD -> 미결
+        if it.type == "decision" and it.status == "확정" and not confirmed_word:
+            who = {m["user"] for m in ms}
+            last_txt = ms[-1]["text"]
+            if (len(who) == 2 and len(ms) == 2 and ASKING.search(ms[0]["text"])) or (len(ms) >= 2 and ("?" in last_txt or "？" in last_txt)):
+                log.append(f"R2c item{n}: 결정에 명시적 2인 이상 동의 부족(단독 호응/반문) -> 미결")
+                it.status = "미결"
+        # R7b wide-item tail postponement: explicit postponement in last 2 messages without confirm/tie -> 보류
+        if it.status in ("미결", "확정") and len(ms) >= 4 and not confirmed_word and not any(TIE.search(m["text"]) for m in ms):
+            if any(POSTPONE.search(m["text"]) for m in ms[-2:]):
+                log.append(f"R7 item{n}: 후반 연기 표현 -> {it.status} -> 보류")
+                it.status = "보류"
+        # R11 conditional/tentative reply without explicit confirm/solid commit -> 미결
+        if it.status == "확정" and not confirmed_word:
+            replies = ms[1:] if len(ms) >= 2 else ms
+            has_cond = any(CONDITIONAL.search(m["text"]) for m in replies)
+            has_solid = any(COMMIT.search(m["text"]) and not CONDITIONAL.search(m["text"]) and not HEDGE.search(m["text"]) and not UNCERTAIN.search(m["text"]) for m in replies)
+            if has_cond and not has_solid:
+                log.append(f"R11 item{n}: 조건부·잠정 표현 -> 미결")
+                it.status = "미결"
+        # R12 refusal/unable/cancellation in tail or by task owner without explicit confirm -> 미결
+        if it.status == "확정" and not confirmed_word:
+            owner_ref = bool(it.type == "task" and it.owner and any(m["user"].lower() == it.owner.lower() and REFUSAL.search(m["text"]) and not COMMIT.search(m["text"]) for m in ms))
+            tail_ref = bool(len(ms) >= 2 and REFUSAL.search(ms[-1]["text"]) and not COMMIT.search(ms[-1]["text"]))
+            if owner_ref or tail_ref:
+                log.append(f"R12 item{n}: 거절·불가 표현 -> 미결")
+                it.status = "미결"
+        # R13 reply_to target recovery for question items with empty target_users
+        if it.type == "question" and not it.target_users:
+            rt = ms[0].get("reply_to")
+            if rt in by_id and by_id[rt]["user"] != ms[0]["user"]:
+                it.target_users = [by_id[rt]["user"]]
+                log.append(f"R13 item{n}: reply_to 대상 복구 -> {it.target_users}")
+        # R8 the person asked explicitly accepts -> task 확정 (never override '확인 필요' or accept hedged/uncertain/postponed/conditional/refusal replies)
         if it.status not in ("확정", "확인 필요") and it.type in ("question", "task"):
             asker = ms[0]["user"]
             expected = {u.lower() for u in it.target_users if u} | ({it.owner.lower()} if it.owner else set())
             expected.discard(asker.lower())
             ok = next((m for m in ms[1:] if m["user"] != asker and (not expected or m["user"].lower() in expected)
                        and COMMIT.search(m["text"])
-                       and not (HEDGE.search(m["text"]) or HEDGE_REPLY.search(m["text"]) or UNCERTAIN.search(m["text"]) or POSTPONE.search(m["text"]))), None)
+                       and not (HEDGE.search(m["text"]) or HEDGE_REPLY.search(m["text"]) or UNCERTAIN.search(m["text"]) or POSTPONE.search(m["text"]) or CONDITIONAL.search(m["text"]) or REFUSAL.search(m["text"]))), None)
             if ok is not None:
                 log.append(f"R8 item{n}: {ok['user']}의 수락 -> task 확정")
                 it.type, it.status, it.owner = "task", "확정", ok["user"]
@@ -383,19 +432,8 @@ def _merge_adjacent_same_summary(items, win):
     return merged
 
 
-def extract(win, parts, seed=0, temperature=0, raw_out=None):
-    """raw_out: 리스트를 주면 모델 원문 응답을 담아 준다(평가 기록용). seed·temperature 기본값은 카드와 같다(0, 0)."""
-    conv = {"participants": parts, "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
-    t = time.time()
-    raw, _, _ = call_ollama(MODEL, SYSTEM_V3, build_prompt(conv), HOST, seed, Result3, temperature)
-    if raw_out is not None:
-        raw_out.append(raw)
-    items = [Item(**it.model_dump()) for it in Result3.model_validate_json(raw).items]
-    ids = {m["id"] for m in win}
-    for it in items:  # 대화에 없는 메시지 id를 근거로 대면 버린다
-        it.evidence_ids = [e for e in it.evidence_ids if e in ids]
-    rules_log = apply_rules(items, conv)  # R1 근거 없는 확정, R2 발화자 1명뿐인 결정·질문의 확정 -> 미결, R3 호칭·음차 정규화
-    rules_log += card_rules(items, win)  # R2b, R4-R10: label guide (eval_data/README.md) + 근거 범위 좁히기
+def dedup_and_align(items, win):
+    """중복 항목 정리, 인접 동일 요약 병합, 상태-문장 어긋남 교정."""
     seen, uniq = set(), []
     for it in items:  # 같은 항목 중복 제거
         key = (it.type, it.status, tuple(sorted(it.evidence_ids)), it.summary.strip())
@@ -414,6 +452,23 @@ def extract(win, parts, seed=0, temperature=0, raw_out=None):
                                       and not it.target_users and it.evidence_ids[0] in confirmed_word_ids)]
     for it in uniq:
         it.summary = align_summary(it.summary, it.status)
+    return uniq
+
+
+def extract(win, parts, seed=0, temperature=0, raw_out=None):
+    """raw_out: 리스트를 주면 모델 원문 응답을 담아 준다(평가 기록용). seed·temperature 기본값은 카드와 같다(0, 0)."""
+    conv = {"participants": parts, "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
+    t = time.time()
+    raw, _, _ = call_ollama(MODEL, SYSTEM_V3, build_prompt(conv), HOST, seed, Result3, temperature)
+    if raw_out is not None:
+        raw_out.append(raw)
+    items = [Item(**it.model_dump()) for it in Result3.model_validate_json(raw).items]
+    ids = {m["id"] for m in win}
+    for it in items:  # 대화에 없는 메시지 id를 근거로 대면 버린다
+        it.evidence_ids = [e for e in it.evidence_ids if e in ids]
+    rules_log = apply_rules(items, conv)  # R1 근거 없는 확정, R2 발화자 1명뿐인 결정·질문의 확정 -> 미결, R3 호칭·음차 정규화
+    rules_log += card_rules(items, win)  # R2b/R2c, R4-R13: label guide + 근거 범위 좁히기
+    uniq = dedup_and_align(items, win)
     return uniq, round(time.time() - t, 1), rules_log
 
 
@@ -541,12 +596,18 @@ def translate(texts, lang, names=(), context=(), statuses=None):
     schema = {"type": "object", "properties": {"translations": {"type": "array", "items": {"type": "string"}, "minItems": n, "maxItems": n}},
               "required": ["translations"]}
     body = {"model": MODEL, "messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-            "format": schema, "stream": False, "think": False, "keep_alive": "2h",
+            "format": schema, "stream": False, "keep_alive": poc2_v2.KEEP_ALIVE,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048}}
+    if MODEL not in poc2_v2._NO_THINK_MODELS:
+        body["think"] = False
     t, err = time.time(), None
     for _ in range(3):  # Ollama 실행기 오류·개수 불일치 시 최대 3회 시도
         try:
-            r = requests.post(f"{HOST}/api/chat", json=body, timeout=120)
+            r = requests.post(f"{HOST}/api/chat", json=body, timeout=max(120, poc2_v2.TIMEOUT))
+            if r.status_code == 400 and "think" in body and "think" in (getattr(r, "text", "") or "").lower():
+                poc2_v2._NO_THINK_MODELS.add(MODEL)
+                body.pop("think", None)
+                r = requests.post(f"{HOST}/api/chat", json=body, timeout=max(120, poc2_v2.TIMEOUT))
             r.raise_for_status()
             out = json.loads(r.json()["message"]["content"])["translations"]
             if len(out) != n:

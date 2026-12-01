@@ -1,0 +1,6485 @@
+{
+  "meta": {
+    "model": "qwen3:8b",
+    "gpu": "RTX 4060 Laptop 8GB",
+    "duration_sec": 90,
+    "updated_at": "2026-12-01",
+    "recorded_at": "2026-12-01 09:02:44",
+    "recorded_seconds": 25.77,
+    "is_real_recording": true
+  },
+  "scenario": {
+    "title": "글로벌 캡스톤 발표 준비방 (한·일·영·중 4언어)",
+    "group_id": "showcase_capstone_4lang",
+    "participants": {
+      "서준": "ko",
+      "Aya": "ja",
+      "Chris": "en",
+      "Mei": "zh"
+    },
+    "messages": [
+      {
+        "id": 1,
+        "user": "서준",
+        "lang": "ko",
+        "text": "다들 이번 주 쇼케이스 부스 예산 1인 45만 원으로 맞출까요?",
+        "reply_to": null,
+        "hedges": [],
+        "tag": "proposal"
+      },
+      {
+        "id": 2,
+        "user": "Chris",
+        "lang": "en",
+        "text": "450k won per person works for me!",
+        "reply_to": 1,
+        "hedges": [],
+        "tag": "agree"
+      },
+      {
+        "id": 3,
+        "user": "Aya",
+        "lang": "ja",
+        "text": "私も45万ウォンで賛成です。",
+        "reply_to": 1,
+        "hedges": [],
+        "tag": "agree"
+      },
+      {
+        "id": 4,
+        "user": "Mei",
+        "lang": "zh",
+        "text": "好的，那就这么定了！每人45万韩元 ✅",
+        "reply_to": 1,
+        "hedges": [],
+        "tag": "confirm"
+      },
+      {
+        "id": 5,
+        "user": "Chris",
+        "lang": "en",
+        "text": "Should we print flyers in A4 or B5? I vote A4.",
+        "reply_to": null,
+        "hedges": [],
+        "tag": "proposal"
+      },
+      {
+        "id": 6,
+        "user": "Mei",
+        "lang": "zh",
+        "text": "我觉得B5更方便带走",
+        "reply_to": 5,
+        "hedges": [],
+        "tag": "vote"
+      },
+      {
+        "id": 7,
+        "user": "서준",
+        "lang": "ko",
+        "text": "저도 A4가 보기 편할 듯요",
+        "reply_to": 5,
+        "hedges": [],
+        "tag": "vote"
+      },
+      {
+        "id": 8,
+        "user": "Aya",
+        "lang": "ja",
+        "text": "私はB5派かな…いま2対2ですね😅",
+        "reply_to": 5,
+        "hedges": [],
+        "tag": "tie"
+      },
+      {
+        "id": 9,
+        "user": "Chris",
+        "lang": "en",
+        "text": "Aya, could you also send the final slide template tonight?",
+        "reply_to": null,
+        "hedges": [],
+        "tag": "ask"
+      },
+      {
+        "id": 10,
+        "user": "Aya",
+        "lang": "ja",
+        "text": "うーん、今週ちょっと立て込んでて…前向きに検討します！",
+        "reply_to": 9,
+        "hedges": [
+          "前向きに検討します"
+        ],
+        "tag": "hedge"
+      },
+      {
+        "id": 11,
+        "user": "서준",
+        "lang": "ko",
+        "text": "Mei, 중국어 데모 자막 감수 내일까지 맡아 줄 수 있어요?",
+        "reply_to": null,
+        "hedges": [],
+        "tag": "ask"
+      },
+      {
+        "id": 12,
+        "user": "Mei",
+        "lang": "zh",
+        "text": "我考虑一下，回头看下课表",
+        "reply_to": 11,
+        "hedges": [
+          "我考虑一下"
+        ],
+        "tag": "hedge"
+      },
+      {
+        "id": 13,
+        "user": "Chris",
+        "lang": "en",
+        "text": "서준, can you book Seminar Room 302 for the rehearsal?",
+        "reply_to": null,
+        "hedges": [],
+        "tag": "ask"
+      },
+      {
+        "id": 14,
+        "user": "Aya",
+        "lang": "ja",
+        "text": "発表スクリプトの最終整理は私がまとめます！明日送ります。",
+        "reply_to": null,
+        "hedges": [],
+        "tag": "commit"
+      },
+      {
+        "id": 15,
+        "user": "Mei",
+        "lang": "zh",
+        "text": "对了，庆功宴(뒤풀이)的餐厅定在哪儿？",
+        "reply_to": null,
+        "hedges": [],
+        "tag": "proposal"
+      },
+      {
+        "id": 16,
+        "user": "Chris",
+        "lang": "en",
+        "text": "Let's circle back on the after-party venue on Monday!",
+        "reply_to": 15,
+        "hedges": [
+          "circle back"
+        ],
+        "tag": "postpone"
+      },
+      {
+        "id": 17,
+        "user": "서준",
+        "lang": "ko",
+        "text": "아 그리고 다들 끝나고 다음에 밥 한번 먹어요 ㅎㅎ",
+        "reply_to": null,
+        "hedges": [
+          "다음에 밥 한번"
+        ],
+        "tag": "chitchat"
+      },
+      {
+        "id": 18,
+        "user": "Chris",
+        "lang": "en",
+        "text": "lol sure sometime!",
+        "reply_to": 17,
+        "hedges": [],
+        "tag": "filler"
+      }
+    ]
+  },
+  "llm_trace": {
+    "is_real_recording": true,
+    "recorded_stream": [
+      {
+        "t": 0,
+        "type": "start",
+        "model": "qwen3:8b",
+        "think": true,
+        "messages": 18
+      },
+      {
+        "t": 666,
+        "type": "think",
+        "text": "Okay"
+      },
+      {
+        "t": 688,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 711,
+        "type": "think",
+        "text": " let"
+      },
+      {
+        "t": 734,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 757,
+        "type": "think",
+        "text": " tackle"
+      },
+      {
+        "t": 779,
+        "type": "think",
+        "text": " this"
+      },
+      {
+        "t": 803,
+        "type": "think",
+        "text": " step"
+      },
+      {
+        "t": 826,
+        "type": "think",
+        "text": " by"
+      },
+      {
+        "t": 849,
+        "type": "think",
+        "text": " step"
+      },
+      {
+        "t": 871,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 893,
+        "type": "think",
+        "text": " The"
+      },
+      {
+        "t": 917,
+        "type": "think",
+        "text": " user"
+      },
+      {
+        "t": 939,
+        "type": "think",
+        "text": " wants"
+      },
+      {
+        "t": 962,
+        "type": "think",
+        "text": " me"
+      },
+      {
+        "t": 986,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 1008,
+        "type": "think",
+        "text": " extract"
+      },
+      {
+        "t": 1031,
+        "type": "think",
+        "text": " specific"
+      },
+      {
+        "t": 1054,
+        "type": "think",
+        "text": " items"
+      },
+      {
+        "t": 1076,
+        "type": "think",
+        "text": " from"
+      },
+      {
+        "t": 1101,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 1123,
+        "type": "think",
+        "text": " chat"
+      },
+      {
+        "t": 1146,
+        "type": "think",
+        "text": " conversation"
+      },
+      {
+        "t": 1169,
+        "type": "think",
+        "text": " into"
+      },
+      {
+        "t": 1192,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 1214,
+        "type": "think",
+        "text": " JSON"
+      },
+      {
+        "t": 1238,
+        "type": "think",
+        "text": " format"
+      },
+      {
+        "t": 1261,
+        "type": "think",
+        "text": " based"
+      },
+      {
+        "t": 1286,
+        "type": "think",
+        "text": " on"
+      },
+      {
+        "t": 1307,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 1329,
+        "type": "think",
+        "text": " given"
+      },
+      {
+        "t": 1354,
+        "type": "think",
+        "text": " schema"
+      },
+      {
+        "t": 1376,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 1399,
+        "type": "think",
+        "text": " The"
+      },
+      {
+        "t": 1422,
+        "type": "think",
+        "text": " items"
+      },
+      {
+        "t": 1446,
+        "type": "think",
+        "text": " are"
+      },
+      {
+        "t": 1468,
+        "type": "think",
+        "text": " questions"
+      },
+      {
+        "t": 1492,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 1515,
+        "type": "think",
+        "text": " tasks"
+      },
+      {
+        "t": 1538,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 1561,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 1584,
+        "type": "think",
+        "text": " decisions"
+      },
+      {
+        "t": 1608,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 1631,
+        "type": "think",
+        "text": " I"
+      },
+      {
+        "t": 1655,
+        "type": "think",
+        "text": " need"
+      },
+      {
+        "t": 1677,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 1701,
+        "type": "think",
+        "text": " make"
+      },
+      {
+        "t": 1724,
+        "type": "think",
+        "text": " sure"
+      },
+      {
+        "t": 1750,
+        "type": "think",
+        "text": " I"
+      },
+      {
+        "t": 1775,
+        "type": "think",
+        "text": " follow"
+      },
+      {
+        "t": 1799,
+        "type": "think",
+        "text": " all"
+      },
+      {
+        "t": 1821,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 1844,
+        "type": "think",
+        "text": " guidelines"
+      },
+      {
+        "t": 1866,
+        "type": "think",
+        "text": " provided"
+      },
+      {
+        "t": 1889,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 1912,
+        "type": "think",
+        "text": "First"
+      },
+      {
+        "t": 1935,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 1958,
+        "type": "think",
+        "text": " I"
+      },
+      {
+        "t": 1981,
+        "type": "think",
+        "text": "'ll"
+      },
+      {
+        "t": 2003,
+        "type": "think",
+        "text": " go"
+      },
+      {
+        "t": 2026,
+        "type": "think",
+        "text": " through"
+      },
+      {
+        "t": 2050,
+        "type": "think",
+        "text": " each"
+      },
+      {
+        "t": 2072,
+        "type": "think",
+        "text": " message"
+      },
+      {
+        "t": 2096,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 2119,
+        "type": "think",
+        "text": " identify"
+      },
+      {
+        "t": 2141,
+        "type": "think",
+        "text": " what"
+      },
+      {
+        "t": 2164,
+        "type": "think",
+        "text": " type"
+      },
+      {
+        "t": 2188,
+        "type": "think",
+        "text": " of"
+      },
+      {
+        "t": 2211,
+        "type": "think",
+        "text": " item"
+      },
+      {
+        "t": 2234,
+        "type": "think",
+        "text": " it"
+      },
+      {
+        "t": 2257,
+        "type": "think",
+        "text": " falls"
+      },
+      {
+        "t": 2280,
+        "type": "think",
+        "text": " under"
+      },
+      {
+        "t": 2303,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 2326,
+        "type": "think",
+        "text": " Let"
+      },
+      {
+        "t": 2350,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 2372,
+        "type": "think",
+        "text": " start"
+      },
+      {
+        "t": 2397,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 2419,
+        "type": "think",
+        "text": " message"
+      },
+      {
+        "t": 2444,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 2468,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 2492,
+        "type": "think",
+        "text": ":"
+      },
+      {
+        "t": 2515,
+        "type": "think",
+        "text": " 서"
+      },
+      {
+        "t": 2539,
+        "type": "think",
+        "text": "준"
+      },
+      {
+        "t": 2561,
+        "type": "think",
+        "text": " asks"
+      },
+      {
+        "t": 2583,
+        "type": "think",
+        "text": " if"
+      },
+      {
+        "t": 2609,
+        "type": "think",
+        "text": " everyone"
+      },
+      {
+        "t": 2630,
+        "type": "think",
+        "text": " agrees"
+      },
+      {
+        "t": 2654,
+        "type": "think",
+        "text": " on"
+      },
+      {
+        "t": 2676,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 2700,
+        "type": "think",
+        "text": " budget"
+      },
+      {
+        "t": 2723,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 2746,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 2769,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 2793,
+        "type": "think",
+        "text": " A"
+      },
+      {
+        "t": 2815,
+        "type": "think",
+        "text": "ya"
+      },
+      {
+        "t": 2839,
+        "type": "think",
+        "text": " agree"
+      },
+      {
+        "t": 2862,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 2886,
+        "type": "think",
+        "text": " Mei"
+      },
+      {
+        "t": 2908,
+        "type": "think",
+        "text": " confirms"
+      },
+      {
+        "t": 2932,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 2955,
+        "type": "think",
+        "text": " Since"
+      },
+      {
+        "t": 2978,
+        "type": "think",
+        "text": " there"
+      },
+      {
+        "t": 3001,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 3024,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 3049,
+        "type": "think",
+        "text": " clear"
+      },
+      {
+        "t": 3072,
+        "type": "think",
+        "text": " agreement"
+      },
+      {
+        "t": 3097,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 3120,
+        "type": "think",
+        "text": " this"
+      },
+      {
+        "t": 3143,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 3168,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 3191,
+        "type": "think",
+        "text": " decision"
+      },
+      {
+        "t": 3216,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 3240,
+        "type": "think",
+        "text": " The"
+      },
+      {
+        "t": 3263,
+        "type": "think",
+        "text": " evidence"
+      },
+      {
+        "t": 3288,
+        "type": "think",
+        "text": " IDs"
+      },
+      {
+        "t": 3312,
+        "type": "think",
+        "text": " are"
+      },
+      {
+        "t": 3336,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 3359,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 3384,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 3409,
+        "type": "think",
+        "text": "2"
+      },
+      {
+        "t": 3434,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 3457,
+        "type": "think",
+        "text": "3"
+      },
+      {
+        "t": 3480,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 3504,
+        "type": "think",
+        "text": "4"
+      },
+      {
+        "t": 3527,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 3551,
+        "type": "think",
+        "text": "Next"
+      },
+      {
+        "t": 3574,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 3596,
+        "type": "think",
+        "text": " message"
+      },
+      {
+        "t": 3620,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 3644,
+        "type": "think",
+        "text": "5"
+      },
+      {
+        "t": 3668,
+        "type": "think",
+        "text": ":"
+      },
+      {
+        "t": 3692,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 3717,
+        "type": "think",
+        "text": " asks"
+      },
+      {
+        "t": 3740,
+        "type": "think",
+        "text": " about"
+      },
+      {
+        "t": 3765,
+        "type": "think",
+        "text": " flyer"
+      },
+      {
+        "t": 3789,
+        "type": "think",
+        "text": " size"
+      },
+      {
+        "t": 3814,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 3837,
+        "type": "think",
+        "text": " A"
+      },
+      {
+        "t": 3861,
+        "type": "think",
+        "text": "ya"
+      },
+      {
+        "t": 3886,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 3909,
+        "type": "think",
+        "text": " Mei"
+      },
+      {
+        "t": 3934,
+        "type": "think",
+        "text": " have"
+      },
+      {
+        "t": 3957,
+        "type": "think",
+        "text": " different"
+      },
+      {
+        "t": 3981,
+        "type": "think",
+        "text": " opinions"
+      },
+      {
+        "t": 4004,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 4027,
+        "type": "think",
+        "text": " No"
+      },
+      {
+        "t": 4051,
+        "type": "think",
+        "text": " clear"
+      },
+      {
+        "t": 4073,
+        "type": "think",
+        "text": " decision"
+      },
+      {
+        "t": 4096,
+        "type": "think",
+        "text": " yet"
+      },
+      {
+        "t": 4121,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 4145,
+        "type": "think",
+        "text": " so"
+      },
+      {
+        "t": 4169,
+        "type": "think",
+        "text": " it"
+      },
+      {
+        "t": 4193,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 4216,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 4239,
+        "type": "think",
+        "text": " question"
+      },
+      {
+        "t": 4263,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 4285,
+        "type": "think",
+        "text": " target"
+      },
+      {
+        "t": 4309,
+        "type": "think",
+        "text": " user"
+      },
+      {
+        "t": 4332,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 4356,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 4379,
+        "type": "think",
+        "text": " Evidence"
+      },
+      {
+        "t": 4403,
+        "type": "think",
+        "text": " IDs"
+      },
+      {
+        "t": 4426,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 4450,
+        "type": "think",
+        "text": "5"
+      },
+      {
+        "t": 4472,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 4498,
+        "type": "think",
+        "text": "6"
+      },
+      {
+        "t": 4520,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 4543,
+        "type": "think",
+        "text": "7"
+      },
+      {
+        "t": 4567,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 4595,
+        "type": "think",
+        "text": "8"
+      },
+      {
+        "t": 4619,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 4642,
+        "type": "think",
+        "text": "Message"
+      },
+      {
+        "t": 4665,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 4689,
+        "type": "think",
+        "text": "9"
+      },
+      {
+        "t": 4712,
+        "type": "think",
+        "text": ":"
+      },
+      {
+        "t": 4736,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 4759,
+        "type": "think",
+        "text": " asks"
+      },
+      {
+        "t": 4782,
+        "type": "think",
+        "text": " A"
+      },
+      {
+        "t": 4806,
+        "type": "think",
+        "text": "ya"
+      },
+      {
+        "t": 4828,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 4852,
+        "type": "think",
+        "text": " send"
+      },
+      {
+        "t": 4874,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 4898,
+        "type": "think",
+        "text": " slide"
+      },
+      {
+        "t": 4920,
+        "type": "think",
+        "text": " template"
+      },
+      {
+        "t": 4943,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 4966,
+        "type": "think",
+        "text": " A"
+      },
+      {
+        "t": 4988,
+        "type": "think",
+        "text": "ya"
+      },
+      {
+        "t": 5013,
+        "type": "think",
+        "text": " says"
+      },
+      {
+        "t": 5035,
+        "type": "think",
+        "text": " she"
+      },
+      {
+        "t": 5058,
+        "type": "think",
+        "text": "'ll"
+      },
+      {
+        "t": 5080,
+        "type": "think",
+        "text": " consider"
+      },
+      {
+        "t": 5103,
+        "type": "think",
+        "text": " it"
+      },
+      {
+        "t": 5126,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 5148,
+        "type": "think",
+        "text": " Since"
+      },
+      {
+        "t": 5171,
+        "type": "think",
+        "text": " she"
+      },
+      {
+        "t": 5195,
+        "type": "think",
+        "text": " hasn"
+      },
+      {
+        "t": 5217,
+        "type": "think",
+        "text": "'t"
+      },
+      {
+        "t": 5240,
+        "type": "think",
+        "text": " confirmed"
+      },
+      {
+        "t": 5263,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 5288,
+        "type": "think",
+        "text": " it"
+      },
+      {
+        "t": 5309,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 5332,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 5354,
+        "type": "think",
+        "text": " task"
+      },
+      {
+        "t": 5377,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 5401,
+        "type": "think",
+        "text": " owner"
+      },
+      {
+        "t": 5423,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 5447,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 5469,
+        "type": "think",
+        "text": " target"
+      },
+      {
+        "t": 5492,
+        "type": "think",
+        "text": " user"
+      },
+      {
+        "t": 5516,
+        "type": "think",
+        "text": " A"
+      },
+      {
+        "t": 5538,
+        "type": "think",
+        "text": "ya"
+      },
+      {
+        "t": 5562,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 5586,
+        "type": "think",
+        "text": " Evidence"
+      },
+      {
+        "t": 5608,
+        "type": "think",
+        "text": " IDs"
+      },
+      {
+        "t": 5631,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 5653,
+        "type": "think",
+        "text": "9"
+      },
+      {
+        "t": 5675,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 5700,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 5722,
+        "type": "think",
+        "text": "0"
+      },
+      {
+        "t": 5745,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 5768,
+        "type": "think",
+        "text": "Message"
+      },
+      {
+        "t": 5791,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 5814,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 5836,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 5859,
+        "type": "think",
+        "text": ":"
+      },
+      {
+        "t": 5883,
+        "type": "think",
+        "text": " 서"
+      },
+      {
+        "t": 5905,
+        "type": "think",
+        "text": "준"
+      },
+      {
+        "t": 5928,
+        "type": "think",
+        "text": " asks"
+      },
+      {
+        "t": 5950,
+        "type": "think",
+        "text": " Mei"
+      },
+      {
+        "t": 5972,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 5997,
+        "type": "think",
+        "text": " handle"
+      },
+      {
+        "t": 6018,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 6041,
+        "type": "think",
+        "text": " subtitle"
+      },
+      {
+        "t": 6063,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 6087,
+        "type": "think",
+        "text": " Mei"
+      },
+      {
+        "t": 6110,
+        "type": "think",
+        "text": " says"
+      },
+      {
+        "t": 6132,
+        "type": "think",
+        "text": " she"
+      },
+      {
+        "t": 6155,
+        "type": "think",
+        "text": "'ll"
+      },
+      {
+        "t": 6178,
+        "type": "think",
+        "text": " think"
+      },
+      {
+        "t": 6201,
+        "type": "think",
+        "text": " about"
+      },
+      {
+        "t": 6224,
+        "type": "think",
+        "text": " it"
+      },
+      {
+        "t": 6247,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 6270,
+        "type": "think",
+        "text": " This"
+      },
+      {
+        "t": 6294,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 6316,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 6338,
+        "type": "think",
+        "text": " task"
+      },
+      {
+        "t": 6361,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 6385,
+        "type": "think",
+        "text": " owner"
+      },
+      {
+        "t": 6407,
+        "type": "think",
+        "text": " 서"
+      },
+      {
+        "t": 6430,
+        "type": "think",
+        "text": "준"
+      },
+      {
+        "t": 6452,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 6475,
+        "type": "think",
+        "text": " target"
+      },
+      {
+        "t": 6499,
+        "type": "think",
+        "text": " user"
+      },
+      {
+        "t": 6521,
+        "type": "think",
+        "text": " Mei"
+      },
+      {
+        "t": 6544,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 6567,
+        "type": "think",
+        "text": " Evidence"
+      },
+      {
+        "t": 6590,
+        "type": "think",
+        "text": " IDs"
+      },
+      {
+        "t": 6615,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 6637,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 6660,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 6683,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 6706,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 6729,
+        "type": "think",
+        "text": "2"
+      },
+      {
+        "t": 6751,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 6774,
+        "type": "think",
+        "text": "Message"
+      },
+      {
+        "t": 6798,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 6820,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 6843,
+        "type": "think",
+        "text": "3"
+      },
+      {
+        "t": 6866,
+        "type": "think",
+        "text": ":"
+      },
+      {
+        "t": 6889,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 6913,
+        "type": "think",
+        "text": " asks"
+      },
+      {
+        "t": 6935,
+        "type": "think",
+        "text": " 서"
+      },
+      {
+        "t": 6957,
+        "type": "think",
+        "text": "준"
+      },
+      {
+        "t": 6980,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 7003,
+        "type": "think",
+        "text": " book"
+      },
+      {
+        "t": 7026,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 7049,
+        "type": "think",
+        "text": " room"
+      },
+      {
+        "t": 7071,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 7093,
+        "type": "think",
+        "text": " This"
+      },
+      {
+        "t": 7117,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 7139,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 7163,
+        "type": "think",
+        "text": " task"
+      },
+      {
+        "t": 7186,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 7209,
+        "type": "think",
+        "text": " owner"
+      },
+      {
+        "t": 7231,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 7254,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 7277,
+        "type": "think",
+        "text": " target"
+      },
+      {
+        "t": 7301,
+        "type": "think",
+        "text": " user"
+      },
+      {
+        "t": 7323,
+        "type": "think",
+        "text": " 서"
+      },
+      {
+        "t": 7347,
+        "type": "think",
+        "text": "준"
+      },
+      {
+        "t": 7369,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 7393,
+        "type": "think",
+        "text": " Evidence"
+      },
+      {
+        "t": 7415,
+        "type": "think",
+        "text": " IDs"
+      },
+      {
+        "t": 7438,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 7460,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 7482,
+        "type": "think",
+        "text": "3"
+      },
+      {
+        "t": 7506,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 7530,
+        "type": "think",
+        "text": "Message"
+      },
+      {
+        "t": 7554,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 7576,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 7600,
+        "type": "think",
+        "text": "5"
+      },
+      {
+        "t": 7623,
+        "type": "think",
+        "text": ":"
+      },
+      {
+        "t": 7645,
+        "type": "think",
+        "text": " Mei"
+      },
+      {
+        "t": 7668,
+        "type": "think",
+        "text": " asks"
+      },
+      {
+        "t": 7690,
+        "type": "think",
+        "text": " about"
+      },
+      {
+        "t": 7714,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 7737,
+        "type": "think",
+        "text": " after"
+      },
+      {
+        "t": 7759,
+        "type": "think",
+        "text": "-party"
+      },
+      {
+        "t": 7784,
+        "type": "think",
+        "text": " venue"
+      },
+      {
+        "t": 7807,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 7830,
+        "type": "think",
+        "text": " Chris"
+      },
+      {
+        "t": 7852,
+        "type": "think",
+        "text": " says"
+      },
+      {
+        "t": 7874,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 7898,
+        "type": "think",
+        "text": " discuss"
+      },
+      {
+        "t": 7921,
+        "type": "think",
+        "text": " on"
+      },
+      {
+        "t": 7943,
+        "type": "think",
+        "text": " Monday"
+      },
+      {
+        "t": 7966,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 7989,
+        "type": "think",
+        "text": " This"
+      },
+      {
+        "t": 8013,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 8035,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 8057,
+        "type": "think",
+        "text": " question"
+      },
+      {
+        "t": 8081,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 8103,
+        "type": "think",
+        "text": " target"
+      },
+      {
+        "t": 8126,
+        "type": "think",
+        "text": " user"
+      },
+      {
+        "t": 8148,
+        "type": "think",
+        "text": " Mei"
+      },
+      {
+        "t": 8170,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 8193,
+        "type": "think",
+        "text": " Evidence"
+      },
+      {
+        "t": 8218,
+        "type": "think",
+        "text": " IDs"
+      },
+      {
+        "t": 8239,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 8262,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 8286,
+        "type": "think",
+        "text": "5"
+      },
+      {
+        "t": 8309,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 8332,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 8354,
+        "type": "think",
+        "text": "6"
+      },
+      {
+        "t": 8379,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 8404,
+        "type": "think",
+        "text": "Message"
+      },
+      {
+        "t": 8427,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 8449,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 8472,
+        "type": "think",
+        "text": "7"
+      },
+      {
+        "t": 8497,
+        "type": "think",
+        "text": ":"
+      },
+      {
+        "t": 8519,
+        "type": "think",
+        "text": " 서"
+      },
+      {
+        "t": 8542,
+        "type": "think",
+        "text": "준"
+      },
+      {
+        "t": 8565,
+        "type": "think",
+        "text": " suggests"
+      },
+      {
+        "t": 8590,
+        "type": "think",
+        "text": " dinner"
+      },
+      {
+        "t": 8613,
+        "type": "think",
+        "text": " after"
+      },
+      {
+        "t": 8635,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 8657,
+        "type": "think",
+        "text": " No"
+      },
+      {
+        "t": 8680,
+        "type": "think",
+        "text": " confirmation"
+      },
+      {
+        "t": 8703,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 8727,
+        "type": "think",
+        "text": " so"
+      },
+      {
+        "t": 8749,
+        "type": "think",
+        "text": " it"
+      },
+      {
+        "t": 8772,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 8795,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 8818,
+        "type": "think",
+        "text": " question"
+      },
+      {
+        "t": 8840,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 8863,
+        "type": "think",
+        "text": " target"
+      },
+      {
+        "t": 8887,
+        "type": "think",
+        "text": " user"
+      },
+      {
+        "t": 8910,
+        "type": "think",
+        "text": " 서"
+      },
+      {
+        "t": 8932,
+        "type": "think",
+        "text": "준"
+      },
+      {
+        "t": 8955,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 8978,
+        "type": "think",
+        "text": " Evidence"
+      },
+      {
+        "t": 9002,
+        "type": "think",
+        "text": " IDs"
+      },
+      {
+        "t": 9024,
+        "type": "think",
+        "text": " "
+      },
+      {
+        "t": 9047,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 9069,
+        "type": "think",
+        "text": "7"
+      },
+      {
+        "t": 9094,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 9116,
+        "type": "think",
+        "text": "1"
+      },
+      {
+        "t": 9138,
+        "type": "think",
+        "text": "8"
+      },
+      {
+        "t": 9161,
+        "type": "think",
+        "text": ".\n\n"
+      },
+      {
+        "t": 9184,
+        "type": "think",
+        "text": "I"
+      },
+      {
+        "t": 9208,
+        "type": "think",
+        "text": " need"
+      },
+      {
+        "t": 9231,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 9254,
+        "type": "think",
+        "text": " check"
+      },
+      {
+        "t": 9276,
+        "type": "think",
+        "text": " if"
+      },
+      {
+        "t": 9300,
+        "type": "think",
+        "text": " all"
+      },
+      {
+        "t": 9323,
+        "type": "think",
+        "text": " required"
+      },
+      {
+        "t": 9346,
+        "type": "think",
+        "text": " fields"
+      },
+      {
+        "t": 9369,
+        "type": "think",
+        "text": " are"
+      },
+      {
+        "t": 9393,
+        "type": "think",
+        "text": " present"
+      },
+      {
+        "t": 9416,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 9438,
+        "type": "think",
+        "text": " Each"
+      },
+      {
+        "t": 9462,
+        "type": "think",
+        "text": " item"
+      },
+      {
+        "t": 9485,
+        "type": "think",
+        "text": " must"
+      },
+      {
+        "t": 9507,
+        "type": "think",
+        "text": " have"
+      },
+      {
+        "t": 9531,
+        "type": "think",
+        "text": " evidence"
+      },
+      {
+        "t": 9554,
+        "type": "think",
+        "text": "_ids"
+      },
+      {
+        "t": 9577,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 9601,
+        "type": "think",
+        "text": " and"
+      },
+      {
+        "t": 9624,
+        "type": "think",
+        "text": " tasks"
+      },
+      {
+        "t": 9647,
+        "type": "think",
+        "text": "/questions"
+      },
+      {
+        "t": 9670,
+        "type": "think",
+        "text": " must"
+      },
+      {
+        "t": 9693,
+        "type": "think",
+        "text": " have"
+      },
+      {
+        "t": 9716,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 9739,
+        "type": "think",
+        "text": " respective"
+      },
+      {
+        "t": 9762,
+        "type": "think",
+        "text": " owner"
+      },
+      {
+        "t": 9785,
+        "type": "think",
+        "text": "/target"
+      },
+      {
+        "t": 9808,
+        "type": "think",
+        "text": "_users"
+      },
+      {
+        "t": 9830,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 9853,
+        "type": "think",
+        "text": " Also"
+      },
+      {
+        "t": 9877,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 9900,
+        "type": "think",
+        "text": " states"
+      },
+      {
+        "t": 9923,
+        "type": "think",
+        "text": " like"
+      },
+      {
+        "t": 9946,
+        "type": "think",
+        "text": " confirmed"
+      },
+      {
+        "t": 9968,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 9992,
+        "type": "think",
+        "text": " pending"
+      },
+      {
+        "t": 10015,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 10037,
+        "type": "think",
+        "text": " etc"
+      },
+      {
+        "t": 10060,
+        "type": "think",
+        "text": ".,"
+      },
+      {
+        "t": 10084,
+        "type": "think",
+        "text": " need"
+      },
+      {
+        "t": 10107,
+        "type": "think",
+        "text": " to"
+      },
+      {
+        "t": 10130,
+        "type": "think",
+        "text": " be"
+      },
+      {
+        "t": 10152,
+        "type": "think",
+        "text": " correctly"
+      },
+      {
+        "t": 10175,
+        "type": "think",
+        "text": " assigned"
+      },
+      {
+        "t": 10199,
+        "type": "think",
+        "text": " based"
+      },
+      {
+        "t": 10222,
+        "type": "think",
+        "text": " on"
+      },
+      {
+        "t": 10246,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 10268,
+        "type": "think",
+        "text": " guidelines"
+      },
+      {
+        "t": 10292,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 10316,
+        "type": "think",
+        "text": " For"
+      },
+      {
+        "t": 10338,
+        "type": "think",
+        "text": " example"
+      },
+      {
+        "t": 10361,
+        "type": "think",
+        "text": ","
+      },
+      {
+        "t": 10384,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 10409,
+        "type": "think",
+        "text": " budget"
+      },
+      {
+        "t": 10431,
+        "type": "think",
+        "text": " decision"
+      },
+      {
+        "t": 10454,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 10477,
+        "type": "think",
+        "text": " confirmed"
+      },
+      {
+        "t": 10500,
+        "type": "think",
+        "text": " because"
+      },
+      {
+        "t": 10523,
+        "type": "think",
+        "text": " there"
+      },
+      {
+        "t": 10546,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 10568,
+        "type": "think",
+        "text": " agreement"
+      },
+      {
+        "t": 10592,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 10616,
+        "type": "think",
+        "text": " The"
+      },
+      {
+        "t": 10639,
+        "type": "think",
+        "text": " flyer"
+      },
+      {
+        "t": 10662,
+        "type": "think",
+        "text": " size"
+      },
+      {
+        "t": 10686,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 10708,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 10730,
+        "type": "think",
+        "text": " question"
+      },
+      {
+        "t": 10753,
+        "type": "think",
+        "text": " since"
+      },
+      {
+        "t": 10776,
+        "type": "think",
+        "text": " there"
+      },
+      {
+        "t": 10800,
+        "type": "think",
+        "text": "'s"
+      },
+      {
+        "t": 10822,
+        "type": "think",
+        "text": " no"
+      },
+      {
+        "t": 10846,
+        "type": "think",
+        "text": " consensus"
+      },
+      {
+        "t": 10868,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 10892,
+        "type": "think",
+        "text": " Tasks"
+      },
+      {
+        "t": 10915,
+        "type": "think",
+        "text": " like"
+      },
+      {
+        "t": 10938,
+        "type": "think",
+        "text": " sending"
+      },
+      {
+        "t": 10961,
+        "type": "think",
+        "text": " slides"
+      },
+      {
+        "t": 10985,
+        "type": "think",
+        "text": " are"
+      },
+      {
+        "t": 11007,
+        "type": "think",
+        "text": " pending"
+      },
+      {
+        "t": 11030,
+        "type": "think",
+        "text": " because"
+      },
+      {
+        "t": 11052,
+        "type": "think",
+        "text": " A"
+      },
+      {
+        "t": 11076,
+        "type": "think",
+        "text": "ya"
+      },
+      {
+        "t": 11099,
+        "type": "think",
+        "text": " hasn"
+      },
+      {
+        "t": 11122,
+        "type": "think",
+        "text": "'t"
+      },
+      {
+        "t": 11145,
+        "type": "think",
+        "text": " confirmed"
+      },
+      {
+        "t": 11167,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 11191,
+        "type": "think",
+        "text": " The"
+      },
+      {
+        "t": 11214,
+        "type": "think",
+        "text": " after"
+      },
+      {
+        "t": 11237,
+        "type": "think",
+        "text": "-party"
+      },
+      {
+        "t": 11259,
+        "type": "think",
+        "text": " venue"
+      },
+      {
+        "t": 11284,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 11306,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 11330,
+        "type": "think",
+        "text": " question"
+      },
+      {
+        "t": 11352,
+        "type": "think",
+        "text": " as"
+      },
+      {
+        "t": 11375,
+        "type": "think",
+        "text": " they"
+      },
+      {
+        "t": 11399,
+        "type": "think",
+        "text": "'re"
+      },
+      {
+        "t": 11421,
+        "type": "think",
+        "text": " postpon"
+      },
+      {
+        "t": 11444,
+        "type": "think",
+        "text": "ing"
+      },
+      {
+        "t": 11467,
+        "type": "think",
+        "text": " the"
+      },
+      {
+        "t": 11490,
+        "type": "think",
+        "text": " decision"
+      },
+      {
+        "t": 11514,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 11536,
+        "type": "think",
+        "text": " The"
+      },
+      {
+        "t": 11559,
+        "type": "think",
+        "text": " dinner"
+      },
+      {
+        "t": 11585,
+        "type": "think",
+        "text": " suggestion"
+      },
+      {
+        "t": 11607,
+        "type": "think",
+        "text": " is"
+      },
+      {
+        "t": 11629,
+        "type": "think",
+        "text": " a"
+      },
+      {
+        "t": 11652,
+        "type": "think",
+        "text": " question"
+      },
+      {
+        "t": 11674,
+        "type": "think",
+        "text": " with"
+      },
+      {
+        "t": 11699,
+        "type": "think",
+        "text": " no"
+      },
+      {
+        "t": 11721,
+        "type": "think",
+        "text": " confirmation"
+      },
+      {
+        "t": 11744,
+        "type": "think",
+        "text": "."
+      },
+      {
+        "t": 11766,
+        "type": "think",
+        "text": " I"
+      },
+      {
+        "t": 11791,
+        "type": "think",
+        "text": "'ll"
+      },
+      {
+        "t": 11814,
+        "type": "think",
+        "text": " structure"
+      },
+      {
+        "t": 11836,
+        "type": "think",
+        "text": " each"
+      },
+      {
+        "t": 11859,
+        "type": "think",
+        "text": " item"
+      },
+      {
+        "t": 11884,
+        "type": "think",
+        "text": " accordingly"
+      },
+      {
+        "t": 11906,
+        "type": "think",
+        "text": " in"
+      },
+      {
+        "t": 11929,
+        "type": "think",
+        "text": " JSON"
+      },
+      {
+        "t": 11951,
+        "type": "think",
+        "text": ".\n"
+      },
+      {
+        "t": 12015,
+        "type": "token",
+        "text": "{\n\n"
+      },
+      {
+        "t": 12038,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 12061,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 12085,
+        "type": "token",
+        "text": "items"
+      },
+      {
+        "t": 12107,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 12130,
+        "type": "token",
+        "text": " [\n"
+      },
+      {
+        "t": 12153,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 12175,
+        "type": "token",
+        "text": " {\n"
+      },
+      {
+        "t": 12199,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 12222,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 12245,
+        "type": "token",
+        "text": "type"
+      },
+      {
+        "t": 12267,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 12292,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 12314,
+        "type": "token",
+        "text": "decision"
+      },
+      {
+        "t": 12336,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 12360,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 12384,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 12407,
+        "type": "token",
+        "text": "summary"
+      },
+      {
+        "t": 12429,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 12452,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 12475,
+        "type": "token",
+        "text": "부"
+      },
+      {
+        "t": 12498,
+        "type": "token",
+        "text": "스"
+      },
+      {
+        "t": 12521,
+        "type": "token",
+        "text": " 예산"
+      },
+      {
+        "t": 12544,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 12567,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 12591,
+        "type": "token",
+        "text": "인"
+      },
+      {
+        "t": 12614,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 12636,
+        "type": "token",
+        "text": "4"
+      },
+      {
+        "t": 12659,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 12682,
+        "type": "token",
+        "text": "만"
+      },
+      {
+        "t": 12705,
+        "type": "token",
+        "text": " 원"
+      },
+      {
+        "t": 12728,
+        "type": "token",
+        "text": "으로"
+      },
+      {
+        "t": 12751,
+        "type": "token",
+        "text": " 확"
+      },
+      {
+        "t": 12777,
+        "type": "token",
+        "text": "정"
+      },
+      {
+        "t": 12799,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 12821,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 12843,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 12866,
+        "type": "token",
+        "text": "status"
+      },
+      {
+        "t": 12889,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 12913,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 12936,
+        "type": "token",
+        "text": "확"
+      },
+      {
+        "t": 12959,
+        "type": "token",
+        "text": "정"
+      },
+      {
+        "t": 12983,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 13005,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 13028,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 13069,
+        "type": "token",
+        "text": "owner"
+      },
+      {
+        "t": 13093,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 13116,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 13138,
+        "type": "token",
+        "text": "서"
+      },
+      {
+        "t": 13162,
+        "type": "token",
+        "text": "준"
+      },
+      {
+        "t": 13183,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 13208,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 13230,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 13253,
+        "type": "token",
+        "text": "target"
+      },
+      {
+        "t": 13276,
+        "type": "token",
+        "text": "_users"
+      },
+      {
+        "t": 13300,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 13322,
+        "type": "token",
+        "text": " [\""
+      },
+      {
+        "t": 13345,
+        "type": "token",
+        "text": "Chris"
+      },
+      {
+        "t": 13368,
+        "type": "token",
+        "text": "\","
+      },
+      {
+        "t": 13391,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 13414,
+        "type": "token",
+        "text": "A"
+      },
+      {
+        "t": 13436,
+        "type": "token",
+        "text": "ya"
+      },
+      {
+        "t": 13461,
+        "type": "token",
+        "text": "\","
+      },
+      {
+        "t": 13484,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 13507,
+        "type": "token",
+        "text": "Me"
+      },
+      {
+        "t": 13530,
+        "type": "token",
+        "text": "i"
+      },
+      {
+        "t": 13553,
+        "type": "token",
+        "text": "\"],\n"
+      },
+      {
+        "t": 13576,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 13602,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 13623,
+        "type": "token",
+        "text": "e"
+      },
+      {
+        "t": 13647,
+        "type": "token",
+        "text": "vidence"
+      },
+      {
+        "t": 13669,
+        "type": "token",
+        "text": "_ids"
+      },
+      {
+        "t": 13693,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 13717,
+        "type": "token",
+        "text": " ["
+      },
+      {
+        "t": 13739,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 13762,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 13786,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 13810,
+        "type": "token",
+        "text": "2"
+      },
+      {
+        "t": 13832,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 13854,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 13878,
+        "type": "token",
+        "text": "3"
+      },
+      {
+        "t": 13902,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 13925,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 13947,
+        "type": "token",
+        "text": "4"
+      },
+      {
+        "t": 13993,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 14015,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 14037,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 14085,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 14107,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 14130,
+        "type": "token",
+        "text": "6"
+      },
+      {
+        "t": 14153,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 14176,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 14199,
+        "type": "token",
+        "text": "7"
+      },
+      {
+        "t": 14223,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 14246,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 14268,
+        "type": "token",
+        "text": "8"
+      },
+      {
+        "t": 14314,
+        "type": "token",
+        "text": "],\n"
+      },
+      {
+        "t": 14335,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 14358,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 14405,
+        "type": "token",
+        "text": "con"
+      },
+      {
+        "t": 14447,
+        "type": "token",
+        "text": "fi"
+      },
+      {
+        "t": 14489,
+        "type": "token",
+        "text": "d"
+      },
+      {
+        "t": 14512,
+        "type": "token",
+        "text": "ence"
+      },
+      {
+        "t": 14534,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 14589,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 14612,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 14635,
+        "type": "token",
+        "text": "\n"
+      },
+      {
+        "t": 14657,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 14682,
+        "type": "token",
+        "text": " },\n"
+      },
+      {
+        "t": 14705,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 14728,
+        "type": "token",
+        "text": " {\n"
+      },
+      {
+        "t": 14751,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 14774,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 14797,
+        "type": "token",
+        "text": "type"
+      },
+      {
+        "t": 14820,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 14843,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 14866,
+        "type": "token",
+        "text": "question"
+      },
+      {
+        "t": 14889,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 14912,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 14935,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 14958,
+        "type": "token",
+        "text": "summary"
+      },
+      {
+        "t": 14981,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 15005,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 15029,
+        "type": "token",
+        "text": "플"
+      },
+      {
+        "t": 15051,
+        "type": "token",
+        "text": "라이"
+      },
+      {
+        "t": 15073,
+        "type": "token",
+        "text": "어"
+      },
+      {
+        "t": 15098,
+        "type": "token",
+        "text": " 크"
+      },
+      {
+        "t": 15120,
+        "type": "token",
+        "text": "기"
+      },
+      {
+        "t": 15144,
+        "type": "token",
+        "text": "(A"
+      },
+      {
+        "t": 15166,
+        "type": "token",
+        "text": "4"
+      },
+      {
+        "t": 15191,
+        "type": "token",
+        "text": " vs"
+      },
+      {
+        "t": 15213,
+        "type": "token",
+        "text": " B"
+      },
+      {
+        "t": 15236,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 15259,
+        "type": "token",
+        "text": ")"
+      },
+      {
+        "t": 15283,
+        "type": "token",
+        "text": " 결정"
+      },
+      {
+        "t": 15307,
+        "type": "token",
+        "text": " 요청"
+      },
+      {
+        "t": 15329,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 15352,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 15375,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 15400,
+        "type": "token",
+        "text": "status"
+      },
+      {
+        "t": 15422,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 15446,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 15468,
+        "type": "token",
+        "text": "미"
+      },
+      {
+        "t": 15492,
+        "type": "token",
+        "text": "결"
+      },
+      {
+        "t": 15515,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 15538,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 15562,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 15606,
+        "type": "token",
+        "text": "owner"
+      },
+      {
+        "t": 15629,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 15651,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 15674,
+        "type": "token",
+        "text": "Chris"
+      },
+      {
+        "t": 15698,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 15724,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 15748,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 15770,
+        "type": "token",
+        "text": "target"
+      },
+      {
+        "t": 15796,
+        "type": "token",
+        "text": "_users"
+      },
+      {
+        "t": 15818,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 15844,
+        "type": "token",
+        "text": " [\""
+      },
+      {
+        "t": 15868,
+        "type": "token",
+        "text": "A"
+      },
+      {
+        "t": 15892,
+        "type": "token",
+        "text": "ya"
+      },
+      {
+        "t": 15914,
+        "type": "token",
+        "text": "\","
+      },
+      {
+        "t": 15937,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 15961,
+        "type": "token",
+        "text": "Me"
+      },
+      {
+        "t": 15983,
+        "type": "token",
+        "text": "i"
+      },
+      {
+        "t": 16007,
+        "type": "token",
+        "text": "\"],\n"
+      },
+      {
+        "t": 16030,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 16052,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 16076,
+        "type": "token",
+        "text": "e"
+      },
+      {
+        "t": 16099,
+        "type": "token",
+        "text": "vidence"
+      },
+      {
+        "t": 16122,
+        "type": "token",
+        "text": "_ids"
+      },
+      {
+        "t": 16145,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 16168,
+        "type": "token",
+        "text": " ["
+      },
+      {
+        "t": 16192,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 16216,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 16238,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 16262,
+        "type": "token",
+        "text": "6"
+      },
+      {
+        "t": 16286,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 16308,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 16331,
+        "type": "token",
+        "text": "7"
+      },
+      {
+        "t": 16354,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 16377,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 16401,
+        "type": "token",
+        "text": "8"
+      },
+      {
+        "t": 16424,
+        "type": "token",
+        "text": "],\n"
+      },
+      {
+        "t": 16447,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 16470,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 16494,
+        "type": "token",
+        "text": "con"
+      },
+      {
+        "t": 16516,
+        "type": "token",
+        "text": "fi"
+      },
+      {
+        "t": 16570,
+        "type": "token",
+        "text": "d"
+      },
+      {
+        "t": 16595,
+        "type": "token",
+        "text": "ence"
+      },
+      {
+        "t": 16618,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 16640,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 16664,
+        "type": "token",
+        "text": "0"
+      },
+      {
+        "t": 16688,
+        "type": "token",
+        "text": "."
+      },
+      {
+        "t": 16711,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 16733,
+        "type": "token",
+        "text": "\n"
+      },
+      {
+        "t": 16756,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 16779,
+        "type": "token",
+        "text": " },\n"
+      },
+      {
+        "t": 16801,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 16825,
+        "type": "token",
+        "text": " {\n"
+      },
+      {
+        "t": 16848,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 16870,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 16895,
+        "type": "token",
+        "text": "type"
+      },
+      {
+        "t": 16918,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 16941,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 16963,
+        "type": "token",
+        "text": "task"
+      },
+      {
+        "t": 16988,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 17011,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 17034,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 17057,
+        "type": "token",
+        "text": "summary"
+      },
+      {
+        "t": 17080,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 17103,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 17126,
+        "type": "token",
+        "text": "최"
+      },
+      {
+        "t": 17148,
+        "type": "token",
+        "text": "종"
+      },
+      {
+        "t": 17196,
+        "type": "token",
+        "text": " 슬"
+      },
+      {
+        "t": 17218,
+        "type": "token",
+        "text": "라이"
+      },
+      {
+        "t": 17241,
+        "type": "token",
+        "text": "드"
+      },
+      {
+        "t": 17312,
+        "type": "token",
+        "text": " 템"
+      },
+      {
+        "t": 17334,
+        "type": "token",
+        "text": "플"
+      },
+      {
+        "t": 17357,
+        "type": "token",
+        "text": "릿"
+      },
+      {
+        "t": 17381,
+        "type": "token",
+        "text": " 전"
+      },
+      {
+        "t": 17405,
+        "type": "token",
+        "text": "송"
+      },
+      {
+        "t": 17428,
+        "type": "token",
+        "text": " 요청"
+      },
+      {
+        "t": 17450,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 17473,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 17498,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 17520,
+        "type": "token",
+        "text": "status"
+      },
+      {
+        "t": 17544,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 17567,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 17615,
+        "type": "token",
+        "text": "확인"
+      },
+      {
+        "t": 17637,
+        "type": "token",
+        "text": " 필요"
+      },
+      {
+        "t": 17660,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 17684,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 17708,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 17730,
+        "type": "token",
+        "text": "owner"
+      },
+      {
+        "t": 17754,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 17777,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 17802,
+        "type": "token",
+        "text": "Chris"
+      },
+      {
+        "t": 17824,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 17848,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 17870,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 17895,
+        "type": "token",
+        "text": "target"
+      },
+      {
+        "t": 17917,
+        "type": "token",
+        "text": "_users"
+      },
+      {
+        "t": 17940,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 17962,
+        "type": "token",
+        "text": " [\""
+      },
+      {
+        "t": 17986,
+        "type": "token",
+        "text": "A"
+      },
+      {
+        "t": 18010,
+        "type": "token",
+        "text": "ya"
+      },
+      {
+        "t": 18032,
+        "type": "token",
+        "text": "\"],\n"
+      },
+      {
+        "t": 18057,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 18081,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 18103,
+        "type": "token",
+        "text": "e"
+      },
+      {
+        "t": 18126,
+        "type": "token",
+        "text": "vidence"
+      },
+      {
+        "t": 18149,
+        "type": "token",
+        "text": "_ids"
+      },
+      {
+        "t": 18171,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 18196,
+        "type": "token",
+        "text": " ["
+      },
+      {
+        "t": 18219,
+        "type": "token",
+        "text": "9"
+      },
+      {
+        "t": 18242,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 18265,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 18289,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 18312,
+        "type": "token",
+        "text": "0"
+      },
+      {
+        "t": 18334,
+        "type": "token",
+        "text": "],\n"
+      },
+      {
+        "t": 18359,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 18383,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 18406,
+        "type": "token",
+        "text": "con"
+      },
+      {
+        "t": 18429,
+        "type": "token",
+        "text": "fi"
+      },
+      {
+        "t": 18452,
+        "type": "token",
+        "text": "d"
+      },
+      {
+        "t": 18474,
+        "type": "token",
+        "text": "ence"
+      },
+      {
+        "t": 18499,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 18522,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 18545,
+        "type": "token",
+        "text": "0"
+      },
+      {
+        "t": 18568,
+        "type": "token",
+        "text": "."
+      },
+      {
+        "t": 18594,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 18615,
+        "type": "token",
+        "text": "\n"
+      },
+      {
+        "t": 18638,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 18662,
+        "type": "token",
+        "text": " },\n"
+      },
+      {
+        "t": 18686,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 18709,
+        "type": "token",
+        "text": " {\n"
+      },
+      {
+        "t": 18732,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 18755,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 18778,
+        "type": "token",
+        "text": "type"
+      },
+      {
+        "t": 18802,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 18825,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 18848,
+        "type": "token",
+        "text": "task"
+      },
+      {
+        "t": 18871,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 18895,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 18917,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 18940,
+        "type": "token",
+        "text": "summary"
+      },
+      {
+        "t": 18965,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 18987,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 19012,
+        "type": "token",
+        "text": "중"
+      },
+      {
+        "t": 19034,
+        "type": "token",
+        "text": "국"
+      },
+      {
+        "t": 19057,
+        "type": "token",
+        "text": "어"
+      },
+      {
+        "t": 19103,
+        "type": "token",
+        "text": " 데"
+      },
+      {
+        "t": 19127,
+        "type": "token",
+        "text": "모"
+      },
+      {
+        "t": 19149,
+        "type": "token",
+        "text": " 자"
+      },
+      {
+        "t": 19172,
+        "type": "token",
+        "text": "막"
+      },
+      {
+        "t": 19195,
+        "type": "token",
+        "text": " 감"
+      },
+      {
+        "t": 19218,
+        "type": "token",
+        "text": "수"
+      },
+      {
+        "t": 19240,
+        "type": "token",
+        "text": " 요청"
+      },
+      {
+        "t": 19265,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 19287,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 19312,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 19334,
+        "type": "token",
+        "text": "status"
+      },
+      {
+        "t": 19357,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 19381,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 19404,
+        "type": "token",
+        "text": "보"
+      },
+      {
+        "t": 19428,
+        "type": "token",
+        "text": "류"
+      },
+      {
+        "t": 19450,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 19473,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 19498,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 19520,
+        "type": "token",
+        "text": "owner"
+      },
+      {
+        "t": 19543,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 19569,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 19594,
+        "type": "token",
+        "text": "서"
+      },
+      {
+        "t": 19617,
+        "type": "token",
+        "text": "준"
+      },
+      {
+        "t": 19639,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 19662,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 19685,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 19711,
+        "type": "token",
+        "text": "target"
+      },
+      {
+        "t": 19732,
+        "type": "token",
+        "text": "_users"
+      },
+      {
+        "t": 19755,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 19778,
+        "type": "token",
+        "text": " [\""
+      },
+      {
+        "t": 19801,
+        "type": "token",
+        "text": "Me"
+      },
+      {
+        "t": 19824,
+        "type": "token",
+        "text": "i"
+      },
+      {
+        "t": 19849,
+        "type": "token",
+        "text": "\"],\n"
+      },
+      {
+        "t": 19872,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 19894,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 19919,
+        "type": "token",
+        "text": "e"
+      },
+      {
+        "t": 19941,
+        "type": "token",
+        "text": "vidence"
+      },
+      {
+        "t": 19964,
+        "type": "token",
+        "text": "_ids"
+      },
+      {
+        "t": 19988,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 20011,
+        "type": "token",
+        "text": " ["
+      },
+      {
+        "t": 20034,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 20061,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 20083,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 20109,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 20133,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 20158,
+        "type": "token",
+        "text": "2"
+      },
+      {
+        "t": 20181,
+        "type": "token",
+        "text": "],\n"
+      },
+      {
+        "t": 20204,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 20227,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 20250,
+        "type": "token",
+        "text": "con"
+      },
+      {
+        "t": 20273,
+        "type": "token",
+        "text": "fi"
+      },
+      {
+        "t": 20318,
+        "type": "token",
+        "text": "de"
+      },
+      {
+        "t": 20358,
+        "type": "token",
+        "text": "nce"
+      },
+      {
+        "t": 20381,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 20405,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 20428,
+        "type": "token",
+        "text": "0"
+      },
+      {
+        "t": 20452,
+        "type": "token",
+        "text": "."
+      },
+      {
+        "t": 20475,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 20499,
+        "type": "token",
+        "text": "\n"
+      },
+      {
+        "t": 20524,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 20549,
+        "type": "token",
+        "text": " },\n"
+      },
+      {
+        "t": 20571,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 20595,
+        "type": "token",
+        "text": " {\n"
+      },
+      {
+        "t": 20617,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 20641,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 20664,
+        "type": "token",
+        "text": "type"
+      },
+      {
+        "t": 20689,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 20711,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 20734,
+        "type": "token",
+        "text": "task"
+      },
+      {
+        "t": 20757,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 20782,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 20805,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 20828,
+        "type": "token",
+        "text": "summary"
+      },
+      {
+        "t": 20851,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 20874,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 20899,
+        "type": "token",
+        "text": "세"
+      },
+      {
+        "t": 20922,
+        "type": "token",
+        "text": "미"
+      },
+      {
+        "t": 20945,
+        "type": "token",
+        "text": "나"
+      },
+      {
+        "t": 20968,
+        "type": "token",
+        "text": "실"
+      },
+      {
+        "t": 20990,
+        "type": "token",
+        "text": " 예"
+      },
+      {
+        "t": 21015,
+        "type": "token",
+        "text": "약"
+      },
+      {
+        "t": 21038,
+        "type": "token",
+        "text": " 요청"
+      },
+      {
+        "t": 21061,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 21086,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 21108,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 21131,
+        "type": "token",
+        "text": "status"
+      },
+      {
+        "t": 21154,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 21177,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 21202,
+        "type": "token",
+        "text": "미"
+      },
+      {
+        "t": 21225,
+        "type": "token",
+        "text": "결"
+      },
+      {
+        "t": 21249,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 21271,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 21295,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 21318,
+        "type": "token",
+        "text": "owner"
+      },
+      {
+        "t": 21342,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 21365,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 21389,
+        "type": "token",
+        "text": "Chris"
+      },
+      {
+        "t": 21413,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 21435,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 21459,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 21481,
+        "type": "token",
+        "text": "target"
+      },
+      {
+        "t": 21506,
+        "type": "token",
+        "text": "_users"
+      },
+      {
+        "t": 21529,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 21553,
+        "type": "token",
+        "text": " [\""
+      },
+      {
+        "t": 21576,
+        "type": "token",
+        "text": "서"
+      },
+      {
+        "t": 21601,
+        "type": "token",
+        "text": "준"
+      },
+      {
+        "t": 21623,
+        "type": "token",
+        "text": "\"],\n"
+      },
+      {
+        "t": 21646,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 21670,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 21694,
+        "type": "token",
+        "text": "e"
+      },
+      {
+        "t": 21717,
+        "type": "token",
+        "text": "vidence"
+      },
+      {
+        "t": 21740,
+        "type": "token",
+        "text": "_ids"
+      },
+      {
+        "t": 21763,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 21786,
+        "type": "token",
+        "text": " ["
+      },
+      {
+        "t": 21810,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 21832,
+        "type": "token",
+        "text": "3"
+      },
+      {
+        "t": 21855,
+        "type": "token",
+        "text": "],\n"
+      },
+      {
+        "t": 21878,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 21903,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 21926,
+        "type": "token",
+        "text": "con"
+      },
+      {
+        "t": 21949,
+        "type": "token",
+        "text": "fi"
+      },
+      {
+        "t": 21990,
+        "type": "token",
+        "text": "d"
+      },
+      {
+        "t": 22013,
+        "type": "token",
+        "text": "ence"
+      },
+      {
+        "t": 22036,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 22059,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 22082,
+        "type": "token",
+        "text": "0"
+      },
+      {
+        "t": 22106,
+        "type": "token",
+        "text": "."
+      },
+      {
+        "t": 22130,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 22152,
+        "type": "token",
+        "text": "\n"
+      },
+      {
+        "t": 22175,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 22199,
+        "type": "token",
+        "text": " },\n"
+      },
+      {
+        "t": 22223,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 22246,
+        "type": "token",
+        "text": " {\n"
+      },
+      {
+        "t": 22269,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 22293,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 22316,
+        "type": "token",
+        "text": "type"
+      },
+      {
+        "t": 22339,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 22362,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 22387,
+        "type": "token",
+        "text": "question"
+      },
+      {
+        "t": 22411,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 22434,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 22457,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 22480,
+        "type": "token",
+        "text": "summary"
+      },
+      {
+        "t": 22503,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 22527,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 22549,
+        "type": "token",
+        "text": "뒤"
+      },
+      {
+        "t": 22573,
+        "type": "token",
+        "text": "풀"
+      },
+      {
+        "t": 22598,
+        "type": "token",
+        "text": "이"
+      },
+      {
+        "t": 22620,
+        "type": "token",
+        "text": " 장"
+      },
+      {
+        "t": 22644,
+        "type": "token",
+        "text": "소"
+      },
+      {
+        "t": 22667,
+        "type": "token",
+        "text": " 결정"
+      },
+      {
+        "t": 22691,
+        "type": "token",
+        "text": " 요청"
+      },
+      {
+        "t": 22714,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 22737,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 22761,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 22784,
+        "type": "token",
+        "text": "status"
+      },
+      {
+        "t": 22808,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 22831,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 22854,
+        "type": "token",
+        "text": "보"
+      },
+      {
+        "t": 22877,
+        "type": "token",
+        "text": "류"
+      },
+      {
+        "t": 22901,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 22925,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 22947,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 22970,
+        "type": "token",
+        "text": "owner"
+      },
+      {
+        "t": 22995,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 23017,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 23040,
+        "type": "token",
+        "text": "Me"
+      },
+      {
+        "t": 23063,
+        "type": "token",
+        "text": "i"
+      },
+      {
+        "t": 23087,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 23110,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 23133,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 23156,
+        "type": "token",
+        "text": "target"
+      },
+      {
+        "t": 23181,
+        "type": "token",
+        "text": "_users"
+      },
+      {
+        "t": 23203,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 23227,
+        "type": "token",
+        "text": " [\""
+      },
+      {
+        "t": 23250,
+        "type": "token",
+        "text": "Chris"
+      },
+      {
+        "t": 23273,
+        "type": "token",
+        "text": "\"],\n"
+      },
+      {
+        "t": 23297,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 23320,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 23343,
+        "type": "token",
+        "text": "e"
+      },
+      {
+        "t": 23366,
+        "type": "token",
+        "text": "vidence"
+      },
+      {
+        "t": 23391,
+        "type": "token",
+        "text": "_ids"
+      },
+      {
+        "t": 23414,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 23437,
+        "type": "token",
+        "text": " ["
+      },
+      {
+        "t": 23461,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 23483,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 23508,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 23531,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 23554,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 23578,
+        "type": "token",
+        "text": "6"
+      },
+      {
+        "t": 23603,
+        "type": "token",
+        "text": "],\n"
+      },
+      {
+        "t": 23626,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 23648,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 23671,
+        "type": "token",
+        "text": "con"
+      },
+      {
+        "t": 23695,
+        "type": "token",
+        "text": "fi"
+      },
+      {
+        "t": 23735,
+        "type": "token",
+        "text": "d"
+      },
+      {
+        "t": 23759,
+        "type": "token",
+        "text": "ence"
+      },
+      {
+        "t": 23783,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 23805,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 23828,
+        "type": "token",
+        "text": "0"
+      },
+      {
+        "t": 23853,
+        "type": "token",
+        "text": "."
+      },
+      {
+        "t": 23875,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 23900,
+        "type": "token",
+        "text": "\n"
+      },
+      {
+        "t": 23922,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 23945,
+        "type": "token",
+        "text": " },\n"
+      },
+      {
+        "t": 23968,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 23991,
+        "type": "token",
+        "text": " {\n"
+      },
+      {
+        "t": 24015,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 24038,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24061,
+        "type": "token",
+        "text": "type"
+      },
+      {
+        "t": 24085,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 24109,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24132,
+        "type": "token",
+        "text": "question"
+      },
+      {
+        "t": 24154,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 24177,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 24201,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24225,
+        "type": "token",
+        "text": "summary"
+      },
+      {
+        "t": 24247,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 24270,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24295,
+        "type": "token",
+        "text": "공"
+      },
+      {
+        "t": 24318,
+        "type": "token",
+        "text": "식"
+      },
+      {
+        "t": 24364,
+        "type": "token",
+        "text": " 식"
+      },
+      {
+        "t": 24388,
+        "type": "token",
+        "text": "사"
+      },
+      {
+        "t": 24412,
+        "type": "token",
+        "text": " 요청"
+      },
+      {
+        "t": 24434,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 24458,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 24480,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24504,
+        "type": "token",
+        "text": "status"
+      },
+      {
+        "t": 24528,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 24552,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24575,
+        "type": "token",
+        "text": "미"
+      },
+      {
+        "t": 24600,
+        "type": "token",
+        "text": "결"
+      },
+      {
+        "t": 24622,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 24646,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 24669,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24692,
+        "type": "token",
+        "text": "owner"
+      },
+      {
+        "t": 24716,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 24740,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24762,
+        "type": "token",
+        "text": "서"
+      },
+      {
+        "t": 24786,
+        "type": "token",
+        "text": "준"
+      },
+      {
+        "t": 24810,
+        "type": "token",
+        "text": "\",\n"
+      },
+      {
+        "t": 24832,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 24855,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 24879,
+        "type": "token",
+        "text": "target"
+      },
+      {
+        "t": 24902,
+        "type": "token",
+        "text": "_users"
+      },
+      {
+        "t": 24925,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 24947,
+        "type": "token",
+        "text": " [\""
+      },
+      {
+        "t": 24971,
+        "type": "token",
+        "text": "Chris"
+      },
+      {
+        "t": 24995,
+        "type": "token",
+        "text": "\"],\n"
+      },
+      {
+        "t": 25018,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 25041,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 25064,
+        "type": "token",
+        "text": "e"
+      },
+      {
+        "t": 25088,
+        "type": "token",
+        "text": "vidence"
+      },
+      {
+        "t": 25112,
+        "type": "token",
+        "text": "_ids"
+      },
+      {
+        "t": 25135,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 25157,
+        "type": "token",
+        "text": " ["
+      },
+      {
+        "t": 25180,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 25205,
+        "type": "token",
+        "text": "7"
+      },
+      {
+        "t": 25228,
+        "type": "token",
+        "text": ","
+      },
+      {
+        "t": 25251,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 25274,
+        "type": "token",
+        "text": "1"
+      },
+      {
+        "t": 25298,
+        "type": "token",
+        "text": "8"
+      },
+      {
+        "t": 25321,
+        "type": "token",
+        "text": "],\n"
+      },
+      {
+        "t": 25344,
+        "type": "token",
+        "text": "     "
+      },
+      {
+        "t": 25368,
+        "type": "token",
+        "text": " \""
+      },
+      {
+        "t": 25392,
+        "type": "token",
+        "text": "con"
+      },
+      {
+        "t": 25417,
+        "type": "token",
+        "text": "fi"
+      },
+      {
+        "t": 25463,
+        "type": "token",
+        "text": "d"
+      },
+      {
+        "t": 25487,
+        "type": "token",
+        "text": "ence"
+      },
+      {
+        "t": 25511,
+        "type": "token",
+        "text": "\":"
+      },
+      {
+        "t": 25534,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 25557,
+        "type": "token",
+        "text": "0"
+      },
+      {
+        "t": 25580,
+        "type": "token",
+        "text": "."
+      },
+      {
+        "t": 25606,
+        "type": "token",
+        "text": "5"
+      },
+      {
+        "t": 25628,
+        "type": "token",
+        "text": "\n"
+      },
+      {
+        "t": 25651,
+        "type": "token",
+        "text": "   "
+      },
+      {
+        "t": 25675,
+        "type": "token",
+        "text": " }\n"
+      },
+      {
+        "t": 25699,
+        "type": "token",
+        "text": " "
+      },
+      {
+        "t": 25721,
+        "type": "token",
+        "text": " ]\n"
+      },
+      {
+        "t": 25745,
+        "type": "token",
+        "text": "}"
+      },
+      {
+        "t": 25767,
+        "type": "llm_done",
+        "seconds": 25.77,
+        "eval_count": 1070,
+        "prompt_eval_count": 1202
+      },
+      {
+        "t": 25769,
+        "type": "rule",
+        "line": "R9 item6: 근거에서 [17] 뺌"
+      },
+      {
+        "t": 25769,
+        "type": "rule",
+        "line": "UNANSWERED #13: 서준 미답 질문 복구"
+      },
+      {
+        "t": 25769,
+        "type": "done",
+        "items": [
+          {
+            "type": "decision",
+            "summary": "부스 예산 1인 45만 원으로 확정",
+            "status": "확정",
+            "owner": "서준",
+            "target_users": [
+              "Chris",
+              "Aya",
+              "Mei"
+            ],
+            "evidence_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "confidence": 1.0
+          },
+          {
+            "type": "question",
+            "summary": "플라이어 크기(A4 vs B5) 결정 요청",
+            "status": "미결",
+            "owner": "Chris",
+            "target_users": [
+              "Aya",
+              "Mei"
+            ],
+            "evidence_ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "confidence": 0.5
+          },
+          {
+            "type": "task",
+            "summary": "최종 슬라이드 템플릿 전송 요청",
+            "status": "확인 필요",
+            "owner": "Chris",
+            "target_users": [
+              "Aya"
+            ],
+            "evidence_ids": [
+              9,
+              10
+            ],
+            "confidence": 0.5
+          },
+          {
+            "type": "task",
+            "summary": "중국어 데모 자막 감수 요청",
+            "status": "보류",
+            "owner": "서준",
+            "target_users": [
+              "Mei"
+            ],
+            "evidence_ids": [
+              11,
+              12
+            ],
+            "confidence": 0.5
+          },
+          {
+            "type": "task",
+            "summary": "세미나실 예약 요청",
+            "status": "미결",
+            "owner": "Chris",
+            "target_users": [
+              "서준"
+            ],
+            "evidence_ids": [
+              13
+            ],
+            "confidence": 0.5
+          },
+          {
+            "type": "question",
+            "summary": "뒤풀이 장소 결정 요청",
+            "status": "보류",
+            "owner": "Mei",
+            "target_users": [
+              "Chris"
+            ],
+            "evidence_ids": [
+              15,
+              16
+            ],
+            "confidence": 0.5
+          },
+          {
+            "type": "question",
+            "summary": "공식 식사 요청",
+            "status": "미결",
+            "owner": "서준",
+            "target_users": [
+              "Chris"
+            ],
+            "evidence_ids": [
+              18
+            ],
+            "confidence": 0.5
+          }
+        ],
+        "rules_log": [
+          "R9 item6: 근거에서 [17] 뺌",
+          "UNANSWERED #13: 서준 미답 질문 복구"
+        ],
+        "seconds": 25.77
+      }
+    ],
+    "thinking_chunks": [
+      "Okay, let's tackle this step by step. The user wants me to extract specific items from a chat conversation into a JSON format based on the given schema. The items are questions, tasks, and decisions. I need to make sure I follow all the guidelines provided.",
+      "First, I'll go through each message and identify what type of item it falls under. Let's start with message 1: 서준 asks if everyone agrees on the budget. Chris and Aya agree, Mei confirms. Since there's a clear agreement, this is a decision. The evidence IDs are 1,2,3,4.",
+      "Next, message 5: Chris asks about flyer size, Aya and Mei have different opinions. No clear decision yet, so it's a question with target user Chris. Evidence IDs 5,6,7,8.",
+      "Message 9: Chris asks Aya to send the slide template. Aya says she'll consider it. Since she hasn't confirmed, it's a task with owner Chris and target user Aya. Evidence IDs 9,10.",
+      "Message 11: 서준 asks Mei to handle the subtitle. Mei says she'll think about it. This is a task with owner 서준 and target user Mei. Evidence IDs 11,12.",
+      "Message 13: Chris asks 서준 to book the room. This is a task with owner Chris and target user 서준. Evidence IDs 13.",
+      "Message 15: Mei asks about the after-party venue. Chris says to discuss on Monday. This is a question with target user Mei. Evidence IDs 15,16.",
+      "Message 17: 서준 suggests dinner after. No confirmation, so it's a question with target user 서준. Evidence IDs 17,18.",
+      "I need to check if all required fields are present. Each item must have evidence_ids, and tasks/questions must have the respective owner/target_users. Also, states like confirmed, pending, etc., need to be correctly assigned based on the guidelines. For example, the budget decision is confirmed because there's agreement. The flyer size is a question since there's no consensus. Tasks like sending slides are pending because Aya hasn't confirmed. The after-party venue is a question as they're postponing the decision. The dinner suggestion is a question with no confirmation. I'll structure each item accordingly in JSON."
+    ],
+    "raw_items": [
+      {
+        "type": "decision",
+        "summary": "부스 예산 1인 45만 원으로 확정",
+        "status": "확정",
+        "owner": "서준",
+        "target_users": [
+          "Chris",
+          "Aya",
+          "Mei"
+        ],
+        "evidence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "confidence": 1.0
+      },
+      {
+        "type": "question",
+        "summary": "플라이어 크기(A4 vs B5) 결정 요청",
+        "status": "미결",
+        "owner": "Chris",
+        "target_users": [
+          "Aya",
+          "Mei"
+        ],
+        "evidence_ids": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "task",
+        "summary": "최종 슬라이드 템플릿 전송 요청",
+        "status": "확인 필요",
+        "owner": "Chris",
+        "target_users": [
+          "Aya"
+        ],
+        "evidence_ids": [
+          9,
+          10
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "task",
+        "summary": "중국어 데모 자막 감수 요청",
+        "status": "보류",
+        "owner": "서준",
+        "target_users": [
+          "Mei"
+        ],
+        "evidence_ids": [
+          11,
+          12
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "task",
+        "summary": "세미나실 예약 요청",
+        "status": "미결",
+        "owner": "Chris",
+        "target_users": [
+          "서준"
+        ],
+        "evidence_ids": [
+          13
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "question",
+        "summary": "뒤풀이 장소 결정 요청",
+        "status": "보류",
+        "owner": "Mei",
+        "target_users": [
+          "Chris"
+        ],
+        "evidence_ids": [
+          15,
+          16
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "question",
+        "summary": "공식 식사 요청",
+        "status": "미결",
+        "owner": "서준",
+        "target_users": [
+          "Chris"
+        ],
+        "evidence_ids": [
+          17,
+          18
+        ],
+        "confidence": 0.5
+      }
+    ],
+    "rules_log": [
+      "R9 item6: 근거에서 [17] 뺌",
+      "UNANSWERED #13: 서준 미답 질문 복구"
+    ],
+    "rule_events": [
+      {
+        "rule": "R9",
+        "severity": "info",
+        "line": "R9 item6: 근거에서 [17] 뺌",
+        "reason": "item6: 근거에서 [17] 뺌"
+      },
+      {
+        "rule": "UNANSWERED",
+        "severity": "info",
+        "line": "UNANSWERED #13: 서준 미답 질문 복구",
+        "reason": "#13: 서준 미답 질문 복구"
+      }
+    ],
+    "final_items_ko": [
+      {
+        "type": "decision",
+        "summary": "부스 예산 1인 45만 원으로 확정",
+        "status": "확정",
+        "owner": "서준",
+        "target_users": [
+          "Chris",
+          "Aya",
+          "Mei"
+        ],
+        "evidence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "confidence": 1.0
+      },
+      {
+        "type": "question",
+        "summary": "플라이어 크기(A4 vs B5) 결정 요청",
+        "status": "미결",
+        "owner": "Chris",
+        "target_users": [
+          "Aya",
+          "Mei"
+        ],
+        "evidence_ids": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "task",
+        "summary": "최종 슬라이드 템플릿 전송 요청",
+        "status": "확인 필요",
+        "owner": "Chris",
+        "target_users": [
+          "Aya"
+        ],
+        "evidence_ids": [
+          9,
+          10
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "task",
+        "summary": "중국어 데모 자막 감수 요청",
+        "status": "보류",
+        "owner": "서준",
+        "target_users": [
+          "Mei"
+        ],
+        "evidence_ids": [
+          11,
+          12
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "task",
+        "summary": "세미나실 예약 요청",
+        "status": "미결",
+        "owner": "Chris",
+        "target_users": [
+          "서준"
+        ],
+        "evidence_ids": [
+          13
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "question",
+        "summary": "뒤풀이 장소 결정 요청",
+        "status": "보류",
+        "owner": "Mei",
+        "target_users": [
+          "Chris"
+        ],
+        "evidence_ids": [
+          15,
+          16
+        ],
+        "confidence": 0.5
+      },
+      {
+        "type": "question",
+        "summary": "공식 식사 요청",
+        "status": "미결",
+        "owner": "서준",
+        "target_users": [
+          "Chris"
+        ],
+        "evidence_ids": [
+          18
+        ],
+        "confidence": 0.5
+      }
+    ]
+  },
+  "cards_by_viewer": {
+    "서준": {
+      "viewer": "서준",
+      "lang": "ko",
+      "cache": "NATIVE (0.0s)",
+      "sections": [
+        {
+          "key": "to_me",
+          "items": [
+            {
+              "type": "question",
+              "status": "open",
+              "source": "rule",
+              "owner": null,
+              "targets": [
+                "서준"
+              ],
+              "evidence": [
+                13
+              ],
+              "text": "Chris이(가) 나에게 물었는데 아직 답하지 않았어요: “서준, can you book Seminar Room 302 for the rehearsal?”"
+            }
+          ]
+        },
+        {
+          "key": "my_tasks",
+          "items": [
+            {
+              "type": "task",
+              "status": "hold",
+              "text": "중국어 데모 자막 감수 요청",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Mei"
+              ],
+              "evidence": [
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "key": "open",
+          "items": [
+            {
+              "type": "task",
+              "status": "check",
+              "text": "최종 슬라이드 템플릿 전송 요청",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya"
+              ],
+              "evidence": [
+                9,
+                10
+              ]
+            },
+            {
+              "type": "question",
+              "status": "open",
+              "text": "플라이어 크기(A4 vs B5) 결정 요청",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "type": "question",
+              "status": "open",
+              "text": "공식 식사 요청",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "key": "decided",
+          "items": [
+            {
+              "type": "decision",
+              "status": "confirmed",
+              "text": "부스 예산 1인 45만 원으로 확정",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris",
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "key": "hold",
+          "items": [
+            {
+              "type": "question",
+              "status": "hold",
+              "text": "뒤풀이 장소 결정 요청",
+              "source": "llm",
+              "owner": "Mei",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                15,
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Aya": {
+      "viewer": "Aya",
+      "lang": "ja",
+      "cache": "TRANSLATED (2.6s)",
+      "sections": [
+        {
+          "key": "to_me",
+          "items": [
+            {
+              "type": "task",
+              "status": "check",
+              "text": "テンプレート送信依頼",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya"
+              ],
+              "evidence": [
+                9,
+                10
+              ]
+            },
+            {
+              "type": "decision",
+              "status": "confirmed",
+              "text": "ブース予算 1人45万ウォンで確定",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris",
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "type": "question",
+              "status": "open",
+              "text": "フライヤーサイズ(A4 vs B5)決定依頼",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "key": "open",
+          "items": [
+            {
+              "type": "task",
+              "status": "open",
+              "text": "セミナー室予約依頼",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "서준"
+              ],
+              "evidence": [
+                13
+              ]
+            },
+            {
+              "type": "question",
+              "status": "open",
+              "text": "公式食事依頼",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "key": "hold",
+          "items": [
+            {
+              "type": "task",
+              "status": "hold",
+              "text": "中国語デモ字幕翻訳依頼",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Mei"
+              ],
+              "evidence": [
+                11,
+                12
+              ]
+            },
+            {
+              "type": "question",
+              "status": "hold",
+              "text": "打ち上げ場所決定依頼",
+              "source": "llm",
+              "owner": "Mei",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                15,
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Chris": {
+      "viewer": "Chris",
+      "lang": "en",
+      "cache": "TRANSLATED (1.9s)",
+      "sections": [
+        {
+          "key": "to_me",
+          "items": [
+            {
+              "type": "decision",
+              "status": "confirmed",
+              "text": "Booth budget per person 450k won confirmed",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris",
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "type": "question",
+              "status": "hold",
+              "text": "After-party venue decision requested",
+              "source": "llm",
+              "owner": "Mei",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                15,
+                16
+              ]
+            },
+            {
+              "type": "question",
+              "status": "open",
+              "text": "Formal dinner request",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "key": "my_tasks",
+          "items": [
+            {
+              "type": "task",
+              "status": "check",
+              "text": "Final slide template transmission request",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya"
+              ],
+              "evidence": [
+                9,
+                10
+              ]
+            },
+            {
+              "type": "task",
+              "status": "open",
+              "text": "Seminar room reservation request",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "서준"
+              ],
+              "evidence": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "key": "open",
+          "items": [
+            {
+              "type": "question",
+              "status": "open",
+              "text": "Flyer size (A4 vs B5) decision request",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "key": "hold",
+          "items": [
+            {
+              "type": "task",
+              "status": "hold",
+              "text": "Chinese demo subtitle translation requested",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Mei"
+              ],
+              "evidence": [
+                11,
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Mei": {
+      "viewer": "Mei",
+      "lang": "zh",
+      "cache": "TRANSLATED (2.0s)",
+      "sections": [
+        {
+          "key": "to_me",
+          "items": [
+            {
+              "type": "decision",
+              "status": "confirmed",
+              "text": "部展位预算每人45万韩元 ✅",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris",
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "type": "question",
+              "status": "open",
+              "text": "飞利浦尺寸(A4 vs B5)决定请求",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya",
+                "Mei"
+              ],
+              "evidence": [
+                5,
+                6,
+                7,
+                8
+              ]
+            },
+            {
+              "type": "task",
+              "status": "hold",
+              "text": "中文演示字幕审核请求",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Mei"
+              ],
+              "evidence": [
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "key": "open",
+          "items": [
+            {
+              "type": "task",
+              "status": "check",
+              "text": "最终幻灯片模板发送请求",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "Aya"
+              ],
+              "evidence": [
+                9,
+                10
+              ]
+            },
+            {
+              "type": "task",
+              "status": "open",
+              "text": "研讨会室预订请求",
+              "source": "llm",
+              "owner": "Chris",
+              "targets": [
+                "서준"
+              ],
+              "evidence": [
+                13
+              ]
+            },
+            {
+              "type": "question",
+              "status": "open",
+              "text": "正式餐食请求",
+              "source": "llm",
+              "owner": "서준",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "key": "hold",
+          "items": [
+            {
+              "type": "question",
+              "status": "hold",
+              "text": "庆功宴地点决定请求",
+              "source": "llm",
+              "owner": "Mei",
+              "targets": [
+                "Chris"
+              ],
+              "evidence": [
+                15,
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "translate_contrast": {
+    "source_msg": "Aya: 「前向きに検討します」 / 서준: 예산 1인 45만 원",
+    "naive_a": {
+      "label": "A. 번역 후 추출 (Naive)",
+      "status_acc": 0.76,
+      "crit": 0.29,
+      "hedge_flip": 0.29,
+      "currency_ok": 1.0,
+      "sec_4lang": 142.6,
+      "pitfall": "「前向きに検討します」→ 'positively consider'로 직역되어 확정 오판(29%)"
+    },
+    "core_b": {
+      "label": "B. 원문 추출 후 보호 번역 (CORE)",
+      "status_acc": 1.0,
+      "crit": 0.0,
+      "hedge_flip": 0.0,
+      "currency_ok": 1.0,
+      "sec_4lang": 25.3,
+      "highlight": "원문 1회 추출 + 상태·이름·통화(45万ウォン)·용어집 보호 번역으로 5.6배 빠르고 오확정 0"
+    }
+  },
+  "benchmarks": {
+    "kappa": {
+      "type": 0.943,
+      "status": 0.988,
+      "target": 0.998,
+      "scenarios": 120,
+      "items": 796,
+      "disagreements": 37
+    },
+    "hedge_builtin": {
+      "cases": 28,
+      "hedges": 48,
+      "flip_rate": 0.0,
+      "control_preserve": 1.0
+    },
+    "poc": {
+      "status_acc": 0.98,
+      "vote_status_acc": 1.0,
+      "critical": 0.0,
+      "recall": 1.0,
+      "person_acc": 1.0
+    },
+    "models": [],
+    "rule_ablation": [],
+    "poc_think": {
+      "model": "qwen3:8b",
+      "think": true,
+      "status_acc": 0.889,
+      "type_acc": 0.833,
+      "critical": 0,
+      "hedge_confirmed": 0,
+      "recall": 1.0,
+      "person_acc": 1.0,
+      "seconds": 42.767,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "n_items": 18,
+      "n_scenarios": 2
+    }
+  }
+}
