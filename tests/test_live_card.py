@@ -1,8 +1,3 @@
-"""core.live_card, core.rules 및 /api/live/* 자체 검사.
-
-LINE 토큰 검증과 LLM 호출은 가짜로 교체해 서버와 규칙 로직만 검증한다.
-실행: python -X utf8 -m unittest tests/test_live_card.py -v
-"""
 import os
 import shutil
 import tempfile
@@ -66,10 +61,12 @@ class Pipeline(unittest.TestCase):
         msgs = L.build_messages(L.load_rows(W.get_store(), "G1"), {}, True)
         win, basis = L.select_window(msgs, "민수")
         self.assertEqual((len(win), basis), (4, "last_spoke"))
-        win, basis = L.select_window(msgs, "Alex")  # Alex가 마지막에 말해서 뒤가 비면 최근 대화
+        # Alex가 마지막 발화자라 이후 메시지가 없어 recent로 돌아간다.
+        win, basis = L.select_window(msgs, "Alex")
         self.assertEqual(basis, "recent")
+        # 마지막 열람 이후 메시지가 3개 미만이면 최근 대화로 묶는다.
         win, basis = L.select_window(msgs, "민수", last_opened_ts=1_002)
-        self.assertEqual(([m["id"] for m in win], basis), ([1, 2, 3, 4, 5], "recent"))  # 3개 미만이면 최근 대화
+        self.assertEqual(([m["id"] for m in win], basis), ([1, 2, 3, 4, 5], "recent"))
         self.assertEqual(L.select_window(msgs, "민수", mode="recent")[1], "recent")
 
     def test_ollama_500_is_retried(self):

@@ -1,4 +1,3 @@
-"""결정적 후처리 규칙 엔진: 이름 정규화(R3), 상태 가드레일(R1~R13, R2c), 근거 축소(R9~R10), 중복 정리."""
 from __future__ import annotations
 
 import re
@@ -7,19 +6,17 @@ from typing import Any, Sequence
 
 from core.extractor import Item
 
-# ---- 이름 정규화 (R3) ----
 HONORIFICS = re.compile(r"(さん|くん|ちゃん|님|씨|-san)$")
 _KO_CHO = ("g", "kk", "n", "d", "tt", "r", "m", "b", "pp", "s", "ss", "", "j", "jj", "ch", "k", "t", "p", "h")
 _KO_JUNG = ("a", "ae", "ya", "yae", "eo", "e", "yeo", "ye", "o", "wa", "wae", "oe", "yo", "u", "wo", "we", "wi", "yu", "eu", "ui", "i")
 _KO_JONG = ("", "k", "k", "k", "n", "n", "n", "t", "l", "k", "m", "p", "s", "t", "p", "t", "m", "p", "p", "s", "ss", "ng", "t", "t", "k", "t", "p", "t")
 
-# ---- 다국어 패턴 (R2b/R2c, R4~R13, 미답 질문 탐지 공용) ----
 ASKING = re.compile(
     r"[?\uff1f]|주세요|줄 수 있|해줄래|해 줄래|ください|お願い|can you|could you|would you|please|请|麻烦|能不能|帮我",
     re.I,
 )
 
-# 흐리는 표현: 번역하면 '확정'처럼 읽히기 쉬운 말 (시연 화면 강조 및 잡담 판정용)
+# 시연 UI 강조와 잡담(chit) 판정에 쓰이는 완곡 표현 사전
 HEDGE = re.compile(
     r"前向きに検討|検討(?:します|しておきます|させて)|善処します|考えておきます|また今度|機会があれば|行けたら行く"
     r"|다음에 (?:밥|한번|봐요|보자)|언제 (?:밥|한번)|생각해 ?볼게|검토해 ?볼게|나중에 (?:얘기|보자|봐요)|가능하면|될 수도"
@@ -36,12 +33,12 @@ UNCERTAIN = re.compile(
     r"たぶん|多分|かも|\bmaybe\b|\bprobably\b|\bperhaps\b|\bI guess\b|\bidk\b|\bnot sure\b|아마|글쎄|모르겠|也许|大概|可能|不确定|说不准",
     re.I,
 )
-# zh: 단독 '确定'은 의문('확실해?')으로도 쓰이므로 확정 완료형만 허용한다.
+# 중국어 단독 '确定'은 "확실해?" 같은 의문문에도 쓰이므로 완료형 표현만 잡는다.
 CONFIRM_WORD = re.compile(
     r"확정|confirmed|\bagreed\b|決定|確定|決まり|确定了|定了|就这么定|决定了",
     re.I,
 )
-# zh: 시간 표현 뒤 '再说吧'(以后/回头/改天/下次/晚点再说吧)는 연기로 처리한다.
+# 시간 표현 뒤의 '再说吧'(以后再说吧 등)는 완곡이 아니라 명시적 연기로 분류해야 한다.
 HEDGE_REPLY = re.compile(
     r"検討(?:します|しておきます|させて)|善処します|考えて(?:おきます|みます)|前向きに考え|行けたら行く|調整してみ"
     r"|we'?ll see|let me think|i'?ll think about|get back to you|let you know later|hard to say|see how"
@@ -73,8 +70,7 @@ REFUSAL = re.compile(
 )
 SOCIAL = re.compile(r"밥|ご飯|飯|coffee|drinks?\b|lunch|dinner|吃饭|吃个饭|喝咖啡|喝一杯|喝酒", re.I)
 FILLER = re.compile(r"^\s*(?:brb|lol|lmao|haha+|sure,?\s*sometime!?|ㅋ+|ㅎ+|ㅇㅇ|ㄷㄷ|草+|笑+|哈哈+|嗯+)\s*[!?.~]*\s*$", re.I)
-# zh: 我来(불가형 我来不了 제외), 我会(완곡형 我会考虑 제외)
-# en: I'll / I will 뒤 완곡, 연기, 거절 표현 차단
+# "I'll have to get back", "생각할게", "我来不了", "我会考虑" 같은 유보나 거절 표현이 수락으로 과매칭되지 않게 제외한다.
 COMMIT = re.compile(
     r"\b(?:I'?ll|I will)\b(?!\s+(?:not\b|have to\b|probably\b|maybe\b|try\b|see\b|think\b|consider\b|check if\b|get back\b|let you know\b|pass\b|skip\b|decline\b))"
     r"|(?<!생각)(?<!고민)(?<!검토)(?<!고려)(?:할게|하겠습니다)|やります|まとめます|送ります|予約します|確認します|担当します"
@@ -82,7 +78,6 @@ COMMIT = re.compile(
     re.I,
 )
 
-# ---- 상태와 요약 문장 정합성 정규식 ----
 _FINAL_CLAUSE = re.compile(r"^(.+?)(?:은|는|이|가)\s+(.+?)(?:으로|로)\s*(?:확정|결정)(?:되었|됐|했|됨|함)(?:습니다|어요|다|음)?\.?\s*$")
 _FINAL_TAIL = re.compile(r"\s*(?:으로|로)?\s*(?:확정|결정)(?:되었|됐|했|됨|함)(?:습니다|어요|다|음)?\.?\s*$")
 _CONF_NEED_DECIDE = re.compile(r"(?:을|를)\s*(?:정해야|결정해야|논의해야)\s*(?:합니다|해요|한다|함)\.?\s*$")
@@ -111,13 +106,13 @@ def _phonetic(text: str) -> str:
 
 
 def norm_name(name: str | None, participants: Sequence[str]) -> str | None:
-    """호칭 제거 및 한글 음차(예: 에마 -> Emma)를 참여자 공식 표기에 안전하게 매핑한다."""
     if not name:
         return name
     cleaned = HONORIFICS.sub("", name.strip())
     for participant in participants:
         if participant.lower() == cleaned.lower():
             return participant
+    # LLM이 라틴 이름을 한글로 음차하는 경우('에마' -> 'Emma')를 보정하되, 후보 간 점수 차가 작으면 손대지 않는다.
     if any(0xAC00 <= ord(ch) <= 0xD7A3 for ch in cleaned):
         key = _phonetic(_ko_to_latin(cleaned))
         if len(key) >= 2:
@@ -134,7 +129,7 @@ def norm_name(name: str | None, participants: Sequence[str]) -> str | None:
 
 
 def apply_rules(items: list[Item], conv: dict[str, Any]) -> list[str]:
-    """기본 규칙 R1~R3: 근거 없는 확정 강등(R1), 발화자 2명 미만 확정 강등(R2), 이름 정규화(R3)."""
+    """기본 가드레일(R1 근거 없음, R2 발화자 2명 미만 확정, R3 이름 정규화)을 제자리에서 적용한다."""
     log: list[str] = []
     speakers = {m["id"]: m["user"] for m in conv["messages"]}
     parts = list(conv["participants"])
@@ -159,18 +154,18 @@ def apply_rules(items: list[Item], conv: dict[str, Any]) -> list[str]:
 
 
 def hedge_phrases(text: str) -> list[str]:
-    """시연 UI 강조용 흐리는 표현 구절을 추출한다."""
     return [m.group(0) for m in HEDGE.finditer(text)]
 
 
 def chit(text: str) -> bool:
-    """명시적 연기 표현이 아닌 인사치레(식사, 커피 제안 + 완곡 표현) 여부를 판정한다."""
+    """'다음에 밥 한번' 같은 인사치레만 걸러내고, circle back 같은 명시적 연기는 제외한다."""
     return bool(HEDGE.search(text) and SOCIAL.search(text) and not POSTPONE.search(text))
 
 
 def align_summary(summary: str, status: str) -> str:
-    """상태 배지와 요약 문장의 어긋남을 막는다(예: 미결인데 '~로 결정되었습니다')."""
+    """규칙이 상태를 바꾼 뒤 요약 문장 끝표현과 배지가 충돌하는 경우를 정리한다."""
     s = summary.strip()
+    # 규칙으로 생성한 인용문("...", 「...」)은 원문을 그대로 둬야 한다.
     if not s or "“" in s or "「" in s:
         return s
     if status != "확정":
@@ -187,7 +182,7 @@ def align_summary(summary: str, status: str) -> str:
 
 
 def _trim_ok(item: Item, orig_ms: list[dict[str, Any]], rem_ms: list[dict[str, Any]]) -> bool:
-    """근거를 줄인 뒤에도 상태, 발화자, 핵심 근거어, 담당자 불변식이 유지되는지 확인한다."""
+    """근거 ID를 덜어낸 뒤에도 현재 상태와 담당자를 뒷받침하는 핵심 메시지가 남는지 검증한다."""
     if not rem_ms:
         return False
     if item.status == "확정" and item.type in ("decision", "question") and len({m["user"] for m in rem_ms}) < 2:
@@ -218,24 +213,21 @@ def _apply_item_status_rules(
     pos: dict[int, int],
     log: list[str],
 ) -> None:
-    """개별 항목에 상태 가드레일(R2b, R6b, R9, R4, R5, R2c, R7b, R11, R12, R13, R8)을 순서대로 적용한다."""
     ms0 = _ev_msgs(item, by_id, pos)
     confirmed_word = any(CONFIRM_WORD.search(m["text"]) for m in ms0)
     hedged = [m["id"] for m in ms0 if HEDGE_REPLY.search(m["text"])]
 
-    # R2b: 질문 대상(target_users)이 첫 근거 메시지 이후 발언하지 않았으면 확정 불가
     if item.status == "확정" and item.type == "question" and item.target_users and ms0:
         targets_l = {t.lower() for t in item.target_users}
         if not any(m["user"].lower() in targets_l for m in ms0[1:]):
             log.append(f"R2b item{idx}: 질문 대상({item.target_users})의 답이 없음 -> 미결")
             item.status = "미결"
 
-    # R6b: 명시적 확정어 없이 근거에 완곡한 답이 포함된 확정 항목 -> 확인 필요
     if item.status == "확정" and hedged and not confirmed_word:
         log.append(f"R6 item{idx}: 확정 근거에 완곡한 답 -> 확인 필요")
         item.status = "확인 필요"
 
-    # R9: 인사치레, 순수 추임새, 명시적 확정 항목에 섞인 완곡한 답을 근거에서 제거
+    # 명시적 확정 항목에 잡담이나 다른 주제의 완곡 답이 딸려 들어온 경우 근거에서만 빼낸다.
     drop = {m["id"] for m in ms0 if chit(m["text"]) or FILLER.match(m["text"])}
     if item.status == "확정":
         drop |= set(hedged)
@@ -248,11 +240,9 @@ def _apply_item_status_rules(
     if not ms:
         return
 
-    # R4: 명시적 확정어 없는 동률 표현 -> 미결
     if item.status in ("보류", "확정") and not confirmed_word and any(TIE.search(m["text"]) for m in ms):
         log.append(f"R4 item{idx}: 동률 표현 -> {item.status} -> 미결")
         item.status = "미결"
-    # R5: 불확실한 반응만 있고 명확한 수락이 없는 확정 -> 미결
     elif item.status == "확정" and not confirmed_word and any(UNCERTAIN.search(m["text"]) for m in ms[1:]):
         has_solid = any(
             COMMIT.search(m["text"]) and not UNCERTAIN.search(m["text"]) and not HEDGE_REPLY.search(m["text"])
@@ -262,7 +252,7 @@ def _apply_item_status_rules(
             log.append(f"R5 item{idx}: 불확실한 반응뿐 -> 미결")
             item.status = "미결"
 
-    # R2c: 결정의 단독 호응(제안 + 1인 가벼운 반응) 또는 반문 종결 가드
+    # 질문형 제안 뒤에 가벼운 호응 한 줄만 있거나 마지막이 반문으로 끝나면 합의 완료로 보지 않는다.
     if item.type == "decision" and item.status == "확정" and not confirmed_word:
         who = {m["user"] for m in ms}
         last_txt = ms[-1]["text"]
@@ -272,13 +262,11 @@ def _apply_item_status_rules(
             log.append(f"R2c item{idx}: 결정에 명시적 2인 이상 동의 부족(단독 호응/반문) -> 미결")
             item.status = "미결"
 
-    # R7b: 넓은 항목(>=4) 후반 2메시지의 연기 표현 -> 보류
     if item.status in ("미결", "확정") and len(ms) >= 4 and not confirmed_word and not any(TIE.search(m["text"]) for m in ms):
         if any(POSTPONE.search(m["text"]) for m in ms[-2:]):
             log.append(f"R7 item{idx}: 후반 연기 표현 -> {item.status} -> 보류")
             item.status = "보류"
 
-    # R11: 조건부, 잠정 표현만 있고 확정어 또는 단호한 수락이 없는 확정 -> 미결
     if item.status == "확정" and not confirmed_word:
         replies = ms[1:] if len(ms) >= 2 else ms
         has_cond = any(CONDITIONAL.search(m["text"]) for m in replies)
@@ -293,7 +281,6 @@ def _apply_item_status_rules(
             log.append(f"R11 item{idx}: 조건부·잠정 표현 -> 미결")
             item.status = "미결"
 
-    # R12: 담당자 거절 또는 마지막 메시지 거절/불가 표현 -> 미결
     if item.status == "확정" and not confirmed_word:
         owner_ref = bool(
             item.type == "task"
@@ -310,14 +297,13 @@ def _apply_item_status_rules(
             log.append(f"R12 item{idx}: 거절·불가 표현 -> 미결")
             item.status = "미결"
 
-    # R13: 대상이 비어 있는 질문의 reply_to 원 발화자 복구
     if item.type == "question" and not item.target_users:
         rt = ms[0].get("reply_to")
         if rt in by_id and by_id[rt]["user"] != ms[0]["user"]:
             item.target_users = [by_id[rt]["user"]]
             log.append(f"R13 item{idx}: reply_to 대상 복구 -> {item.target_users}")
 
-    # R8: 질문/요청 대상자의 명시적 수락 -> task 확정 ('확인 필요'와 완곡/조건/거절 표현은 덮어쓰지 않음)
+    # 이미 '확인 필요'로 내려간 항목이나 유보 표현이 섞인 답장은 수락(R8)으로 덮어쓰지 않는다.
     if item.status not in ("확정", "확인 필요") and item.type in ("question", "task"):
         asker = ms[0]["user"]
         expected = {u.lower() for u in item.target_users if u} | ({item.owner.lower()} if item.owner else set())
@@ -352,7 +338,7 @@ def _recover_untracked_messages(
     pos: dict[int, int],
     log: list[str],
 ) -> None:
-    """R6/R7: 대화에서 LLM이 누락하거나 오분류한 완곡한 답과 명시적 연기 표현을 복구한다."""
+    """LLM이 누락하거나 오판한 완곡한 답(R6)과 연기 표현(R7)을 메시지 단위로 보강한다."""
     for i, msg in enumerate(win):
         if chit(msg["text"]):
             continue
@@ -415,7 +401,7 @@ def _narrow_wide_evidence(
     pos: dict[int, int],
     log: list[str],
 ) -> None:
-    """R10a/b/c: 넓은 근거(>=4)가 다른 항목이나 뒤 주제의 메시지를 끌어온 경우 안전하게 축소한다."""
+    """4개 이상 근거를 잡은 항목이 옆 주제 메시지를 침범했을 때 불변식을 유지하며 잘라낸다."""
     for idx, item in enumerate(items):
         if len(item.evidence_ids) < 4:
             continue
@@ -423,7 +409,7 @@ def _narrow_wide_evidence(
         if len(ms) < 4:
             continue
 
-        # R10a: 다른 좁은 항목(<=3)의 근거 제거
+        # 다른 좁은 항목(<=3)의 근거는 빼되 첫 발화는 유지한다.
         dropped_a: list[int] = []
         for other_idx, other in enumerate(items):
             if (
@@ -442,7 +428,7 @@ def _narrow_wide_evidence(
             log.append(f"R10a item{idx}: 다른 항목 근거 {sorted(set(dropped_a))} 뺌")
             item.evidence_ids = [m["id"] for m in ms]
 
-        # R10b: 시간 간격(>=4) 뒤로 튄 근거 절단
+        # 메시지 간격이 4 이상 벌어졌고 앞부분에서 이미 확정됐거나 뒷부분이 전부 타 항목이면 뒤를 잘라낸다.
         if len(ms) >= 4:
             other_all = {e for j, ot in enumerate(items) if j != idx for e in ot.evidence_ids}
             gap_at = next((k for k in range(1, len(ms)) if pos[ms[k]["id"]] - pos[ms[k - 1]["id"]] >= 4), None)
@@ -461,7 +447,6 @@ def _narrow_wide_evidence(
                     item.evidence_ids = [m["id"] for m in prefix]
                     ms = prefix
 
-        # R10c: 확정 task의 담당자 수락 이후 다른 항목 메시지 절단
         if len(ms) >= 4 and item.type == "task" and item.status == "확정" and item.owner:
             owner_l = item.owner.lower()
             other_all = {e for j, ot in enumerate(items) if j != idx for e in ot.evidence_ids}
@@ -482,7 +467,6 @@ def _narrow_wide_evidence(
 
 
 def card_rules(items: list[Item], win: list[dict[str, Any]]) -> list[str]:
-    """라벨 기준에 따른 결정적 규칙(R2b, R2c, R4~R13)을 적용하고 적용 로그를 반환한다."""
     pos = {m["id"]: i for i, m in enumerate(win)}
     by_id = {m["id"]: m for m in win}
     log: list[str] = []
@@ -495,7 +479,6 @@ def card_rules(items: list[Item], win: list[dict[str, Any]]) -> list[str]:
 
 
 def _merge_status(s1: str, s2: str) -> str:
-    """인접 동일 요약 항목을 병합할 때 보수적인 상태를 선택한다."""
     if s1 == s2:
         return s1
     if {s1, s2} == {"미결", "보류"}:
@@ -534,7 +517,6 @@ def _merge_adjacent_same_summary(items: list[Item], win: list[dict[str, Any]]) -
 
 
 def dedup_and_align(items: list[Item], win: list[dict[str, Any]]) -> list[Item]:
-    """중복 항목 제거, 인접 동일 요약 병합, 상태와 요약 문장의 어긋남 교정을 수행한다."""
     seen: set[tuple[Any, ...]] = set()
     uniq: list[Item] = []
     for item in items:
@@ -544,6 +526,7 @@ def dedup_and_align(items: list[Item], win: list[dict[str, Any]]) -> list[Item]:
             uniq.append(item)
 
     uniq = _merge_adjacent_same_summary(uniq, win)
+    # 같은 근거를 공유하는 결정과 할 일이 중복되면 결정 쪽만 남긴다.
     decided = {(it.status, tuple(sorted(it.evidence_ids))) for it in uniq if it.type == "decision" and it.evidence_ids}
     uniq = [it for it in uniq if not (it.type == "task" and (it.status, tuple(sorted(it.evidence_ids))) in decided)]
 
@@ -558,6 +541,7 @@ def dedup_and_align(items: list[Item], win: list[dict[str, Any]]) -> list[Item]:
         if not (it.status == "확정" and it.type == "question" and tuple(sorted(it.evidence_ids)) in non_q_conf)
     ]
 
+    # 확정 항목 속 확정어 메시지 한 줄만 따로 떼어 미결 항목으로 중복 생성된 경우를 걸러낸다.
     by_id = {m["id"]: m for m in win}
     confirmed_word_ids = {
         e

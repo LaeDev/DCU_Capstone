@@ -1,11 +1,5 @@
-"""다중 로컬 LLM(모델 계열·파라미터 크기별) 비교 평가 하네스.
-
-개발 세트(dev_ids) 또는 지정 파일에서 여러 Ollama 모델을 같은 조건으로 돌려
-정확도·치명적 오표시·완곡 표현 오판·스키마 오류·VRAM·속도를 비교한다.
-
-실행 예 (저장소 폴더에서):
-  python -X utf8 eval_tools/run_model_eval.py --models qwen3:8b,qwen3:4b,gemma3:4b,llama3.1:8b,qwen2.5:7b,exaone3.5:7.8b,gemma3:12b --stratified 24 --seeds 1
-  python -X utf8 eval_tools/run_model_eval.py --models qwen3:8b,gemma3:12b --seeds 1 --out eval_runs/models_dev84
+"""여러 로컬 Ollama 모델(계열, 크기별)을 같은 조건으로 비교 평가한다.
+실행 예: `python -X utf8 -m eval_tools.run_model_eval --models qwen3:8b,gemma2:9b --stratified 24 --seeds 1`
 """
 import argparse
 import os
@@ -34,7 +28,7 @@ def safe_name(model):
 
 
 def stratified_dev_files(files, limit):
-    """6개 주제 대역(S001-020, ..., S101-120)에서 고르게 limit개를 뽑는다(결정적 순서)."""
+    """6개 주제 대역(20개씩)에서 라운드 로빈으로 limit개를 고르게 추출한다."""
     if not limit or limit >= len(files):
         return list(files)
     buckets = {}
@@ -59,7 +53,6 @@ def stratified_dev_files(files, limit):
 
 
 def query_ollama_ps(host):
-    """현재 Ollama에 로드된 모델의 크기·VRAM 점유 정보를 반환한다."""
     try:
         r = requests.get(f"{host}/api/ps", timeout=5)
         r.raise_for_status()

@@ -1,28 +1,6 @@
-"""규칙 절제(Ablation) 및 실험적 요소 비교 하네스.
+"""규칙 절제(--mode rules)와 프롬프트/파이프라인 실험(--mode experiments) 평가 스크립트.
 
-1) 규칙 절제 (--mode rules):
-   같은 LLM 원문 응답 1회를 캐시해두고 아래 조건들을 짝지어 채점한다(LLM 변동 0):
-   - raw_llm       : 규칙 없음 (LLM 원문만)
-   - r1_r3         : core.rules 기본 규칙만 (R1~R3)
-   - current       : 현재 파이프라인 (R1~R10 + 미답 질문 규칙)
-   - no_r6b        : current에서 R6b(넓은 항목 완곡 강등)만 제거 (IMPROVEMENT_LOG 재검증)
-   - no_r10        : current에서 R10(근거 좁히기)만 제거
-   - plus_r11      : current + R11(조건부·잠정 표현 확정 강등)
-   - plus_r12      : current + R12(거절·불가·취소 표현 확정 강등)
-   - plus_r13      : current + R13(reply_to 기반 대상 복구·근거 보호)
-   - plus_r14      : current + R14(수락 없는 1인 요청 task 확정 강등)
-   - plus_all      : current + R11~R14 모두 적용
-
-2) 실험적 요소 비교 (--mode experiments):
-   - E0_v3_base        : 현재 SYSTEM_V3 + 규칙
-   - E1_prompt_v4      : 4언어(한·일·영·중) 확장 + 판정 경계 보강 프롬프트(SYSTEM_V4)
-   - E2_critic_verify  : 2단계 확정 검증기(CONFIRM_WORD 없는 '확정' 항목만 경량 Critic 1회 검증)
-   - E3_adaptive_topic : 붕괴 감지형 적응 주제 분할(segment 후 붕괴 시 전체 추출 폴백)
-   - E4_think_on       : thinking 모드 활성화 (qwen3 등 지원 모델)
-
-실행 예 (저장소 폴더에서):
-  python -X utf8 eval_tools/run_ablation_eval.py --mode rules --stratified 24 --seeds 1 --out eval_runs/ablation_rules
-  python -X utf8 eval_tools/run_ablation_eval.py --mode experiments --stratified 24 --seeds 1 --out eval_runs/ablation_exp
+rules 모드는 LLM 원문 응답을 한 번만 받아 캐시해 두고 규칙 조합별 점수 차이를 본다.
 """
 import argparse
 import copy
@@ -52,7 +30,7 @@ from eval_tools import run_model_eval as RME  # noqa: E402
 from eval_tools import run_topic_eval as RTE  # noqa: E402
 from eval_tools.common import load, save  # noqa: E402
 
-# ---- 신규 후보 규칙 정규식 (R11~R15, 개발 세트 오류 분석 기반 일반화) ----
+# 후보 규칙(R11~R15) 실험용 확장 패턴. 개발 세트 오류 분석에서 뽑았다.
 TIE_EXT = re.compile(
     r"(?<![\d:])(\d+)\s*(?:[:\-–対대]|to|vs\.?)\s*\1(?![\d:])|\btied?\b|동률|同数|引き分け|平票|打平",
     re.I,
@@ -91,7 +69,6 @@ REFUSAL = re.compile(
     re.I,
 )
 
-# ---- 실험 1: 4언어 확장 + 판정 경계 보강 프롬프트 (SYSTEM_V4) ----
 SYSTEM_V4 = """너는 다국어(한국어·일본어·영어·중국어) 그룹 채팅에서 '질문 / 할 일 / 결정' 항목을 뽑는 추출기다.
 요약문을 쓰지 말고, 반드시 주어진 JSON 스키마만 채워라. summary는 한국어 한 문장.
 
@@ -125,7 +102,6 @@ SYSTEM_V4 = """너는 다국어(한국어·일본어·영어·중국어) 그룹 
 - task 항목은 owner를, question 항목은 target_users를 대화에서 알 수 있으면 반드시 채운다."""
 
 
-# ---- 실험 2: 2단계 확정 검증기 (Critic) ----
 CRITIC_SYSTEM = """너는 그룹 채팅 항목의 '확정' 오판(거짓 확정)을 걸러내는 보수적 검증기다.
 주어진 각 항목은 현재 '확정'으로 분류되어 있다. 오직 해당 항목의 근거 대화만 읽고 실제로 확정된 것이 맞는지 판정하라.
 
@@ -173,7 +149,7 @@ def _dedup_and_align(items, win):
 
 def apply_extra_rules(items, win, enable_r11=False, enable_r12=False, enable_r13=False, enable_r14=False,
                       enable_r15_lex=False, enable_r2c=False):
-    """신규 후보 규칙 R11~R15 + R2c를 items에 제자리 적용한다."""
+    """후보 규칙(R11~R15, R2c)을 items에 제자리로 적용한다."""
     pos = {m["id"]: i for i, m in enumerate(win)}
     by_id = {m["id"]: m for m in win}
     log = []
@@ -186,7 +162,6 @@ def apply_extra_rules(items, win, enable_r11=False, enable_r12=False, enable_r13
         if not ms:
             continue
         confirmed_word = any(L.CONFIRM_WORD.search(m["text"]) for m in ms)
-        # R15: 4언어 확장 사전 기반 보강 (2対2/2대2 동률, 下周再定/明天再定/park that 연기, 前向きに考え/일단 보고/idk/不确定 완곡·불확실)
         if enable_r15_lex:
             if it.status in ("보류", "확정") and not confirmed_word and any(TIE_EXT.search(m["text"]) for m in ms):
                 log.append(f"R15-tie item{n}: 확장 동률 표현 -> {it.status} -> 미결")
@@ -197,7 +172,7 @@ def apply_extra_rules(items, win, enable_r11=False, enable_r12=False, enable_r13
                 it.status = "확인 필요"
                 continue
             if it.status in ("미결", "확정") and not confirmed_word and not any(TIE_EXT.search(m["text"]) for m in ms):
-                # 좁은 항목 전체 또는 넓은 항목의 후반부(마지막 2개 메시지)에 명시적 연기가 있으면 보류
+                # 긴 스레드는 앞쪽 연기 표현이 뒤에서 바뀔 수 있어 끝 두 메시지만 본다.
                 scope = ms if len(ms) <= 3 else ms[-2:]
                 if any(POSTPONE_EXT.search(m["text"]) for m in scope):
                     log.append(f"R15-postpone item{n}: 확장 연기 표현 -> {it.status} -> 보류")
@@ -214,7 +189,7 @@ def apply_extra_rules(items, win, enable_r11=False, enable_r12=False, enable_r13
                     log.append(f"R15-uncertain item{n}: 확장 불확실 반응 -> 미결")
                     it.status = "미결"
                     continue
-        # R2c: 결정(decision) 합의 가드 — 명시적 확정어 없이 '제안자 1명 + 가벼운 호응 1명(총 2명, 응답 1건)' 또는 질문형/반문 응답만 있으면 미결
+        # 질문 한 번에 한 명만 가볍게 호응하거나 반문으로 끝나면 합의로 보지 않는다.
         if enable_r2c and it.type == "decision" and it.status == "확정" and not confirmed_word:
             who = {m["user"] for m in ms}
             last_txt = ms[-1]["text"]
@@ -222,20 +197,17 @@ def apply_extra_rules(items, win, enable_r11=False, enable_r12=False, enable_r13
                 log.append(f"R2c item{n}: 결정에 명시적 2인 이상 동의 부족(단독 호응/반문) -> 미결")
                 it.status = "미결"
                 continue
-        # R13: reply_to 기반 question 대상 복구
         if enable_r13 and it.type == "question" and not it.target_users:
             rt = ms[0].get("reply_to")
             if rt in by_id and by_id[rt]["user"] != ms[0]["user"]:
                 it.target_users = [by_id[rt]["user"]]
                 log.append(f"R13 item{n}: reply_to 대상 복구 -> {it.target_users}")
-        # R14: 1인 일방 요청(수락 없는 질문/요청) task 확정 -> 미결
         if enable_r14 and it.type == "task" and it.status == "확정" and not confirmed_word:
             who = {m["user"] for m in ms}
             if len(who) < 2 and L.ASKING.search(ms[0]["text"]) and not L.COMMIT.search(ms[0]["text"]):
                 it.status = "미결"
                 log.append(f"R14 item{n}: 수락 없는 1인 요청 task 확정 -> 미결")
                 continue
-        # R12: 거절/불가/취소 표현이 마지막 응답(또는 담당자 발화)에 있고 명시적 확정어 없음 -> 미결
         if enable_r12 and it.status == "확정" and not confirmed_word:
             tail = ms[-1]
             owner_refused = bool(
@@ -247,7 +219,6 @@ def apply_extra_rules(items, win, enable_r11=False, enable_r12=False, enable_r13
                 it.status = "미결"
                 log.append(f"R12 item{n}: 거절·불가 표현 -> 미결")
                 continue
-        # R11: 조건부/잠정 표현만 있고 명시적 확정어·확정적 COMMIT 없음 -> 미결
         if enable_r11 and it.status == "확정" and not confirmed_word:
             replies = ms[1:] if len(ms) >= 2 else ms
             has_cond = any(CONDITIONAL.search(m["text"]) for m in replies)
@@ -263,7 +234,7 @@ def apply_extra_rules(items, win, enable_r11=False, enable_r12=False, enable_r13
 
 
 def card_rules_configurable(items, win, enable_r6b=True, enable_r10=True, protect_reply_to=False):
-    """live_card.card_rules 와 동일하되 R6b/R10 절제 및 R13 reply_to 근거 보호 옵션을 지원한다."""
+    """live_card.card_rules의 복사본. R6b/R10을 끄거나 reply_to 근거를 보호하는 절제 실험에 쓴다."""
     if enable_r6b and enable_r10 and not protect_reply_to:
         return L.card_rules(items, win)
     pos = {m["id"]: i for i, m in enumerate(win)}
@@ -434,7 +405,7 @@ def apply_rule_config(raw_json, conv, cfg):
 
 
 def critic_verify_confirmed(items, win, seed=0, caller=None):
-    """CONFIRM_WORD가 없는 '확정' 항목만 경량 Critic 1회 호출로 검증해 거짓 확정을 강등한다."""
+    """명시적 확정어가 없는 '확정' 항목만 Critic으로 한 번 더 걸러낸다."""
     by_id = {m["id"]: m for m in win}
     pos = {m["id"]: i for i, m in enumerate(win)}
     cands = []
@@ -444,7 +415,7 @@ def critic_verify_confirmed(items, win, seed=0, caller=None):
         ms = sorted((by_id[e] for e in it.evidence_ids if e in by_id), key=lambda m: pos[m["id"]])
         if any(L.CONFIRM_WORD.search(m["text"]) for m in ms):
             continue
-        # 앞뒤 1개 문맥 메시지까지 함께 보여 주어 오판 방지
+        # 근거만 자르면 맥락이 끊겨 오판할 수 있어 앞뒤 메시지 1개씩 붙인다.
         ev_pos = [pos[m["id"]] for m in ms]
         lo = max(0, min(ev_pos) - 1) if ev_pos else 0
         hi = min(len(win) - 1, max(ev_pos) + 1) if ev_pos else -1
@@ -472,13 +443,13 @@ def critic_verify_confirmed(items, win, seed=0, caller=None):
 
 
 def extract_adaptive_topic(conv, seed, temperature, seg_fn=None, ext_fn=None):
-    """주제 분할 -> 붕괴 감지 시 전체 추출(E) 폴백, 정상 분할 시 주제별 추출 후 병합."""
+    """주제를 먼저 나눈 뒤, 분할이 한 덩어리로 무너지면 전체 추출로 돌아간다."""
     win = RE.messages(conv)
     prompt_conv = {"participants": conv["participants"], "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
     args = SimpleNamespace(model=L.MODEL, host=L.HOST, temperature=temperature)
     t0 = time.time()
     topics, seg_rec = (seg_fn or (lambda c, s: E.segment(c, args, s)))(prompt_conv, seed)
-    # 붕괴 여부 판정 (금답 없이 예측 분포만으로)
+    # 정답 라벨 없이 예측 분포만으로 분할 붕괴를 잡는다.
     total_m = len(win)
     counts = [len(t.get("message_ids") or []) for t in topics]
     max_ratio = (max(counts) / total_m) if (counts and total_m) else 1.0
@@ -599,7 +570,6 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
         prompt_conv = {"participants": conv["participants"], "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win]}
         for seed in seeds:
             print(f"\n[{sid} seed {seed}]", flush=True)
-            # E0: V3 base
             t0 = time.time()
             try:
                 raw0, _, _ = E.call_ollama(L.MODEL, E.SYSTEM_V3, build_prompt(prompt_conv), L.HOST, seed, E.Result3, temperature)
@@ -612,14 +582,13 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
                 it0, s0 = None, 0.0
                 print(f"  E0_v3_base       : 실패 {e}", flush=True)
 
-            # E2: Critic verify on E0 output (paired!)
+            # E0 결과를 그대로 넘겨 짝지어 비교한다.
             if it0 is not None:
                 it2, sc, clog = critic_verify_confirmed(copy.deepcopy(it0), win, seed=seed)
                 m2 = E.evaluate(it2, conv)
                 cond_recs["E2_critic_verify"].append({"scenario": sid, "seed": seed, "metrics": RE.flat(m2), "seconds": round(s0 + sc, 2), "critic_log": clog})
                 print(f"  E2_critic_verify : status={m2['status_acc']:.2f} crit={m2['critical_mislabel']} rec={m2['recall']:.2f} (+{sc}s, {len(clog)}변경)", flush=True)
 
-            # E1: Prompt V4
             t1 = time.time()
             try:
                 raw1, _, _ = E.call_ollama(L.MODEL, SYSTEM_V4, build_prompt(prompt_conv), L.HOST, seed, E.Result3, temperature)
@@ -631,7 +600,6 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
             except Exception as e:  # noqa: BLE001
                 print(f"  E1_prompt_v4     : 실패 {e}", flush=True)
 
-            # E3: Adaptive topic split
             try:
                 it3, s3, tinfo = extract_adaptive_topic(conv, seed, temperature)
                 m3 = E.evaluate(it3, conv)
@@ -641,7 +609,6 @@ def run_experiments_ablation(files, seeds, temperature, out_dir, source, include
             except Exception as e:  # noqa: BLE001
                 print(f"  E3_adaptive_topic: 실패 {e}", flush=True)
 
-            # E4: Think on (optional)
             if include_think:
                 t4 = time.time()
                 orig_think = E.THINK

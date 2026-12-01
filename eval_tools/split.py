@@ -1,13 +1,5 @@
-"""개발용 70% / 평가용 30% 분리와 봉인 확인 (120개면 84 / 36).
-
-작성자별로 같은 비율(약 23·23·24 / 10·10·10)이 되도록 seed 고정으로 나눈다.
-평가용 시나리오(와 나중에 확정된 정답)의 SHA-256을 기록해, 개발 중에 바뀌지 않았는지 확인한다.
-
-  python eval_tools/split.py --make        -> eval_data/split.json (+ 평가용 시나리오 해시)
-  python eval_tools/split.py --seal-gold   -> 평가용 정답 파일 해시 추가 (정답 확정 후 1회)
-  python eval_tools/split.py --verify      -> 해시가 그대로인지 확인, 바뀌었으면 종료 코드 1
-
-개발 코드에서는 dev_ids()만 쓰고, 평가용은 최종 평가(14·15주) 때 test_ids()로 한 번만 쓴다.
+"""개발(70%) / 평가(30%) 분리와 평가용 파일 SHA-256 봉인 관리.
+실행: `python -X utf8 -m eval_tools.split --make | --seal-gold | --verify`
 """
 import argparse
 import hashlib

@@ -1,8 +1,4 @@
-"""CORE 통합 서버: LINE 웹훅, LIFF 라이브 카드, 시연 콘솔, 듀얼 모니터 쇼케이스 백엔드.
-
-실행 예 (저장소 루트에서):
-    uvicorn core.server:app --host 127.0.0.1 --port 8000
-"""
+"""CORE 통합 FastAPI 서버. 실행: `uvicorn core.server:app --host 127.0.0.1 --port 8000`."""
 from __future__ import annotations
 
 import glob
@@ -31,7 +27,6 @@ RETRY_AFTER: int = 10
 
 
 def get_log_dir() -> str:
-    """로그 디렉터리 경로를 환경변수 또는 저장소 기준 상대경로로 반환한다."""
     return os.environ.get("CORE_LOG_DIR") or os.environ.get("DEMO_LOG_DIR") or str(REPO_ROOT / "logs")
 
 
@@ -40,8 +35,6 @@ def prefix_mode() -> bool:
 
 
 class ReportStore:
-    """LIFF 사용자 캐시, 카드 열람 시각, WebGPU 기기 보고를 관리하는 SQLite 저장소."""
-
     def __init__(self, path: str | os.PathLike[str]) -> None:
         self.path = os.path.abspath(os.fspath(path))
         parent = os.path.dirname(self.path)
@@ -67,6 +60,7 @@ class ReportStore:
         now = time.time()
         with self.lock:
             if update_id is not None:
+                # 같은 기기가 1시간 안에 보낸 후속 측정만 기존 행에 덮어쓴다.
                 cur = self.con.execute(
                     "UPDATE webgpu_reports SET data=?, updated_at=? WHERE id=? AND received_at > ?",
                     (text, now, update_id, now - 3600),
@@ -142,7 +136,6 @@ _report_store: ReportStore | None = None
 
 
 def get_report_store() -> ReportStore:
-    """LIFF 보조 SQLite 저장소를 지연 초기화해 반환한다."""
     global _report_store
     with _REPORT_LOCK:
         if _report_store is None:
@@ -152,7 +145,6 @@ def get_report_store() -> ReportStore:
 
 
 def configure_report_store(path: str | os.PathLike[str] | None = None) -> ReportStore | None:
-    """LIFF 보조 저장소 경로를 재설정한다(테스트 격리용)."""
     global _report_store
     with _REPORT_LOCK:
         if _report_store is not None:
@@ -167,7 +159,6 @@ def configure_report_store(path: str | os.PathLike[str] | None = None) -> Report
         return _report_store
 
 
-# ---- FastAPI 앱 및 미들웨어 ----
 app = FastAPI(title="CORE Live Card & Showcase Server")
 app.include_router(webhook.router)
 
@@ -175,17 +166,18 @@ app.include_router(webhook.router)
 @app.middleware("http")
 async def demo_local_only(request: Request, call_next: Any) -> Any:
     path = request.url.path
+    # 시연 경로는 그룹 메시지와 LLM 트리거를 노출하므로 터널/프록시 경유 외부 접근을 차단한다.
     if path.startswith("/demo") or path.startswith("/api/demo"):
         host = request.client.host if request.client else ""
         if host not in LOCAL_HOSTS or "cf-connecting-ip" in request.headers or "x-forwarded-for" in request.headers:
             return JSONResponse({"detail": "시연 화면은 서버 컴퓨터에서만 열 수 있습니다"}, status_code=403)
     resp = await call_next(request)
+    # 서버 재시작 후 LINE 인앱 브라우저가 옛 정적 파일을 캐시에서 꺼내지 못하게 막는다.
     if path.startswith(("/demo", "/liff")):
         resp.headers["Cache-Control"] = "no-cache"
     return resp
 
 
-# ---- LIFF 설정 및 WebGPU 기기 보고 ----
 @app.get("/api/config")
 def config() -> dict[str, str]:
     return {
@@ -210,12 +202,11 @@ async def webgpu_report(req: Request, update: int | None = None) -> dict[str, An
     return {"ok": True, "id": row_id}
 
 
-# ---- 실제 대화 카드 API ----
 _token_cache: dict[str, tuple[float, dict[str, str]]] = {}
 
 
 def verify_token(token: str) -> dict[str, str]:
-    """LIFF 액세스 토큰을 LINE에 검증해 사용자 ID와 표시 이름을 얻는다."""
+    """클라이언트가 보낸 이름은 신뢰하지 않고 LINE API에서 직접 검증한다(5분 캐시)."""
     if not token:
         raise HTTPException(401, "access token required")
     hit = _token_cache.get(token)
@@ -269,7 +260,9 @@ class LiveReq(BaseModel):
 
 
 JOBS: dict[tuple[Any, ...], dict[str, Any]] = {}
+# 시연 중 Ollama가 일시 실패하더라도 직전 성공 카드를 stale 표시와 함께 돌려주기 위한 백업.
 LAST_GOOD: dict[tuple[Any, ...], dict[str, Any]] = {}
+# 로컬 단일 GPU 환경에서 추론 요청이 겹치지 않도록 직렬화한다.
 LLM_LOCK = threading.Lock()
 
 
@@ -338,7 +331,6 @@ def live_opened(req: LiveReq) -> dict[str, bool]:
     return {"ok": True}
 
 
-# ---- 시연용 화면 및 로컬 전용 API ----
 DEMO: dict[str, Any] = {"status": "idle", "group_id": None, "cards": {}, "progress": "", "at": None}
 
 
@@ -407,6 +399,7 @@ def demo_status() -> dict[str, Any]:
 
 
 def _warm(group_id: str) -> None:
+    # 콘솔에서 '다시 만들기'를 누를 때는 추출 캐시까지 비워 새로 뽑도록 한다.
     live_card.clear_caches()
     try:
         people = live_card.participants(group_messages(group_id))
@@ -437,7 +430,6 @@ def _warm(group_id: str) -> None:
 
 @app.post("/api/demo/warm")
 def demo_warm() -> dict[str, Any]:
-    """최신 그룹의 참여자 전원 카드를 미리 생성한다."""
     if DEMO["status"] == "running":
         return {k: v for k, v in DEMO.items() if k != "cards"}
     latest = webhook.get_store().latest_group()
@@ -465,7 +457,7 @@ def demo_cards() -> dict[str, Any]:
 
 @app.post("/api/demo/reset")
 def demo_reset() -> dict[str, Any]:
-    """리허설 기록 정리: 두 DB를 백업한 뒤 카드 열람 시각과 작업 캐시만 비운다."""
+    """두 DB를 먼저 백업한 뒤 카드 열람 시각과 메모리 캐시만 초기화한다(메시지는 보존)."""
     backup_dir = os.path.join(get_log_dir(), "backup_" + time.strftime("%Y%m%d_%H%M%S"))
     os.makedirs(backup_dir, exist_ok=True)
     msg_store = webhook.get_store()
@@ -526,7 +518,6 @@ def demo_experiments() -> dict[str, Any]:
     }
 
 
-# ---- 듀얼 모니터 쇼케이스 동기화 및 실시간 Ollama 스트림 API ----
 SHOWCASE_LOCK = threading.Lock()
 SHOWCASE_SUBS: set[queue.Queue[str]] = set()
 SHOWCASE_STATE: dict[str, Any] = {
@@ -678,7 +669,6 @@ def _inject_latest_benchmarks(bm: dict[str, Any]) -> None:
 
 @app.get("/api/demo/showcase/bundle")
 def demo_showcase_bundle() -> dict[str, Any]:
-    """듀얼 모니터 쇼케이스용 통합 번들(시나리오, 규칙 트레이스, 최신 벤치마크)."""
     bundle = _load_json_safe(REPO_ROOT / "demo" / "showcase_bundle.json") or {"meta": {}, "benchmarks": {}}
     bundle.setdefault("meta", {})["model"] = live_card.MODEL
     _inject_latest_benchmarks(bundle.setdefault("benchmarks", {}))
@@ -690,7 +680,7 @@ LIVE_STREAM_LOCK = threading.Lock()
 
 @app.post("/api/demo/showcase/live-stream")
 def demo_showcase_live_stream() -> Any:
-    """로컬 Ollama 스트리밍(thinking, JSON 토큰, 규칙 엔진 로그)을 SSE로 중계한다."""
+    # 락 획득과 해제는 SSE 제너레이터 내부 try/finally로 묶어 클라이언트 중도 이탈 시 누수를 막는다.
     if LIVE_STREAM_LOCK.locked():
         return JSONResponse({"detail": "live-stream already running"}, status_code=409)
     bundle = _load_json_safe(REPO_ROOT / "demo" / "showcase_bundle.json") or {}

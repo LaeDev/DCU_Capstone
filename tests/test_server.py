@@ -1,7 +1,3 @@
-"""core.server(LIFF, WebGPU 보고, 정적 파일, 웹훅 통합) 자체 검사.
-
-실행: python -X utf8 -m unittest tests/test_server.py -v
-"""
 import json
 import os
 import shutil
@@ -59,8 +55,9 @@ class LiffServerTest(unittest.TestCase):
         self.assertTrue(json.loads(row[0])["llm"]["ok"])
         rstore.con.execute("UPDATE webgpu_reports SET received_at=received_at-7200 WHERE id=?", (r1["id"],))
         rstore.con.commit()
+        # 1시간 지난 보고는 덮어쓰지 않고 새 행으로 저장한다.
         r3 = self.c.post(f"/api/webgpu-report?update={r1['id']}", json={"x": 1}).json()
-        self.assertNotEqual(r3["id"], r1["id"])  # 1시간 지난 보고는 덮어쓰지 않고 새로 저장
+        self.assertNotEqual(r3["id"], r1["id"])
         self.assertEqual(self.c.post("/api/webgpu-report", content=b"[1]").status_code, 400)
         self.assertEqual(self.c.post("/api/webgpu-report", content=b"{").status_code, 400)
         self.assertEqual(self.c.post("/api/webgpu-report", content=b"{" + b" " * 100_001 + b"}").status_code, 413)
@@ -91,7 +88,6 @@ class LiffServerTest(unittest.TestCase):
         self.assertEqual(payload["card_opens_cleared"], 1)
         self.assertTrue(os.path.exists(os.path.join(payload["backup"], "messages.db")))
         self.assertTrue(os.path.exists(os.path.join(payload["backup"], "reports.db")))
-        # 메시지는 보존되고 card_opens만 초기화된다.
         self.assertEqual(webhook.get_store().stats()["stored"], 1)
         self.assertEqual(server.get_report_store().count_card_opens(), 0)
 

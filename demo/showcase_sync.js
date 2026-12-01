@@ -1,5 +1,5 @@
-// CORE Dual-Monitor Showcase Sync (BroadcastChannel + Server SSE)
-// Monitor 2 (stage.html) publishes events; Monitor 1 (terminal.html) subscribes in real time.
+// 듀얼 모니터 창(stage.html -> terminal.html) 동기화.
+// 동일 프로필 창은 BroadcastChannel로 즉시 전달하고, 분리된 크롬 프로필 간에는 서버 SSE로 중계한다.
 (function (global) {
   const CHANNEL_NAME = "core-showcase-sync";
   const seen = new Set();

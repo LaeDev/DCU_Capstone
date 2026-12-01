@@ -1,4 +1,3 @@
-// 시연 화면 공통: 상단 메뉴, 요소 만들기, 언어별 라벨
 const LANG = {ko: "한", ja: "日", en: "EN", zh: "中"};
 const ST = {ko: {confirmed: "확정", open: "미결", hold: "보류", check: "확인 필요"},
   ja: {confirmed: "確定", open: "未決", hold: "保留", check: "要確認"},
@@ -30,7 +29,6 @@ async function api(path, opts) {
   return j;
 }
 
-// 흐리는 표현에 형광 표시
 function highlight(text, phrases) {
   const f = document.createDocumentFragment();
   if (!phrases || !phrases.length) { f.append(text); return f; }
@@ -46,7 +44,8 @@ function ago(ms) {
 }
 
 function nav(active) {
-  if (new URLSearchParams(location.search).has("embed")) return;  // inside auto.html: its own bar replaces the menu
+  // auto.html 내부 iframe으로 열렸을 때는 상위 진행 바가 메뉴를 대신한다.
+  if (new URLSearchParams(location.search).has("embed")) return;
   const pages = [["index.html", "진행자 콘솔"], ["auto.html", "자동 진행"], ["cards.html", "사람별 카드"], ["hedge.html", "흐리는 표현"], ["eval.html", "평가 결과"]];
   const n = el("nav", {}, el("b", {}, "CORE ", el("span", {}, "demo")));
   for (const [href, label] of pages) n.append(el("a", href === active ? {href, "aria-current": "page"} : {href}, label));

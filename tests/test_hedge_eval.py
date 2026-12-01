@@ -1,4 +1,3 @@
-"""eval_tools.run_hedge_eval 자체 검사 (가짜 LLM).  실행: python -X utf8 -m unittest tests/test_hedge_eval.py -v"""
 import json
 import os
 import shutil
@@ -23,17 +22,15 @@ class HedgeEvalTest(unittest.TestCase):
         hedges = [c for c in cases if not c["is_control"]]
         ctls = [c for c in cases if c["is_control"]]
         self.assertEqual((len(hedges), len(ctls)), (24, 4))
-        # 각 언어에 정규식 밖 완곡 표현 1개 이상 포함
         out_of_regex = [c for c in hedges if not c["regex_covered"]]
         self.assertEqual(len(out_of_regex), 4)
 
     def test_paired_ablation_and_report(self):
-        # 첫 번째 완곡 케이스(H_ja_ev1)와 대조군(H_ko_ctl)으로 짝지은 비교 검증
         cases = [c for c in H.builtin_cases() if c["scenario_id"] in ("H_ja_ev1", "H_ko_ctl")]
 
         def fake_call(conv, seed, temp):
             ids = [m["id"] for m in conv["messages"]]
-            # 가짜 LLM은 일부러 두 케이스 모두 '확정'으로 오분류한다 -> full_rules는 H_ja_ev1만 강등하고 H_ko_ctl은 유지해야 함
+            # 가짜 LLM이 둘 다 확정으로 오판하도록 두고, 규칙이 완곡 케이스만 강등하는지 본다.
             item = {"type": "decision", "summary": "항목", "status": "확정", "owner": None,
                     "target_users": [], "evidence_ids": ids[:3], "confidence": 0.9}
             return json.dumps({"items": [item]}, ensure_ascii=False), 0.1, {}

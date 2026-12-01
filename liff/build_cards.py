@@ -1,10 +1,5 @@
-"""카드 쇼케이스 데이터(cards.json) 생성.
-
-같은 방·같은 시각이라도 사람마다 언어와 담기는 항목이 다른 카드를 보여주는 데모다.
-카드 내용은 sample_conversation.json의 정답(사람이 단 상태)을 바탕으로 사람이 작성한 예시이며 모델 출력이 아니다.
-근거 메시지 원문은 sample_conversation.json에서 그대로 가져온다.
-
-실행: python liff/build_cards.py  -> liff/cards.json
+"""쇼케이스용 cards.json 생성 스크립트 (python liff/build_cards.py).
+모델 출력이 아니라 data/sample_conversation.json의 정답을 바탕으로 작성한 고정 데모 데이터다.
 """
 import json
 import os

@@ -1,4 +1,3 @@
-"""eval_tools.run_model_eval 및 다중 모델 think 폴백 자체 검사.  실행: python -X utf8 -m unittest tests/test_model_eval.py -v"""
 import json
 import os
 import tempfile
@@ -49,7 +48,8 @@ class T(unittest.TestCase):
             out1, _, _ = E.call_ollama("non-think-model", "s", "u", "http://x", 0)
             out2, _, _ = E.call_ollama("non-think-model", "s", "u", "http://x", 0)
         self.assertEqual((out1, out2), ('{"items": []}', '{"items": []}'))
-        self.assertEqual(len(seen), 3)  # 1st call: 400 with think -> retry without; 2nd call: cached, no think sent
+        # 첫 호출은 think 포함 400 후 재시도로 2번, 두 번째 호출은 캐시 덕분에 바로 1번만 간다.
+        self.assertEqual(len(seen), 3)
         self.assertIn("think", seen[0])
         self.assertNotIn("think", seen[1])
         self.assertNotIn("think", seen[2])
@@ -77,7 +77,6 @@ class T(unittest.TestCase):
             self.assertEqual(rows[0]["overall"]["status_acc"]["mean"], 1.0)
             self.assertEqual(rows[1]["overall"]["status_acc"]["mean"], 0.0)
             self.assertTrue(os.path.exists(os.path.join(out, "models.md")))
-            # resume skips completed models
             prev_n = len(calls)
             M.run_models(["good:8b", "weak:4b"], [f], [1], 0.0, True, out, "files", resume=True, unload=False, warmup=False)
             self.assertEqual(len(calls), prev_n)

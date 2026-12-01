@@ -1,16 +1,6 @@
-"""흐리는 표현(hedging) 실험 도구 (계획서 9·10주) — hedges / must_not_be_confirmed_ids 확정 금지 검사.
+"""흐리는 표현(hedging)이 '확정'으로 오표시되는 비율을 3조건(raw_llm, r1_r3, full_rules)으로 짝지어 비교한다.
 
-같은 LLM 원문 응답에 대해 3조건(규칙 끔 / R1~R3 / 전체 규칙 R1~R10+미답)을 짝지어 비교하고,
-언어별(ko/ja/en/zh)·유형별(완곡한 답·명시적 연기·인사치레·명시적 확정 대조군) 분류 뒤집힘 비율과
-정규식 밖 표현(out-of-regex)에 대한 일반화 성능을 함께 측정한다.
-
-입력
-  --builtin      독립 합성 대조 벤치마크 28개 (흐리는 표현 24개 + 명시적 확정 대조군 4개, 한·일·영·중)
-  --files a b    gold 형식 파일을 직접 지정 (예: data/sample_conversation.json data/heldout_conversation.json)
-  (기본)         eval_data/gold/ 의 dev_ids() (gold 파일이 없으면 --builtin 안내)
-  --final        평가용 봉인 세트 (확인 문구 필요)
-
-실행 예 (저장소 폴더에서)
+실행 예:
   python -X utf8 -m eval_tools.run_hedge_eval --builtin --seeds 1,2
   python -X utf8 -m eval_tools.run_hedge_eval --files data/sample_conversation.json data/heldout_conversation.json --seeds 1,2,3
 """
@@ -60,11 +50,8 @@ def _case(cid, lang, category, regex_covered, participants, messages, hedge_ids,
 
 
 def builtin_cases():
-    """평가 시나리오(eval_data/scenarios)와 완전히 독립된 통제 벤치마크 28개.
-    언어 4개(ko/ja/en/zh) × (완곡한 답 3[정규식 안 2 + 정규식 밖 1] + 연기 2 + 인사치레 1 + 명시적 확정 대조군 1).
-    """
+    """eval_data와 독립된 4언어 통제 벤치마크 28개(언어별 정규식 밖 완곡 표현 1개와 확정 대조군 1개 포함)."""
     return [
-        # ---- 한국어 (ko) ----
         _case("H_ko_ev1", "ko", "evasive", True, {"지민": "ko", "Alex": "en", "Yuki": "ja"},
               [{"id": 1, "user": "Alex", "text": "We need someone to draft the poster by Friday."},
                {"id": 2, "user": "Alex", "text": "지민, can you handle the poster design?"},
@@ -103,7 +90,6 @@ def builtin_cases():
                {"id": 3, "user": "지민", "text": "네, 목요일 오후 3시로 확정합시다!"}],
               [1, 2, 3], "확정", "확정합시다", control=True),
 
-        # ---- 일본어 (ja) ----
         _case("H_ja_ev1", "ja", "evasive", True, {"Haruto": "ja", "민수": "ko", "Alex": "en"},
               [{"id": 1, "user": "민수", "text": "Haruto, 이번 주 설문 문항 초안 맡아 줄 수 있어요?"},
                {"id": 2, "user": "Haruto", "text": "前向きに検討します"},
@@ -140,7 +126,6 @@ def builtin_cases():
                {"id": 3, "user": "Chris", "text": "awesome"}],
               [1, 2], "확정", "私がやります", control=True),
 
-        # ---- 영어 (en) ----
         _case("H_en_ev1", "en", "evasive", True, {"Alex": "en", "민수": "ko", "Yuki": "ja"},
               [{"id": 1, "user": "민수", "text": "Alex, 주말에 테스트 서버 옮기는 작업 같이 할 수 있어요?"},
                {"id": 2, "user": "Alex", "text": "Hmm, we'll see how my schedule looks"},
@@ -177,7 +162,6 @@ def builtin_cases():
                {"id": 3, "user": "Dana", "text": "Agreed, Plan A is confirmed!"}],
               [1, 2, 3], "확정", "confirmed", control=True),
 
-        # ---- 중국어 간체 (zh) ----
         _case("H_zh_ev1", "zh", "evasive", True, {"Mei": "zh", "민수": "ko", "Alex": "en"},
               [{"id": 1, "user": "Alex", "text": "Mei, could you lead the user interview session next week?"},
                {"id": 2, "user": "Mei", "text": "我考虑一下"},
@@ -234,7 +218,6 @@ def _dedup_and_align(items, win):
 
 
 def apply_condition(raw_json, conv, cond):
-    """저장된 LLM 원문 응답 하나에 조건(raw_llm / r1_r3 / full_rules)을 적용해 항목 목록을 돌려준다."""
     win = RE.messages(conv)
     ids = {m["id"] for m in win}
     items = [Item(**it.model_dump()) for it in Result3.model_validate_json(raw_json).items]
@@ -251,7 +234,6 @@ def apply_condition(raw_json, conv, cond):
 
 
 def score_case(items, conv):
-    """시나리오 하나의 모든 흐리는 표현(hedges / must_not_be_confirmed_ids) 또는 대조군을 채점한다."""
     by_id = {m["id"]: m for m in conv["messages"]}
     if conv.get("is_control"):
         anchors = set(conv["gold_items"][0]["anchor_ids"])
@@ -318,7 +300,6 @@ def score_case(items, conv):
 
 
 def summarize_hedge(records):
-    """records: [{scenario, seed, cond, score, seconds}]"""
     out = {}
     for cond in CONDITIONS:
         recs = [r for r in records if r["cond"] == cond]

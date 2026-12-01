@@ -1,8 +1,6 @@
-"""메시지 저장소 추상화: SQLite(WAL + 스레드 잠금)와 PostgreSQL을 같은 인터페이스로 전환한다.
-
-기본값은 SQLite 파일 경로(core_messages.db)이며, 환경변수 DATABASE_URL이
-postgresql:// 또는 postgres://로 시작하면 PostgreSQL 백엔드를 사용한다(psycopg 설치 필요).
-스키마 DDL은 core/schema_postgres.sql과 일치한다.
+"""SQLite(WAL)와 PostgreSQL을 같은 인터페이스로 쓰는 메시지 저장소.
+DATABASE_URL이 postgresql:// 또는 postgres://로 시작하면 PostgreSQL로 전환되며,
+스키마는 core/schema_postgres.sql과 맞춘다.
 """
 from __future__ import annotations
 
@@ -17,8 +15,6 @@ DEFAULT_SQLITE_DB = "core_messages.db"
 
 @runtime_checkable
 class MessageStore(Protocol):
-    """웹훅 수신과 라이브 카드 생성이 공유하는 메시지 저장소 인터페이스."""
-
     def insert_message(
         self,
         webhook_event_id: str,
@@ -47,8 +43,6 @@ class MessageStore(Protocol):
 
 
 class SQLiteMessageStore:
-    """로컬 개발 및 부스 시연용 SQLite(WAL) 메시지 저장소."""
-
     def __init__(self, path: str | os.PathLike[str] = DEFAULT_SQLITE_DB) -> None:
         self.path = os.path.abspath(os.fspath(path))
         parent = os.path.dirname(self.path)
@@ -70,6 +64,7 @@ class SQLiteMessageStore:
               quoted_message_id TEXT
             )"""
         )
+        # quoted_message_id가 없던 초기 로컬 DB 파일을 그대로 열 수 있도록 컬럼을 보강한다.
         cols = {r[1] for r in self.con.execute("PRAGMA table_info(messages)").fetchall()}
         if "quoted_message_id" not in cols:
             self.con.execute("ALTER TABLE messages ADD COLUMN quoted_message_id TEXT")
@@ -86,7 +81,7 @@ class SQLiteMessageStore:
         is_redelivery: bool | int,
         quoted_message_id: str | None = None,
     ) -> bool:
-        """새 메시지를 저장한다. 이미 같은 webhook_event_id가 있으면 중복으로 폐기하고 False를 반환한다."""
+        """중복된 webhook_event_id는 무시하고 False를 돌려준다."""
         with self.lock:
             try:
                 self.con.execute(
@@ -169,8 +164,6 @@ class SQLiteMessageStore:
 
 
 class PostgresMessageStore:
-    """운영 환경용 PostgreSQL 저장소 (psycopg v3 드라이버 사용)."""
-
     def __init__(self, dsn: str) -> None:
         try:
             import psycopg  # type: ignore
@@ -275,6 +268,7 @@ class PostgresMessageStore:
         return [{"group_id": g, "count": n, "last_ts": ts} for g, n, ts in rows]
 
     def backup_to(self, dest_path: str | os.PathLike[str]) -> bool:
+        # 파일 단위 온라인 백업은 SQLite 전용이며 PostgreSQL은 pg_dump로 따로 처리한다.
         return False
 
     def close(self) -> None:
@@ -283,7 +277,6 @@ class PostgresMessageStore:
 
 
 def resolve_default_db_target() -> str:
-    """환경변수 우선순위에 따라 기본 저장소 대상(DSN 또는 SQLite 경로)을 결정한다."""
     return (
         os.environ.get("DATABASE_URL")
         or os.environ.get("CORE_DB_PATH")
@@ -293,7 +286,6 @@ def resolve_default_db_target() -> str:
 
 
 def open_message_store(dsn_or_path: str | os.PathLike[str] | None = None) -> SQLiteMessageStore | PostgresMessageStore:
-    """DSN 또는 파일 경로로 알맞은 메시지 저장소 구현체를 연다."""
     target = os.fspath(dsn_or_path) if dsn_or_path is not None else resolve_default_db_target()
     if target.startswith(("postgresql://", "postgres://")):
         return PostgresMessageStore(target)

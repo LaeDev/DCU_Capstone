@@ -1,4 +1,3 @@
-"""평가 데이터 도구 자체 검사.  실행: python -X utf8 -m unittest tests/test_eval_tools.py -v"""
 import csv
 import os
 import shutil
@@ -15,7 +14,7 @@ REPO = str(Path(__file__).resolve().parent.parent)
 
 class FleissKappa(unittest.TestCase):
     def test_wikipedia_example(self):
-        # en.wikipedia.org/wiki/Fleiss'_kappa 의 예시: 10개 항목, 14명, 5개 범주 -> 0.210
+        # Wikipedia Fleiss' kappa 예시(10항목, 14명, 5범주): k=0.210, Pbar=0.378, Pe=0.213
         t = [[0, 0, 0, 0, 14], [0, 2, 6, 4, 2], [0, 0, 3, 5, 6], [0, 3, 9, 2, 0], [2, 2, 8, 1, 1],
              [7, 7, 0, 0, 0], [3, 2, 6, 3, 0], [2, 5, 3, 2, 2], [6, 5, 2, 1, 0], [0, 2, 2, 3, 7]]
         k, Pbar, Pe = agreement.fleiss_kappa(t)
@@ -25,7 +24,8 @@ class FleissKappa(unittest.TestCase):
 
     def test_perfect_and_undefined(self):
         self.assertAlmostEqual(agreement.fleiss_kappa([[2, 0], [0, 2], [2, 0]])[0], 1.0)
-        self.assertIsNone(agreement.fleiss_kappa([[2, 0], [2, 0]])[0])  # 모두 같은 값이면 계산 불가
+        # 전원 동일 범주면 분모가 0이라 None 반환
+        self.assertIsNone(agreement.fleiss_kappa([[2, 0], [2, 0]])[0])
 
     def test_rejects_uneven_raters(self):
         with self.assertRaises(ValueError):
@@ -60,7 +60,8 @@ class Pipeline(unittest.TestCase):
             save(to_scenario(conv, r["scenario_id"], r["creator"]), os.path.join(paths(self.root)["scen"], r["scenario_id"] + ".json"))
             for j, who in enumerate((r["annotator_1"], r["annotator_2"])):
                 labels = {g["gid"]: {"type": g["type"], "status": g["status"], "target": g.get("target")} for g in conv["gold_items"]}
-                if j == 1:  # 두 번째 표시자는 첫 항목 상태만 다르게
+                # 불일치 케이스를 만들려고 두 번째 표시자만 첫 항목 상태를 바꾼다.
+                if j == 1:
                     first = conv["gold_items"][0]["gid"]
                     labels[first]["status"] = "미결" if labels[first]["status"] != "미결" else "보류"
                 save({"scenario_id": r["scenario_id"], "annotator": who, "labels": labels},
@@ -82,13 +83,14 @@ class Pipeline(unittest.TestCase):
         self.assertLess(rep["status"]["kappa"], 1.0)
         self.assertEqual(rep["status"]["items"], 81)
         n = agreement.write_disagreements(data, os.path.join(self.root, "disagreements.csv"))
-        self.assertEqual(n, 9)  # 시나리오마다 첫 항목 상태 1칸
+        self.assertEqual(n, 9)
         written, unresolved = agreement.merge(data, self.root)
         self.assertEqual(written, 0)
         self.assertEqual(len(unresolved), 9)
         with open(os.path.join(self.root, "disagreements.csv"), encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
-        for r in rows:  # 조정: 첫 번째 표시자 값을 채택
+        # 조정안으로 첫 번째 표시자 값을 채택한다.
+        for r in rows:
             r["adjudicated_value"] = r["values"].split(" | ")[0].split("=", 1)[1]
         with open(os.path.join(self.root, "adjudication.csv"), "w", encoding="utf-8-sig", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -105,8 +107,8 @@ class Pipeline(unittest.TestCase):
         sp = split.make(self.root)
         self.assertEqual((len(sp["dev"]), len(sp["test"])), (6, 3))
         creators = {load(os.path.join(p["scen"], s + ".json"))["creator"] for s in sp["test"]}
-        self.assertEqual(len(creators), 3)  # 작성자별로 1개씩
-        self.assertEqual(split.make(self.root)["test"], sp["test"])  # seed 고정이라 같은 결과
+        self.assertEqual(len(creators), 3)
+        self.assertEqual(split.make(self.root)["test"], sp["test"])
         split.seal_gold(self.root)
         self.assertEqual(split.verify(self.root), [])
         t = os.path.join(p["gold"], sp["test"][0] + ".json")

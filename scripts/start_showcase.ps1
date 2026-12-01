@@ -1,18 +1,11 @@
-﻿<#
-.SYNOPSIS
-  CORE 듀얼 모니터 쇼케이스 실행 스크립트 (Monitor 2 = stage.html, Monitor 1 = terminal.html)
-.DESCRIPTION
-  1) 선택적 env.ps1(CORE_ENV_ROOT 또는 저장소 상위 폴더)이 있으면 적용
-  2) Ollama 서버(OLLAMA_URL, 기본 127.0.0.1:11434) 및 CORE 통합 서버(uvicorn core.server:app) 확인 및 기동
-  3) Chrome 또는 Edge 2개 창을 각각 외부/노트북 모니터 좌표에 --kiosk(또는 -Windowed)로 실행
-#>
+﻿# 듀얼 모니터 부스 쇼케이스 실행 스크립트 (Monitor 1 = terminal.html, Monitor 2 = stage.html).
 param(
     [int]$StageX = 2560, [int]$StageY = 0, [int]$StageW = 1920, [int]$StageH = 1080,
     [int]$TermX  = 0,    [int]$TermY  = 0, [int]$TermW  = 2048, [int]$TermH  = 1280,
     [int]$Port   = 8000,
     [string]$EnvRoot = "",
     [string]$PythonExe = "",
-    [switch]$Windowed   # 테스트 시 전체화면(--kiosk) 대신 일반 앱 창으로 열기
+    [switch]$Windowed
 )
 
 $ErrorActionPreference = "Stop"
@@ -55,7 +48,6 @@ function Test-Http($url) {
     try { $null = Invoke-RestMethod -Uri $url -TimeoutSec 2; return $true } catch { return $false }
 }
 
-# 1. Ollama 확인 및 기동
 if (-not (Test-Http "$OllamaHost/api/tags")) {
     Write-Host "[1/3] Starting Ollama..." -ForegroundColor Cyan
     $OllamaStarter = Join-Path $Root "start_ollama.ps1"
@@ -72,7 +64,6 @@ if (-not (Test-Http "$OllamaHost/api/tags")) {
     Write-Host "[1/3] Ollama OK ($OllamaHost)" -ForegroundColor Green
 }
 
-# 2. CORE 서버(uvicorn core.server:app) 확인 및 기동
 $ServerUrl = "http://127.0.0.1:$Port"
 if (-not (Test-Http "$ServerUrl/api/demo/status")) {
     Write-Host "[2/3] Starting CORE server on $ServerUrl ..." -ForegroundColor Cyan
@@ -92,7 +83,6 @@ if (-not (Test-Http "$ServerUrl/api/demo/status")) {
     Write-Host "[2/3] CORE server OK ($ServerUrl)" -ForegroundColor Green
 }
 
-# 3. Chrome 또는 Edge 찾기 및 듀얼 모니터 창 2개 실행
 $BrowserCandidates = @(
     "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
     "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
@@ -109,6 +99,7 @@ $ProfileStage = Join-Path $CacheDir "chrome_showcase_stage"
 $ProfileTerm  = Join-Path $CacheDir "chrome_showcase_terminal"
 New-Item -ItemType Directory -Force -Path $ProfileStage, $ProfileTerm | Out-Null
 
+# Alt+F4 등으로 키오스크 창을 닫은 뒤 재실행할 때 '페이지 복구' 말풍선이 뜨지 않게 프로필 상태를 정리한다.
 function Clear-ChromeCrashState($ProfileDir) {
     $def = Join-Path $ProfileDir "Default"
     $sess = Join-Path $def "Sessions"

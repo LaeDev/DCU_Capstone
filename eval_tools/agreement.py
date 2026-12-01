@@ -1,11 +1,8 @@
-"""교차 정답 표시의 일치도(플라이스 카파)를 계산하고, 불일치 목록을 만들고, 정답 파일을 확정한다.
+"""교차 라벨링 일치도(플라이스 카파) 계산, 불일치 CSV 출력, 조정 완료 후 정답(--merge) 확정.
 
-1) 일치도:  python eval_tools/agreement.py
-   -> 항목 종류(type)·상태(status)·대상(target)별 카파, 관측 일치율, 우연 일치율
-   -> eval_data/disagreements.csv (두 표시자의 값이 다른 칸, adjudicated_value는 비어 있음)
-2) 조정:   disagreements.csv를 eval_data/adjudication.csv로 복사해 adjudicated_value를 팀이 합의해 채운다.
-3) 확정:   python eval_tools/agreement.py --merge
-   -> 일치한 값 또는 조정 값으로 eval_data/gold/<시나리오>.json 생성 (poc2 평가기와 같은 형식)
+실행:
+  python -X utf8 -m eval_tools.agreement          # 카파 출력 + eval_data/disagreements.csv 생성
+  python -X utf8 -m eval_tools.agreement --merge  # adjudication.csv 반영해 eval_data/gold/ 생성
 """
 import argparse
 import csv
@@ -22,7 +19,7 @@ FIELDS = ["type", "status", "target"]
 
 
 def fleiss_kappa(table):
-    """table: 항목별 범주 빈도 행렬(각 행의 합 = 표시자 수 n). 반환: (kappa, 관측 일치율, 우연 일치율)"""
+    """각 행의 합(표시자 수)이 같은 빈도 행렬에서 (kappa, 관측 일치율, 우연 일치율)을 계산한다."""
     N = len(table)
     n = sum(table[0])
     if N == 0 or n < 2 or any(sum(r) != n for r in table):
@@ -37,7 +34,6 @@ def fleiss_kappa(table):
 
 
 def collect(root=None):
-    """시나리오별 {gid: {field: [표시자별 값]}} 와 표시자 이름 목록"""
     p = paths(root)
     data = {}
     for sid in scenario_ids(root):

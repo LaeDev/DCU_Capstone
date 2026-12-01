@@ -1,5 +1,5 @@
--- CORE PostgreSQL 스키마 (SQLite core_messages.db + liff_reports.db와 동일 구조)
--- 적용 예: psql "$DATABASE_URL" -f core/schema_postgres.sql
+-- 로컬 SQLite(core_messages.db, liff_reports.db)와 짝을 맞추는 PostgreSQL 스키마.
+-- 적용: psql "$DATABASE_URL" -f core/schema_postgres.sql
 
 CREATE TABLE IF NOT EXISTS messages (
     id BIGSERIAL PRIMARY KEY,

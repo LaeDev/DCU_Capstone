@@ -1,10 +1,5 @@
-"""주제 분할(core.extractor.segment) 품질 평가 도구: 순수 Python ARI, NMI, 분할 붕괴 감지.
-
-계획서 기준: 주제 묶기는 ARI(Adjusted Rand Index)와 NMI(Normalized Mutual Information)로 평가하고,
-한 주제로 뭉개지는 분할 실패(collapse)를 자동 감지해 전체 추출(E)로 폴백할지 판단하는 근거로 쓴다.
-
-실행 예 (저장소 폴더에서):
-  python -X utf8 -m eval_tools.run_topic_eval --files data/sample_conversation.json data/heldout_conversation.json --seeds 1,2,3
+"""주제 분할(core.extractor.segment) 품질을 ARI, NMI와 단일 클러스터 붕괴 비율로 측정한다.
+실행 예: `python -X utf8 -m eval_tools.run_topic_eval --files data/sample_conversation.json data/heldout_conversation.json --seeds 1,2,3`
 """
 import argparse
 import math
@@ -31,7 +26,6 @@ def _comb2(n):
 
 
 def adjusted_rand_index(gold_labels, pred_labels):
-    """외부 라이브러리 없는 정확한 ARI (1.0 = 완전 일치, 0.0 = 무작위/단일 클러스터 붕괴)."""
     n = len(gold_labels)
     if n < 2 or len(pred_labels) != n:
         return 0.0
@@ -53,7 +47,7 @@ def adjusted_rand_index(gold_labels, pred_labels):
 
 
 def normalized_mutual_information(gold_labels, pred_labels):
-    """외부 라이브러리 없는 정확한 NMI (기하평균/산술평균 중 표준 산술평균 2*MI / (H(G)+H(P)))."""
+    """산술평균 정규화 2 * MI / (H(G) + H(P)) 기준 NMI."""
     n = len(gold_labels)
     if n == 0 or len(pred_labels) != n:
         return 0.0
@@ -75,7 +69,6 @@ def normalized_mutual_information(gold_labels, pred_labels):
 
 
 def gold_topic_map(conv):
-    """gold_items의 anchor_ids로부터 메시지별 정답 주제 라벨을 만든다(어느 항목에도 없으면 'chitchat')."""
     gmap = {}
     for g in conv.get("gold_items") or []:
         for mid in g.get("anchor_ids") or []:

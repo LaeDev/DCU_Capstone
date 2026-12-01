@@ -1,4 +1,3 @@
-"""LLM 구조화 추출, 프롬프트, Ollama 클라이언트, 주제 분할, 다수결 병합 및 평가 채점기."""
 from __future__ import annotations
 
 import os
@@ -15,8 +14,6 @@ ItemTypeLiteral = Literal["question", "task", "decision"]
 
 
 class Item(BaseModel):
-    """대화에서 추출한 단일 카드 항목(질문, 할 일, 결정)."""
-
     type: ItemTypeLiteral
     summary: str
     status: StatusLiteral
@@ -31,7 +28,7 @@ class Result(BaseModel):
 
 
 class Item3(BaseModel):
-    """v3 구조화 출력 스키마: 근거 ID 1~8개 및 사람 필드를 필수 키로 강제한다."""
+    """evidence_ids 상한(8)은 모델이 대화 전체 ID를 쓸어 담는 폭주를 막기 위한 제약이다."""
 
     type: ItemTypeLiteral
     summary: str
@@ -109,23 +106,23 @@ SEG_SYSTEM = """너는 다국어(한국어·일본어·영어) 그룹 채팅을 
 
 THINK_BRIEF = "\n사고(thinking)는 핵심 판단만 간결하게(영어로 5~8줄 이내) 정리하고 바로 JSON을 출력하라."
 
-# Ollama 런타임 설정
 _NO_THINK_MODELS: set[str] = set()
 THINK: bool = False
+# Ollama 기본 keep_alive(5분)를 쓰면 쉬는 동안 모델이 내려가 다음 카드가 느려진다.
 KEEP_ALIVE: str = os.environ.get("OLLAMA_KEEP_ALIVE", "2h")
 TIMEOUT: int = int(os.environ.get("OLLAMA_TIMEOUT", "180"))
 
+# 다수결 동률 시 오확정을 막기 위해 앞쪽(더 보수적인 상태)을 우선한다.
 CONSERVATIVE: list[str] = ["확인 필요", "미결", "보류", "확정"]
 
 
 def build_prompt(conv: dict[str, Any]) -> str:
-    """대화 dict(participants, messages)를 LLM 입력용 사용자 프롬프트로 직렬화한다."""
     lines = [f"[{m['id']}] {m['user']}: {m['text']}" for m in conv["messages"]]
     return "참여자: " + ", ".join(conv["participants"]) + "\n\n대화:\n" + "\n".join(lines)
 
 
 def unload_model(model: str, host: str) -> None:
-    """모델 전환 시 이전 모델을 VRAM에서 내려 메모리 경합을 막는다(실패해도 무시)."""
+    """8GB VRAM 환경에서 다음 모델을 올리기 전에 이전 모델을 내려 CPU 혼용 실행을 막는다."""
     try:
         requests.post(f"{host}/api/generate", json={"model": model, "keep_alive": 0}, timeout=15)
     except requests.exceptions.RequestException:
@@ -141,7 +138,6 @@ def call_ollama(
     schema: type[BaseModel] | None = None,
     temperature: float = 0,
 ) -> tuple[str, float, dict[str, Any]]:
-    """Ollama /api/chat 구조화 출력 호출(think 미지원 모델 자동 폴백, 최대 3회 재시도)."""
     num_predict = 4096 if THINK else 2048
     sys_msg = (system + THINK_BRIEF) if (THINK and model not in _NO_THINK_MODELS) else system
     body: dict[str, Any] = {
@@ -167,6 +163,7 @@ def call_ollama(
     for attempt in (1, 2, 3):
         try:
             resp = requests.post(f"{host}/api/chat", json=body, timeout=TIMEOUT)
+            # think 필드를 지원하지 않는 모델(llama3.1, gemma 등)은 첫 400 이후 캐시에 넣어 재실패를 피한다.
             if (
                 resp.status_code == 400
                 and "think" in body
@@ -193,7 +190,6 @@ def segment(
     args: Any,
     seed: int,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """대화를 주제별 메시지 ID 묶음으로 분할한다(미배정 메시지는 '(미배정)' 주제로 보존)."""
     user = build_prompt(conv)
     raw, sec, _ = call_ollama(
         args.model,
@@ -231,7 +227,6 @@ def segment(
 
 
 def majority(values: Sequence[Any], tie_order: Sequence[Any] | None = None) -> Any:
-    """최빈값을 반환하되, 동률이면 tie_order에서 앞선(보수적인) 값을 고른다."""
     counts = Counter(values)
     top = max(counts.values())
     tied = [v for v in counts if counts[v] == top]
@@ -241,7 +236,7 @@ def majority(values: Sequence[Any], tie_order: Sequence[Any] | None = None) -> A
 
 
 def vote(runs: Sequence[Sequence[Item]], min_votes: int) -> list[Item]:
-    """여러 seed 실행 결과를 근거 ID 자카드(>=0.3)로 군집화해 min_votes 이상 항목만 다수결 병합한다."""
+    """seed별 결과를 근거 ID 자카드(>=0.3)로 묶어 min_votes 이상 나온 항목만 남긴다."""
     clusters: list[list[tuple[int, Item]]] = []
     for run_idx, items in enumerate(runs):
         for item in items:
@@ -285,7 +280,7 @@ def vote(runs: Sequence[Sequence[Item]], min_votes: int) -> list[Item]:
 
 
 def evaluate(items: Sequence[Item], conv: dict[str, Any]) -> dict[str, Any]:
-    """추출 항목 목록을 정답(gold_items)과 근거 ID 겹침으로 1:1 매칭해 지표를 계산한다."""
+    """근거 ID 겹침이 큰 쌍부터 그리디 1:1 매칭으로 정답 항목과 예측을 대조한다."""
     gold = conv["gold_items"]
     pairs: list[tuple[int, int, int]] = []
     for gi, g in enumerate(gold):

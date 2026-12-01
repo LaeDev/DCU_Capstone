@@ -1,7 +1,3 @@
-"""core.webhook 및 core.db_store 자체 검사(서명, 빈 시크릿 차단, 중복 폐기, 재전송, 역순 ts, 인용 답장).
-
-실행: python -X utf8 -m unittest tests/test_webhook.py -v
-"""
 import base64
 import hashlib
 import hmac
@@ -52,7 +48,7 @@ class WebhookAndStoreTest(unittest.TestCase):
 
     def test_redelivery_duplicate_out_of_order_and_quote(self):
         events = [
-            # ts 역순으로 재전송 도착하는 상황
+            # 답장이 원글보다 먼저, 재전송 플래그와 함께 도착하는 순서 역전 케이스
             {
                 "type": "message",
                 "webhookEventId": "WE2",
@@ -80,14 +76,12 @@ class WebhookAndStoreTest(unittest.TestCase):
         body = json.dumps({"events": events}).encode("utf-8")
         r = self.c.post("/callback", content=body, headers={"x-line-signature": sign(body, "unit-secret")})
         self.assertEqual(r.status_code, 200)
-        # 같은 이벤트 재전송 -> 중복 폐기
         r2 = self.c.post("/callback", content=body, headers={"x-line-signature": sign(body, "unit-secret")})
         self.assertEqual(r2.status_code, 200)
         st = self.c.get("/stats").json()
         self.assertEqual(st["stored"], 2)
         self.assertEqual(st["duplicates_dropped"], 2)
         self.assertEqual(st["redelivered_stored"], 1)
-        # webhook이 db_store를 직접 사용하는지 검증(MessageStore 그대로 전달 가능)
         msgs = L.build_messages(L.load_rows(W.get_store(), "GWH"), {"U1": "민수", "U2": "Yuki"}, prefix_mode=False)
         self.assertEqual([m["text"] for m in msgs], ["자료 확인했나요?", "네 확인했어요"])
         self.assertEqual(msgs[1]["reply_to"], msgs[0]["id"])

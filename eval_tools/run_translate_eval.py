@@ -1,19 +1,5 @@
-"""번역 방식 비교 실험 도구 (계획서 7·8주) — 번역→요약(A) / 요약→번역(B, CORE 현재 방식) / 바로 내 언어로 요약(C).
-
-4개 목표 언어(ko/ja/en/zh)에 대해 4조건을 같은 대화·seed로 비교한다:
-  A_tr_then_ext : 대화 전체를 목표 언어로 번역 -> 번역된 대화에서 추출·규칙 적용
-  B_ext_then_tr : 원문에서 1회 추출·규칙 적용 -> 요약문만 목표 언어로 번역(이름 보호·용어집·문맥·상태 반영, CORE 방식)
-  B0_plain_tr   : B와 같은 추출 결과를 쓰되, 단순 번역(이름 보호·용어집·문맥·상태 반영 없음) — 번역 안전장치 절제 실험
-  C_direct_lang : 원문 다국어 대화에서 바로 목표 언어 summary로 추출·규칙 적용
-
-측정 지표 (언어별):
-  status_acc, critical_mislabel, hedge_confirmed, recall, person_acc,
-  status_flip_rate(한국어 기준 추출 대비 상태 뒤집힘 비율),
-  lang_match_rate(목표 언어 일치율), name_kept_rate(이름·자리표시자 보존율),
-  currency_ok_rate(원/엔 통화 오변환 없음), no_past_flip_rate(비확정 항목의 완료형 오역 없음), seconds.
-
-실행 예 (저장소 폴더에서)
-  python -X utf8 -m eval_tools.run_translate_eval --files data/sample_conversation.json data/heldout_conversation.json --langs ko,ja,en,zh --seeds 1
+"""4개 목표 언어(ko, ja, en, zh)에서 번역 파이프라인 4종(A, B, B0, C)의 정확도와 품질을 비교한다.
+실행 예: `python -X utf8 -m eval_tools.run_translate_eval --files data/sample_conversation.json data/heldout_conversation.json --langs ko,ja,en,zh --seeds 1`
 """
 import argparse
 import copy
@@ -60,7 +46,6 @@ def system_for_lang(lang):
 
 
 def translate_messages(msgs, lang, chat_fn=None):
-    """Mode A용: 대화 메시지 전체를 목표 언어로 옮긴다(id·발화자는 유지)."""
     texts = [m["text"] for m in msgs]
     n = len(texts)
     system = (f"너는 메신저 번역기다. 주어진 그룹 채팅 메시지 목록을 모두 {LANG_LABEL[lang]}로 자연스럽게 번역한다. "
@@ -101,7 +86,7 @@ def translate_messages(msgs, lang, chat_fn=None):
 
 
 def translate_plain(texts, lang, chat_fn=None):
-    """Mode B0용: 이름 보호·용어집·대화 문맥·상태 반영 없는 단순 번역."""
+    """안전장치(이름 보호, 용어집, 문맥, 상태)를 모두 뺀 절제 대조군 번역."""
     if lang == "ko" or not texts:
         return list(texts), 0.0
     n = len(texts)
@@ -190,7 +175,7 @@ def _strip_names(text, names):
 
 
 def _lang_ok(text, lang, names):
-    """목표 언어 일치 여부(참여자 이름 제외). 일본어 한자 명사구(예: 登録様式提出)는 한글 누출이 없으면 허용."""
+    """한자만으로 된 일본어 명사구('登録様式提出')는 한글 누출이 없으면 통과시킨다."""
     cleaned = _strip_names(text, names)
     det = L.detect_lang(cleaned)
     if det is None:
@@ -203,7 +188,6 @@ def _lang_ok(text, lang, names):
 
 
 def quality_metrics(items, conv, lang, ko_baseline_rows=None, tr_failed=False):
-    """요약문 언어 일치율, 한글 누출 없음, 자리표시자 보존, 통화 보존, 비확정 완료형 없음, 기준 대비 상태 뒤집힘."""
     m = evaluate(items, conv)
     by_id = {x["id"]: x["text"] for x in conv["messages"]}
     parts = list(conv["participants"])
@@ -224,7 +208,7 @@ def quality_metrics(items, conv, lang, ko_baseline_rows=None, tr_failed=False):
 
     placeholder_bad = sum(1 for it in items if re.search(r"[<＜]\s*\d+\s*[>＞]", it.summary))
 
-    # 통화 보존 (원문 근거에 '원/won/ウォン'이 있으면 일본어 출력이 '円/万円'으로 바뀌면 실패)
+    # 원문 근거가 원화('원/won/ウォン')인데 일본어 번역에서 엔화('円/万円')로 바뀌면 오역으로 잡는다.
     cur_ok, cur_n = 0, 0
     for it in llm_only:
         ev_text = " ".join(by_id.get(e, "") for e in it.evidence_ids)
@@ -233,7 +217,6 @@ def quality_metrics(items, conv, lang, ko_baseline_rows=None, tr_failed=False):
             bad_yen = (lang == "ja" and bool(YEN_WRONG.search(it.summary)))
             cur_ok += (not bad_yen)
 
-    # 비확정 항목이 완료/확정형 문장으로 뒤집히지 않았는지
     pat = PAST_SETTLED.get(lang)
     np_ok, np_n = 0, 0
     for it in llm_only:
@@ -241,7 +224,6 @@ def quality_metrics(items, conv, lang, ko_baseline_rows=None, tr_failed=False):
             np_n += 1
             np_ok += not (pat and pat.search(it.summary))
 
-    # 한국어 기준 추출 대비 상태 뒤집힘 비율
     flip_rate = None
     if ko_baseline_rows is not None:
         flips = sum(1 for a, b in zip(ko_baseline_rows, m["rows"]) if a["pred_status"] != b["pred_status"])
@@ -266,7 +248,6 @@ def quality_metrics(items, conv, lang, ko_baseline_rows=None, tr_failed=False):
 
 
 def _finish_for_lang(llm_items, conv, lang):
-    """미답 질문 규칙 항목을 보는 사람 언어(lang)로 생성해 합친다(실제 live_card.make_card와 동일)."""
     msgs = RE.messages(conv)
     by_mid = {}
     for name in conv["participants"]:
@@ -315,7 +296,6 @@ def run_comparison(convs, langs, seeds, temperature, out_dir, llm_call=None, cha
         win = RE.messages(conv)
         parts = conv["participants"]
         for seed in seeds:
-            # 1) B/B0용 공통 원문 한국어 추출 1회
             print(f"\n[{sid} seed {seed}] B 기준 추출(원문 -> ko) ...", end=" ", flush=True)
             base_llm, base_raw, t_base, base_err = _extract_with_system(win, parts, SYSTEM_V3, seed, temperature, llm_call)
             if base_llm is None:
@@ -326,7 +306,6 @@ def run_comparison(convs, langs, seeds, temperature, out_dir, llm_call=None, cha
             print(f"{t_base}s", flush=True)
 
             for lang in langs:
-                # --- Mode B (CORE 현재 방식: 추출 1회 공유 -> LLM 요약만 상태 반영·이름 보호·용어집·문맥 번역) ---
                 b_kept, b_rules = _finish_for_lang(copy.deepcopy(base_llm), conv, lang)
                 t_b_tr, b_tr_failed = 0.0, False
                 if lang != "ko" and b_kept:
@@ -350,7 +329,6 @@ def run_comparison(convs, langs, seeds, temperature, out_dir, llm_call=None, cha
                                 "items": [it.model_dump() for it in b_items]})
                 print(f"  B_ext_then_tr  [{lang}] status={mb['status_acc']:.2f} crit={mb['critical_mislabel']} flip={mb['status_flip_rate']:.2f} lang={mb['lang_match_rate']} no_past={mb['no_past_flip_rate']} fail={b_tr_failed} (+{t_b_tr}s)", flush=True)
 
-                # --- Mode B0 (단순 번역: 이름 보호·용어집·문맥·상태 없음) ---
                 b0_kept, b0_rules = _finish_for_lang(copy.deepcopy(base_llm), conv, lang)
                 t_b0_tr = 0.0
                 if lang != "ko" and b0_kept:
@@ -364,7 +342,6 @@ def run_comparison(convs, langs, seeds, temperature, out_dir, llm_call=None, cha
                                 "items": [it.model_dump() for it in b0_items]})
                 print(f"  B0_plain_tr    [{lang}] status={mb0['status_acc']:.2f} crit={mb0['critical_mislabel']} flip={mb0['status_flip_rate']:.2f} lang={mb0['lang_match_rate']} no_past={mb0['no_past_flip_rate']} (+{t_b0_tr}s)", flush=True)
 
-                # --- Mode C (원문 -> 바로 목표 언어로 추출) ---
                 if lang == "ko":
                     c_items, t_c, c_err = base_kept_ko + base_rules_ko, t_base, None
                 else:
@@ -383,7 +360,6 @@ def run_comparison(convs, langs, seeds, temperature, out_dir, llm_call=None, cha
                 else:
                     print(f"  C_direct_lang  [{lang}] status={mc['status_acc']:.2f} crit={mc['critical_mislabel']} flip={mc['status_flip_rate']:.2f} lang={mc['lang_match_rate']} no_past={mc['no_past_flip_rate']} ({t_c}s)", flush=True)
 
-                # --- Mode A (대화 전체를 목표 언어로 번역 -> 번역된 대화에서 추출) ---
                 try:
                     tr_win, t_tr_msg = translate_messages(win, lang, chat_fn)
                     tr_conv = {**conv, "messages": tr_win}

@@ -36,7 +36,7 @@ const ACT_START = [0, 15000, 25000, 55000, 80000];
 const ST_EN = {"확정": "confirmed", "미결": "open", "보류": "hold", "확인 필요": "needs_check", confirmed: "confirmed", open: "open", hold: "hold", check: "needs_check"};
 const out = document.getElementById("out");
 let B = null, script = [], cursor = 0, state = {mode: "screensaver", elapsedMs: 0, payload: {}}, base = 0;
-let liveRun = null;  // {runId, ctrl, active}
+let liveRun = null;
 let streamLine = null;
 
 function line(text, cls = "") {
@@ -60,7 +60,7 @@ function ruleLine(rule, idx, before, after, ev) {
   return `[rule] ${rule.padEnd(12)} item${idx ?? "-"}  ${ST_EN[before] || before} -> ${ST_EN[after] || after}${e}  BLOCKED false-confirm`;
 }
 
-// Replay script for one 90s cycle, built from the bundle. kind "llm" lines are hidden while a live run is active.
+// 90초 재생용 타임라인 스크립트. 실시간 추론이 돌 때는 kind가 붙은 녹화 LLM 로그만 숨긴다.
 function buildScript() {
   const s = [], add = (t, text, cls, kind) => s.push({t, text, cls, kind});
   const msgs = B.scenario.messages, parts = B.scenario.participants;
@@ -124,7 +124,8 @@ function play(now) {
 function resetCycle(at) {
   out.replaceChildren(); streamLine = null;
   cursor = 0;
-  while (cursor < script.length && script[cursor].t < at - 1500) cursor++;  // jump in mid-cycle: skip old lines
+  // 사이클 중간에 동기화가 붙으면 지나간 과거 로그는 건너뛴다.
+  while (cursor < script.length && script[cursor].t < at - 1500) cursor++;
 }
 
 async function runLive(runId) {
@@ -210,7 +211,7 @@ ShowcaseSync.getBundle().then(b => {
   B = b; script = buildScript();
   line("CORE inference console ready. Waiting for stage sync ...", "dim");
   setInterval(() => {
-    if (!state.ts) return;  // wait for the first STATE from stage
+    if (!state.ts) return;
     const now = performance.now() - base;
     document.getElementById("clock").textContent = (now / 1000).toFixed(1) + "s";
     play(now);

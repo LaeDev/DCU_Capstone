@@ -1,9 +1,5 @@
-"""시연 자동 준비 스크립트 (docs/DEMO.md T-30 / T-10): 리허설 기록 초기화, 상태 점검, 카드 사전 생성 및 검사.
-
-서버 컴퓨터에서 실행한다(시연 API는 로컬 요청만 허용):
-    python -X utf8 scripts/demo_auto.py --at 18:00    # 대기 후 30분 전 초기화, 10분 전 점검 및 카드 생성
-    python -X utf8 scripts/demo_auto.py --now         # 대기 없이 즉시 점검 및 카드 생성(초기화 생략)
-로그: CORE_LOG_DIR(기본값 <저장소>/logs)/demo_auto_<date>.log. 종료 코드 0 = 준비 완료, 1 = 수정 필요.
+"""시연 타이머 준비 스크립트 (python -X utf8 scripts/demo_auto.py --at 18:00 | --now).
+시연 30분 전 기록 초기화, 10분 전 상태 점검과 카드 사전 생성을 수행한다. 종료 코드 0이면 준비 완료.
 """
 import argparse
 import datetime as dt
@@ -47,7 +43,6 @@ def wait_until(t, base, label):
 
 
 def check_status(s):
-    """콘솔 상단 4칸과 같은 판단. 문제 목록을 돌려준다."""
     probs = []
     if not s:
         return ["서버가 꺼져 있음 (8000번)"]
@@ -66,7 +61,6 @@ def check_status(s):
 
 
 def inspect(cards_resp):
-    """미리 만든 카드에서 시연 전에 고칠 것: 실패한 카드, 중복 항목, 흐리는 말이 근거인데 '확정'인 항목."""
     probs, notes = [], []
     hedge_ids = {m["id"] for m in cards_resp["messages"] if m.get("hedges")}
     cards = cards_resp["cards"]
@@ -138,7 +132,8 @@ def main():
         else:
             log("[초기화] 건너뜀 - 서버가 꺼져 있음")
         wait_until(warm_at, a.base, "상태 확인·카드 만들기")
-        while dt.datetime.now() < demo and not status(a.base):  # server started late: keep waiting until the demo
+        # 서버가 늦게 켜지더라도 시연 시각 전까지는 계속 대기한다.
+        while dt.datetime.now() < demo and not status(a.base):
             log("[상태] 서버 꺼짐 - 켜지면 바로 카드를 만든다")
             time.sleep(30)
     probs = check_status(status(a.base))

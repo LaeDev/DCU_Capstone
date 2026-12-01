@@ -1,11 +1,5 @@
-"""평가 시나리오 교차 정답 표시 웹 도구 (로컬 전용, 127.0.0.1).
-
-팀원 3명(한형빈·김기범·정서현)이 JSON을 손으로 편집하지 않고 브라우저에서
-자기 배정 시나리오(80개)만 블라인드로 교차 표시하고, 저장 즉시 validate.py 규칙으로 검사한다.
-
-실행 (저장소 폴더에서):
-  python -X utf8 eval_tools/label_ui.py --port 8010
-  -> http://127.0.0.1:8010/
+"""로컬 전용(127.0.0.1) 블라인드 교차 라벨링 웹 도구.
+실행: `python -X utf8 -m eval_tools.label_ui --port 8010`
 """
 import argparse
 import csv
@@ -114,7 +108,7 @@ def create_app(root=None):
     @app.get("/api/scenario/{sid}")
     def get_scenario(sid: str, annotator: str):
         _, sc = _check_access(sid, annotator, root)
-        # 블라인드 보장: 시나리오 원문과 본인 기존 표시만 반환 (타 표시자 라벨·작성 의도 메모는 절대 포함하지 않음)
+        # 블라인드 유지를 위해 다른 표시자 라벨이나 작성 의도 메모는 절대 내려보내지 않는다.
         clean_items = [{"gid": it["gid"], "anchor_ids": it["anchor_ids"], "description": it["description"]}
                        for it in sc.get("items") or []]
         lp = _label_path(sid, annotator, root)
@@ -143,7 +137,7 @@ def create_app(root=None):
             "labels": payload.labels,
             "missing_items_note": payload.missing_items_note.strip(),
         }
-        # 저장 전 validate.check_label 로 형식 오류 0건 검증
+        # 임시 파일에 먼저 써서 validate.check_label을 통과할 때만 실제 라벨 파일을 덮어쓴다.
         fd, tmp = tempfile.mkstemp(prefix="lbl_", suffix=".json", dir=paths(root)["labels"] if os.path.isdir(paths(root)["labels"]) else None)
         os.close(fd)
         try:

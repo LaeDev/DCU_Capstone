@@ -1,10 +1,5 @@
-"""실제 Ollama qwen3:8b (think=True) 스트림을 녹화해 demo/showcase_bundle.json 에 기록한다.
-
-Claude의 Bridge.md 요청 #1:
-  bundle.llm_trace.recorded_stream = [{"t": ms, "type": "think|token|rule|llm_done|done", ...}]
-  + 실제 raw_items / rule_events / final_items_ko / cards_by_viewer(4언어 실제 번역) 저장.
-
-실행: python -X utf8 eval_tools/record_showcase.py [--model qwen3:8b] [--bundle demo/showcase_bundle.json]
+"""Ollama 스트리밍(thinking, JSON 토큰, 규칙 로그)과 4언어 카드를 녹화해 demo/showcase_bundle.json에 저장한다.
+실행: `python -X utf8 -m eval_tools.record_showcase [--model qwen3:8b]`
 """
 import argparse
 import copy
@@ -26,7 +21,6 @@ from core import live_card as L  # noqa: E402
 
 
 def parse_rule_events(rules_log):
-    """실제 rules_log 문자열 목록을 구조화된 rule_events 배열로 변환한다."""
     out = []
     for line in rules_log:
         m = re.match(r"^([A-Za-z0-9_]+)\s+(.*)$", line.strip())
@@ -109,7 +103,6 @@ def record_bundle(bundle_path, model="qwen3:8b"):
                      "items": [it.model_dump() for it in items], "rules_log": rules_log, "seconds": total_sec})
     print(f"[record_showcase] LLM+rules done in {total_sec}s: {len(recorded)} events, {len(items)} items, {len(rules_log)} rule logs", flush=True)
 
-    # 실제 4인 4언어 카드 생성 (personalize + cached_translate)
     L._TRANSLATE_CACHE.clear()
     authors = {m["id"]: (m["user"], m["text"]) for m in win}
     cards = {}
@@ -130,7 +123,7 @@ def record_bundle(bundle_path, model="qwen3:8b"):
         }
         print(f"  card[{viewer}/{lang}]: {sum(len(s['items']) for s in secs)} items ({cards[viewer]['cache']})", flush=True)
 
-    # thinking_chunks: 실제 thinking 원문을 줄/문단 단위로 분할(호환용)
+    # 이전 포맷 호환용으로 thinking 원문을 최대 24줄로 잘라 함께 남긴다.
     full_think = "".join(think_parts).strip()
     think_chunks = [ln.strip() for ln in full_think.splitlines() if ln.strip()][:24] if full_think else []
 

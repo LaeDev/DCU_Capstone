@@ -146,26 +146,27 @@ async function step3(){
   const [base, variant] = document.querySelector("input[name=model]:checked").value.split("|");
   if (base.startsWith("gemma3") && !R.webgpu?.shader_f16) { $("progtxt").textContent = "이 기기는 f16을 지원하지 않아 Gemma 3 1B를 쓸 수 없습니다."; $("run").disabled = false; $("prog").hidden = true; return; }
   const model = `${base}-${R.webgpu?.shader_f16 ? "q4f16_1" : "q4f32_1"}-MLC`;
-  // Gemma 3 1B 사전 설정은 context_window(4096)와 sliding_window(512)가 둘 다 양수라 WebLLM 0.2.85가 거부함 -> sliding window를 끔
+  // WebLLM 0.2.85는 Gemma 3 1B의 context_window/sliding_window가 둘 다 양수면 에러를 내므로 sliding window를 꺼 둔다.
   const chatOpts = base.startsWith("gemma3") ? { sliding_window_size: -1 } : variant === "ctx1024" ? { context_window_size: 1024 } : undefined;
   R.llm = { library: "@mlc-ai/web-llm@0.2.85", model, variant: variant ?? null, chat_opts: chatOpts ?? null, stage: "import" };
   (R.llm_runs ??= []).push(R.llm);
-  await send();  // 시작 기록 (적재 중 LINE이 꺼져도 어느 모델에서 멈췄는지 남음)
+  // 메모리 부족으로 앱이 중간에 강제 종료돼도 어디까지 진행됐는지 남기기 위해 단계마다 서버에 보고한다.
+  await send();
   try {
     const webllm = await import(WEBLLM);
     R.llm.cached_before = await webllm.hasModelInCache(model).catch(() => null);
-    if (window._engine) { try { await window._engine.unload(); } catch {} window._engine = null; }  // 앞 모델을 GPU에서 내림
+    if (window._engine) { try { await window._engine.unload(); } catch {} window._engine = null; }
     R.llm.stage = "load"; const t0 = performance.now();
     let lastSent = 0;
     const engine = await webllm.CreateMLCEngine(model, { initProgressCallback: p => {
       $("prog").value = p.progress ?? 0; $("progtxt").textContent = p.text ?? "";
       R.llm.progress = p.progress ?? null; R.llm.progress_text = p.text ?? ""; R.llm.progress_at_ms = Math.round(performance.now() - t0);
       const now = performance.now();
-      if (now - lastSent > 2000) { lastSent = now; send(); }  // 2초마다 진행률 기록 (앱이 꺼진 지점을 알기 위해)
+      if (now - lastSent > 2000) { lastSent = now; send(); }
     } }, chatOpts);
     window._engine = engine;
     R.llm.load_ms = Math.round(performance.now() - t0);
-    await send();  // 적재까지 성공했음을 먼저 남김 (생성 중 멈춰도 기록이 남도록)
+    await send();
     row("t3", "모델", model);
     row("t3", R.llm.cached_before ? "적재 (캐시 사용)" : "받기+적재", `${(R.llm.load_ms / 1000).toFixed(1)} 초`);
     R.llm.stage = "generate"; R.llm.runs = [];

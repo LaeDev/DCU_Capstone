@@ -1,8 +1,3 @@
-"""LINE 그룹 대화에서 참여자별 다국어 요약 카드를 생성하는 파이프라인.
-
-저장소에서 메시지를 읽어 대화 창을 고른 뒤, v3 프롬프트 구조화 추출과 결정적 규칙 엔진을 적용하고,
-보는 사람 기준 섹션 분류와 이름 보호, 상태 반영 번역을 거쳐 개인화 카드를 구성한다.
-"""
 from __future__ import annotations
 
 import copy
@@ -43,7 +38,7 @@ from core.rules import (
 )
 
 MODEL: str = os.environ.get("CARD_MODEL", "qwen3:8b")
-# localhost를 쓰면 Windows가 IPv6(::1)부터 시도해 지연이 발생하므로 127.0.0.1을 기본값으로 사용한다.
+# Windows에서 localhost는 IPv6(::1) 연결을 먼저 시도해 요청마다 약 2초 지연되므로 127.0.0.1을 직접 쓴다.
 HOST: str = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MAX_MESSAGES: int = 60
 RECENT: int = 40
@@ -63,6 +58,7 @@ UNANSWERED: dict[str, str] = {
     "en": "{who} asked you something and you haven't replied yet: \u201c{text}\u201d",
     "zh": "{who}\u95ee\u4e86\u4f60\u95ee\u9898\u6216\u63d0\u4e86\u8bf7\u6c42\uff0c\u4f60\u8fd8\u6ca1\u6709\u56de\u590d\uff1a\u201c{text}\u201d",
 }
+# 대화 문맥만으로는 오역되기 쉬운 단어(예: 뒤풀이 -> ブッフェ)를 고정한다.
 GLOSSARY: dict[str, dict[str, str]] = {
     "ja": {"뒤풀이": "打ち上げ", "회식": "飲み会", "리허설": "リハーサル", "세미나실": "セミナー室", "발표 자료": "発表資料", "회비": "会費"},
     "en": {"뒤풀이": "after-party", "회식": "team dinner", "리허설": "rehearsal", "세미나실": "seminar room", "발표 자료": "presentation slides", "회비": "fee"},
@@ -74,20 +70,18 @@ _TRANSLATE_CACHE: dict[tuple[Any, ...], str] = {}
 
 
 def detect_lang(text: str) -> str | None:
-    """한글, 가나, 한자, 라틴 문자 빈도로 ko/ja/zh/en을 추정한다. 판단할 글자가 없으면 None."""
     h = len(HANGUL.findall(text))
     k = len(KANA.findall(text))
     c = len(KANJI.findall(text))
     lat = len(LATIN.findall(text))
     if h + k + c + lat == 0:
         return None
-    # 가나 없이 한자만 있으면 zh로 보며, 참여자 대표 언어는 다수결로 결정되어 단발성 한자 일본어를 흡수한다.
+    # 가나 없이 한자만 있으면 zh로 잡히지만('了解' 등), participants()가 화자별 다수결을 써서 단발성 문장은 흡수된다.
     han = (k + c, "ja") if k else (c, "zh")
     return max((h, "ko"), han, (lat * 0.5, "en"))[1]
 
 
 def load_rows(db: MessageStore | str | os.PathLike[str], group_id: str) -> list[tuple[Any, ...]]:
-    """MessageStore 또는 SQLite 파일 경로에서 그룹 메시지를 시간순으로 읽는다."""
     if isinstance(db, MessageStore):
         return db.load_rows(group_id)
     con = sqlite3.connect(os.fspath(db))
@@ -108,7 +102,6 @@ def load_rows(db: MessageStore | str | os.PathLike[str], group_id: str) -> list[
 
 
 def groups_for_user(db: MessageStore | str | os.PathLike[str], user_id: str) -> list[str]:
-    """MessageStore 또는 SQLite 파일 경로에서 사용자가 발화한 그룹 ID 목록을 최신순으로 반환한다."""
     if isinstance(db, MessageStore):
         return db.groups_for_user(user_id)
     con = sqlite3.connect(os.fspath(db))
@@ -128,7 +121,6 @@ def build_messages(
     names: Mapping[str, str],
     prefix_mode: bool = False,
 ) -> list[dict[str, Any]]:
-    """DB 레코드 행을 정규화된 메시지 딕셔너리 목록(reply_to 해석 포함)으로 변환한다."""
     mid_to_id: dict[str, int] = {}
     for row in rows:
         if len(row) >= 5 and row[4]:
@@ -142,6 +134,7 @@ def build_messages(
         body = text
         if prefix_mode:
             match = SPEAKER.match(text)
+            # https:// 같은 URL 스킴을 "화자: 내용"으로 오인하지 않게 막는다.
             if match and not match.group(2).startswith("//"):
                 name, body = match.group(1), match.group(2).strip()
         msg: dict[str, Any] = {
@@ -159,7 +152,6 @@ def build_messages(
 
 
 def participants(msgs: Sequence[dict[str, Any]]) -> dict[str, str]:
-    """메시지 목록에서 각 참여자의 대표 언어를 다수결로 추정한다."""
     langs: dict[str, Counter[str]] = {}
     for m in msgs:
         counter = langs.setdefault(m["user"], Counter())
@@ -174,7 +166,7 @@ def select_window(
     last_opened_ts: float | None = None,
     mode: str = "away",
 ) -> tuple[list[dict[str, Any]], str]:
-    """카드 생성 대상 메시지 구간과 기준(last_opened, last_spoke, recent)을 고른다."""
+    """away 모드에서 새 메시지가 3개 미만이면 문맥이 부족하므로 recent 창으로 대체한다."""
     if mode == "away":
         if last_opened_ts:
             since: float | None = last_opened_ts
@@ -195,7 +187,6 @@ def extract(
     temperature: float = 0,
     raw_out: list[str] | None = None,
 ) -> tuple[list[Item], float, list[str]]:
-    """대화 창에서 v3 프롬프트 구조화 추출 + R1~R13 규칙 + 중복 제거를 수행한다."""
     conv = {
         "participants": parts,
         "messages": [{"id": m["id"], "user": m["user"], "text": m["text"]} for m in win],
@@ -215,7 +206,6 @@ def extract(
 
 
 def unanswered_to(win: list[dict[str, Any]], viewer: str, lang: str) -> list[dict[str, Any]]:
-    """나에게 향한 질문이나 요청(이름 언급 또는 인용 답장) 중 아직 답하지 않은 항목을 규칙으로 탐지한다."""
     viewer_l = viewer.lower()
     by_id = {m["id"]: m for m in win}
 
@@ -231,8 +221,10 @@ def unanswered_to(win: list[dict[str, Any]], viewer: str, lang: str) -> list[dic
     for i, msg in enumerate(win):
         if not directed_to_me(msg):
             continue
+        # 명시적 인용 답장(reply_to)은 메시지가 멀리 떨어져 있어도 응답한 것으로 본다.
         if any(x["user"] == viewer and x.get("reply_to") == msg["id"] for x in win[i + 1:]):
             continue
+        # 인용 없는 일반 발화는 뒤 3개 이내이고 다른 질문이 중간에 끼지 않았을 때만 답장으로 인정한다.
         reply_idx = next(
             (
                 j
@@ -264,7 +256,6 @@ def personalize(
     rule_items: Sequence[dict[str, Any]] = (),
     authors: Mapping[int, tuple[str, str]] | None = None,
 ) -> list[dict[str, Any]]:
-    """추출 항목을 보는 사람 기준 6개 섹션(to_me, my_tasks, my_asks, open, decided, hold)으로 분류한다."""
     viewer_l = viewer.lower()
     authors_map = authors or {}
     buckets: dict[str, list[dict[str, Any]]] = {
@@ -285,6 +276,7 @@ def personalize(
             and min(ev) in rule_targets
             and (not it.target_users or any(t.lower() in rule_targets[min(ev)] for t in it.target_users))
         )
+        # 미답 질문 규칙이 이미 잡은 항목은 중복 및 오분류를 막기 위해 LLM 쪽 항목을 버린다.
         if (ev and set(ev) <= ruled) or is_ruled_q:
             continue
         if len(ev) >= 4 and (ruled & set(ev)):
@@ -324,13 +316,14 @@ def personalize(
         else:
             buckets["open"].append(row)
 
+    # '확인 필요' 항목이 묻히지 않도록 각 미확정 섹션 상단에 배치한다.
     for k in ("open", "to_me", "my_asks"):
         buckets[k].sort(key=lambda r: r["status"] != "check")
     return [{"key": k, "items": rows} for k, rows in buckets.items() if rows]
 
 
 def protect_names(texts: Sequence[str], names: Sequence[str]) -> tuple[list[str], list[str]]:
-    """번역 과정에서 사람 이름이 음차되거나 훼손되지 않도록 <0>, <1> 자리표시자로 치환한다."""
+    """번역 중 이름 음차('민수' -> '民秀')를 막기 위해 긴 이름부터 자리표시자로 치환한다."""
     order = sorted({x for x in names if x}, key=len, reverse=True)
     out: list[str] = []
     for text in texts:
@@ -342,7 +335,7 @@ def protect_names(texts: Sequence[str], names: Sequence[str]) -> tuple[list[str]
 
 
 def restore_names(texts: Sequence[str], order: Sequence[str]) -> list[str]:
-    """전각 꺾쇠(＜0＞)까지 포함해 자리표시자를 원래 참여자 이름으로 복원한다."""
+    """일본어와 중국어 모델이 전각 꺾쇠(＜0＞)로 바꿔 출력하는 경우까지 함께 복원한다."""
     out: list[str] = []
     for text in texts:
         restored = text
@@ -405,7 +398,6 @@ def translate(
     context: Sequence[str] = (),
     statuses: Sequence[str] | None = None,
 ) -> tuple[list[str], float | str | None]:
-    """한국어 요약문을 보는 사람 언어로 번역한다(이름 보호, 용어집, 문맥, 상태 보존 포함)."""
     if lang not in LANG_NAME or not texts:
         return list(texts), None
     n = len(texts)
@@ -460,7 +452,7 @@ def cached_extract(
     win: list[dict[str, Any]],
     parts: Mapping[str, str],
 ) -> tuple[list[Item], float, list[str]]:
-    """같은 대화 구간과 참여자 조합이면 LLM 추출을 1회만 수행하고 결과를 재사용한다."""
+    """같은 대화 구간에 대해 참여자별 카드를 만들 때 LLM 추출을 1회만 수행한다."""
     key = json.dumps(
         [[(m["id"], m["user"], m["text"], m.get("reply_to")) for m in win], parts, MODEL],
         ensure_ascii=False,
@@ -480,7 +472,7 @@ def cached_translate(
     context: Sequence[str] = (),
     statuses: Sequence[str] | None = None,
 ) -> tuple[list[str], float | str | None]:
-    """같은 언어, 문맥, 상태 조합의 항목 번역을 캐시해 동일 언어 참여자 간 문구를 일치시킨다."""
+    """같은 방의 동일 언어 참여자에게 같은 번역 문구를 재사용해 속도와 일관성을 확보한다."""
     if lang not in LANG_NAME or not texts:
         return list(texts), None
     st_list: list[str | None] = list(statuses) if statuses is not None else [None] * len(texts)
@@ -520,7 +512,6 @@ def cached_translate(
 
 
 def clear_caches() -> None:
-    """추출 및 번역 인메모리 캐시를 모두 비운다."""
     _EXTRACT_CACHE.clear()
     _TRANSLATE_CACHE.clear()
 
@@ -535,7 +526,6 @@ def make_card(
     mode: str = "away",
     prefix_mode: bool = False,
 ) -> dict[str, Any]:
-    """특정 그룹과 보는 사람에 맞춘 최종 다국어 요약 카드를 생성한다."""
     msgs = build_messages(load_rows(db, group_id), names, prefix_mode)
     parts = participants(msgs)
     if lang is None:
@@ -548,6 +538,7 @@ def make_card(
     authors = {m["id"]: (m["user"], m["text"]) for m in win}
     sections = personalize(items, viewer, rule_items, authors)
 
+    # 규칙 항목은 생성 시점에 이미 viewer 언어 템플릿을 쓰므로 LLM 요약문만 번역한다.
     flat = [it for sec in sections for it in sec["items"] if it.get("source") == "llm"]
     ctx = [m["text"] for m in win if m["lang"] == lang]
     tr, t_translate = cached_translate(

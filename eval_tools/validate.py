@@ -1,6 +1,5 @@
-"""시나리오·정답 파일 형식 검사. 오류가 하나라도 있으면 종료 코드 1.
-
-실행: python eval_tools/validate.py [--root eval_data]
+"""시나리오와 라벨 파일 형식 검증. 오류가 있으면 종료 코드 1.
+실행: `python -X utf8 -m eval_tools.validate [--root eval_data]`
 """
 import argparse
 import csv

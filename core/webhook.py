@@ -1,9 +1,4 @@
-"""LINE Messaging API 웹훅 수신기: 서명 검증, 비동기 메시지 저장, 중복 폐기 통계.
-
-저장소는 core.db_store.MessageStore(SQLite WAL 또는 PostgreSQL)를 직접 사용한다.
-단독 실행 예:
-    uvicorn core.webhook:app --port 8000
-"""
+"""LINE Messaging API 웹훅 수신기. 단독 실행 시 `uvicorn core.webhook:app --port 8000`."""
 from __future__ import annotations
 
 import base64
@@ -21,12 +16,12 @@ from core.db_store import MessageStore, open_message_store
 SECRET: str = os.environ.get("LINE_CHANNEL_SECRET", "")
 
 _STORE_LOCK = threading.Lock()
+# 모듈 임포트만으로 로컬에 .db 파일이 생기지 않도록 첫 요청 시점에 지연 초기화한다.
 _store: MessageStore | None = None
 dup_count: int = 0
 
 
 def get_store() -> MessageStore:
-    """활성 메시지 저장소를 반환한다(최초 호출 시 환경변수 기준으로 지연 초기화)."""
     global _store
     with _STORE_LOCK:
         if _store is None:
@@ -37,7 +32,6 @@ def get_store() -> MessageStore:
 def configure_store(
     target: MessageStore | str | os.PathLike[str] | None = None,
 ) -> MessageStore | None:
-    """메시지 저장소를 교체하고 중복 카운터를 초기화한다(테스트 격리 및 재설정용)."""
     global _store, dup_count
     with _STORE_LOCK:
         if _store is not None:
@@ -54,7 +48,7 @@ def configure_store(
 
 
 def verify(body: bytes, sig: str | None) -> bool:
-    """LINE X-Line-Signature HMAC-SHA256 서명을 검증한다. 시크릿이 비어 있으면 무조건 거부한다."""
+    """채널 시크릿이 비어 있으면 빈 키 HMAC 위조를 막기 위해 무조건 거부한다."""
     secret = SECRET or os.environ.get("LINE_CHANNEL_SECRET", "")
     if not secret or not sig:
         return False
@@ -63,7 +57,6 @@ def verify(body: bytes, sig: str | None) -> bool:
 
 
 def store(events: Sequence[dict[str, Any]]) -> None:
-    """LINE 웹훅 텍스트 메시지 이벤트를 저장소에 기록하고 중복 이벤트 수를 집계한다."""
     global dup_count
     msg_store = get_store()
     for event in events:
@@ -101,6 +94,7 @@ async def callback(
     if not verify(body, x_line_signature):
         raise HTTPException(400, "bad signature")
     payload = json.loads(body)
+    # LINE 웹훅 타임아웃을 피하기 위해 DB 쓰기는 백그라운드로 넘기고 즉시 200을 응답한다.
     bg.add_task(store, payload.get("events", []))
     return "OK"
 

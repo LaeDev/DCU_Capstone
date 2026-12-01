@@ -1,7 +1,4 @@
-"""시나리오 120개의 작성자(40/40/40)와 교차 정답 표시자(작성자가 아닌 2명)를 배정한다.
-
-실행: python eval_tools/assign.py            -> eval_data/assignments.csv
-"""
+"""시나리오 작성자와 교차 라벨링 표시자 2명(작성자 제외)을 균등 배정해 eval_data/assignments.csv를 만든다."""
 import argparse
 import csv
 import os
@@ -15,7 +12,7 @@ from eval_tools.common import MEMBERS, paths  # noqa: E402
 
 def assignments(n=120, members=MEMBERS):
     base, extra = divmod(n, len(members))
-    counts = [base + (1 if i >= len(members) - extra else 0) for i in range(len(members))]  # 33, 33, 34
+    counts = [base + (1 if i >= len(members) - extra else 0) for i in range(len(members))]
     rows, k = [], 1
     for creator, c in zip(members, counts):
         others = [m for m in members if m != creator]

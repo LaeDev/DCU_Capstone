@@ -146,9 +146,9 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 const chip = s => el("span", {class: "chip " + String(s).split(" ")[0]}, STATUS_KO[s] || s);
 
-let B = null;                 // bundle
-let mode = "screensaver";     // screensaver | demo90
-let t0 = performance.now();   // timeline origin
+let B = null;
+let mode = "screensaver"; // "screensaver" | "demo90"
+let t0 = performance.now();
 let runId = null, replay = true, live = null, lastAct = -1, built = {};
 
 function viewer() { return Object.keys(B.scenario.participants)[0]; }
@@ -329,7 +329,7 @@ function tick() {
   if (a === 2) {
     const ready = replay || (live && live.items);
     if (ready && !built.items && ms >= ACTS[2].start + 3000) { buildItems(); built.items = true; built.itemsAt = ms;
-      // late result (e.g. fallback at 50s) -> reveal all items before act 4 starts
+      // 실시간 실행이 50초 직전에 녹화로 폴백되더라도 Act 4 전에 항목이 전부 드러나도록 간격을 줄인다.
       built.gap = Math.max(300, Math.min(2600, (ACTS[3].start - ms - 1500) / Math.max(1, $("items").children.length))); }
     if (built.items) showItems(ms - built.itemsAt);
   }

@@ -1,4 +1,3 @@
-"""eval_tools.run_ablation_eval 자체 검사 (가짜 LLM).  실행: python -X utf8 -m unittest tests/test_ablation_eval.py -v"""
 import json
 import os
 import tempfile
@@ -13,12 +12,12 @@ class T(unittest.TestCase):
     def test_r11_r12_r13_r14_behavior(self):
         win = [
             {"id": 1, "user": "민수", "text": "Alex, can you present slide 3?"},
-            {"id": 2, "user": "Alex", "text": "I'll try to if I can make it"},         # R11 conditional
+            {"id": 2, "user": "Alex", "text": "I'll try to if I can make it"},
             {"id": 3, "user": "Yuki", "text": "민수, 토요일 모임 올 수 있어?"},
-            {"id": 4, "user": "민수", "text": "토요일은 어려울 것 같아요"},             # R12 refusal
+            {"id": 4, "user": "민수", "text": "토요일은 어려울 것 같아요"},
             {"id": 5, "user": "Wei", "text": "大家周五去吃火锅吧"},
-            {"id": 6, "user": "Mei", "text": "哪家店？", "reply_to": 5},                # R13 reply_to -> Wei
-            {"id": 7, "user": "Alex", "text": "Yuki, please book the seminar room?"},  # R14 1-speaker ask task
+            {"id": 6, "user": "Mei", "text": "哪家店？", "reply_to": 5},
+            {"id": 7, "user": "Alex", "text": "Yuki, please book the seminar room?"},
         ]
         items = [
             Item(type="task", summary="슬라이드 발표", status="확정", owner="Alex", target_users=[], evidence_ids=[1, 2]),
@@ -50,7 +49,8 @@ class T(unittest.TestCase):
             return json.dumps({"verdicts": [{"idx": 1, "confirmed": False, "suggested_status": "확인 필요"}]}), 0.1, {}
 
         out, _, log = A.critic_verify_confirmed(items, win, caller=fake_critic)
-        self.assertEqual(len(seen[0]["items_to_verify"]), 1)  # item 0 has CONFIRM_WORD so skipped
+        # 0번 항목은 확정어가 있어 Critic 대상에서 빠진다.
+        self.assertEqual(len(seen[0]["items_to_verify"]), 1)
         self.assertEqual(out[0].status, "확정")
         self.assertEqual(out[1].status, "확인 필요")
         self.assertEqual(len(log), 1)

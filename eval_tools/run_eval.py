@@ -1,30 +1,8 @@
-"""평가 하네스 - 확정 정답(gold)으로 현재 카드 파이프라인의 추출 품질을 잰다.
+"""확정 정답(gold)으로 카드 추출 파이프라인과 미답 질문 규칙을 평가한다.
 
-평가 대상: core.live_card.extract() (v3 프롬프트 한 번 + R1~R13 규칙 + 중복 제거)
-          + 미답 질문 규칙(core.live_card.unanswered_to, 참여자마다 실행; 같은 근거의 LLM 항목은 규칙 항목으로 대체)
-          --no-rule 을 주면 규칙 없이 LLM 추출만 평가한다. 번역·개인화는 평가하지 않는다(보는 사람별 정답이 없음).
-채점: core.extractor.evaluate() 와 같다(근거 id가 겹치는 정답·예측을 짝지음).
-
-입력
-  기본           eval_data/split.json 의 dev_ids() 에 해당하는 eval_data/gold/S###.json
-                 (split.json 이 아직 없으면 경고 후 gold/ 의 모든 파일)
-  --files a b    gold 형식 파일을 직접 지정 (예: data/sample_conversation.json data/heldout_conversation.json)
-  --final        평가용 30개(test_ids). 최종 평가(14·15주)에 한 번만. 확인 문구를 입력해야 열린다.
-
-다수결(--vote): seed를 앞에서부터 3개씩 묶어 묶음마다 core.extractor.vote()로 합친다
-  (근거 id 자카드 0.3 이상이면 같은 항목, 2표 이상만 남김, 상태 동률은 확인 필요>미결>보류>확정).
-  미답 질문 규칙은 다수결 뒤에 한 번 적용한다. 묶음 안 seed 하나라도 실패하면 그 묶음 전체를 실패로 기록한다.
-조건 비교(--compare): temperature마다 seed별 LLM 호출을 한 번만 하고, 같은 출력으로
-  단일/다수결 × 규칙 켬/끔을 모두 채점한다(짝지은 비교). 결과는 조건별 하위 폴더 + compare.md.
-
-실행 예 (저장소 폴더에서)
+실행 예:
   python -X utf8 -m eval_tools.run_eval --files data/sample_conversation.json data/heldout_conversation.json
-  python eval_tools/run_eval.py --seeds 1,2,3 --temperature 0.7
-  python eval_tools/run_eval.py --no-rule
-  python eval_tools/run_eval.py --seeds 1,2,3,4,5,6 --temperature 0.7 --vote
-  python eval_tools/run_eval.py --seeds 1,2,3 --compare --temperatures 0,0.7
-
-출력: eval_runs/<날짜시각>/  시나리오·seed별 JSON(원문 응답, 항목, 규칙 기록, 정답 대조 행), summary.json, summary.md
+  python -X utf8 -m eval_tools.run_eval --seeds 1,2,3 --compare --temperatures 0,0.7
 """
 import argparse
 import copy
@@ -51,7 +29,6 @@ METRICS = ["recall", "status_acc", "type_acc", "person_acc", "critical_mislabel"
 FINAL_PHRASE = "최종 평가"
 
 
-# ---------- 입력 ----------
 def select_files(files=None, final=False, root=None, confirm=input):
     if files:
         return list(files), "files"
@@ -78,9 +55,7 @@ def select_files(files=None, final=False, root=None, confirm=input):
     return sorted(glob.glob(os.path.join(p["gold"], "S*.json"))), "all-gold"
 
 
-# ---------- 파이프라인 ----------
 def rule_items(msgs, parts):
-    """참여자마다 미답 질문 규칙을 돌려 Item 으로 바꾼다. 같은 메시지를 여러 사람이 받으면 한 항목에 모은다."""
     by_mid = {}
     for name, lang in parts.items():
         for r in L.unanswered_to(msgs, name, lang if lang in L.UNANSWERED else "en"):
@@ -105,7 +80,6 @@ def messages(conv):
 
 
 def llm_stage(conv, seed, temperature, cache=None):
-    """live_card.extract() 한 번. cache(dict)를 주면 같은 (대화, seed, temperature)는 다시 부르지 않는다."""
     msgs = messages(conv)
     key = (hashlib.sha1(json.dumps([msgs, conv["participants"]], ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
            seed, temperature)
@@ -116,11 +90,11 @@ def llm_stage(conv, seed, temperature, cache=None):
         if cache is None:
             return st
         cache[key] = st
-    return copy.deepcopy(cache[key])  # 조건마다 항목을 따로 쓰도록 복사
+    # 조건별 후처리가 캐시된 항목을 서로 오염시키지 않도록 깊은 복사본을 돌려준다.
+    return copy.deepcopy(cache[key])
 
 
 def finish(items, conv, use_rule):
-    """미답 질문 규칙: 같은 근거의 LLM 항목을 규칙 항목으로 대체하고, 넓은 항목에 섞인 미답 질문 근거를 뺀다."""
     msgs = messages(conv)
     rules = rule_items(msgs, conv["participants"]) if use_rule else []
     ruled = {e for r in rules for e in r.evidence_ids}
@@ -155,7 +129,7 @@ def run_pipeline(conv, seed=0, temperature=0, use_rule=True, cache=None):
 
 
 def run_vote(conv, seeds, temperature=0, use_rule=True, cache=None):
-    """seed마다 추출(R1~R3 포함) -> 다수결 -> 미답 질문 규칙. 시간은 seed들의 합(실제 비용)."""
+    """seed 3개를 다수결로 합친 뒤 미답 규칙을 적용한다. seconds는 실제 비용인 seed별 합산이다."""
     sts = [llm_stage(conv, s, temperature, cache) for s in seeds]
     res = finish(vote([st["items"] for st in sts], 2), conv, use_rule)
     res.update(raw_response=[st["raw"] for st in sts], rules_log=[st["rules_log"] for st in sts],
@@ -170,7 +144,6 @@ def vote_groups(seeds):
     return [seeds[i:i + 3] for i in range(0, len(seeds), 3)]
 
 
-# ---------- 집계 ----------
 def flat(m):
     return {"recall": m["recall"], "status_acc": m["status_acc"], "type_acc": m["type_acc"],
             "person_acc": (m["person_ok"] / m["person_n"]) if m["person_n"] else None,
@@ -196,7 +169,6 @@ def confusion(rows):
 
 
 def summarize(records):
-    """records: [{scenario, creator, seed, metrics(flat), rows, seconds}]"""
     def block(recs):
         out = {}
         for k in METRICS:
@@ -206,7 +178,7 @@ def summarize(records):
     by_seed = {}
     for r in records:
         by_seed.setdefault(r["seed"], []).append(r)
-    # seed마다 시나리오 평균을 낸 뒤, seed 간 평균·표준편차 (seed 간 흔들림을 보이기 위해)
+    # seed 간 분산을 보기 위해 seed별 시나리오 평균을 먼저 낸 뒤 전체 평균과 표준편차를 구한다.
     seed_means = {s: {k: mean_sd([x["seconds"] if k == "seconds" else x["metrics"][k] for x in rs])[0] for k in METRICS}
                   for s, rs in by_seed.items()}
     overall = {k: dict(zip(("mean", "sd"), mean_sd([v[k] for v in seed_means.values()]))) for k in METRICS}
@@ -252,9 +224,7 @@ def to_md(summary, meta):
     return "\n".join(L_) + "\n"
 
 
-# ---------- 실행 ----------
 def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=None, vote=False, cache=None):
-    """vote=True 면 seed를 3개씩 묶어 묶음마다 다수결 한 번. 기록의 seed 자리에는 '1-2-3' 같은 묶음 이름이 들어간다."""
     os.makedirs(out_dir, exist_ok=True)
     if vote:
         units = [("-".join(map(str, g)), {"seeds": g}) for g in vote_groups(seeds)]
@@ -270,7 +240,8 @@ def run(files, seeds, temperature, use_rule, out_dir, source, pipeline=None, vot
             print(f"{sid} {'다수결 ' if vote else ''}seed {seed} ...", end=" ", flush=True)
             try:
                 res = pipeline(conv, temperature=temperature, use_rule=use_rule, cache=cache, **kw)
-            except Exception as e:  # 한 시나리오 실패로 전체를 멈추지 않는다
+            except Exception as e:
+                # 단건 실패로 전체 배치를 중단하지 않고 오류 JSON만 남긴다.
                 errors += 1
                 print(f"실패: {e}", flush=True)
                 save({"scenario": sid, "seed": seed, "error": str(e)}, os.path.join(out_dir, f"{sid}_s{seed}.json"))
@@ -300,7 +271,7 @@ COMPARE_METRICS = ["status_acc", "critical_mislabel", "hedge_confirmed", "recall
 
 
 def compare(files, seeds, temperatures, out_dir, source):
-    """temperature마다 seed별 LLM 호출은 한 번. 같은 출력으로 단일/다수결 × 규칙 켬/끔을 채점한다."""
+    """temperature별 LLM 출력을 캐시해 단일/다수결, 규칙 켬/끔을 짝지어 비교한다."""
     with_vote = len(seeds) >= 3 and len(seeds) % 3 == 0
     cache, rows = {}, []
     for t in temperatures:
